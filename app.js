@@ -22,7 +22,7 @@ function selectFeature(index){
  featureStage.innerHTML=`<div class="feature-art"><img src="media/${esc(p.image)}" alt="" fetchpriority="${index===0?'high':'auto'}"></div><div class="feature-caption"><p class="eyebrow">${esc(p.type)}</p><h2>${esc(p.title)}</h2><p>${esc(p.headline||p.summary)}</p><div class="feature-actions"><a class="button primary" href="#${p.id}">Projeyi incele</a>${p.mediaKind==='Fragman'?`<a class="button" href="#${p.id}/video">Fragmanı izle</a>`:''}</div></div>`;
  featureList.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
 }
-featureList.innerHTML=front.map((p,i)=>`<button type="button" data-feature="${i}"><img src="media/${esc(p.image)}" alt=""><span>${esc(p.title)}</span></button>`).join('');
+featureList.innerHTML=front.map((p,i)=>`<button type="button" data-feature="${i}" data-project="${esc(p.id)}"><img src="media/${esc(p.image)}" alt=""><span>${esc(p.title)}</span></button>`).join('');
 featureList.addEventListener('click',e=>{const b=e.target.closest('[data-feature]');if(b)selectFeature(Number(b.dataset.feature));});
 selectFeature(0);
 const gameFilters=['Tümü','Unity','Unreal Engine','Portal 2','Araştırma'];
@@ -50,7 +50,7 @@ function section(key) {
  active=key;
  sectionTitle.textContent=g.title;
  document.querySelector('#section-copy').textContent=g.sub;
- document.querySelectorAll('[data-section]').forEach(a=>{if(a.dataset.section===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.querySelectorAll('.nav [data-section]').forEach(a=>{if(a.dataset.section===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  showcase.hidden=key!=='oyunlar';
  indexPage.dataset.section=key;
  grid.classList.toggle('compact',key!=='oyunlar');
@@ -77,9 +77,14 @@ function show(p,key){
  const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='timerift'?'Konsept ve araştırma':'Tasarım ve üretim'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
  const gallery=p.gallery?.length?`<section class="project-gallery"><${heading}>Proje galerisi</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
  const audio=p.audio?`<div class="audio-sample"><${heading}>Seslendirme örneği</${heading}><audio controls preload="metadata" src="media/${esc(p.audio)}"></audio></div>`:'';
-   const stats=[[isGame?'Teknoloji':'Alan',p.tag],[isGame?'Ekip ve rol':'Çalışma',p.role||p.credit],['Yıl',p.year]].filter(([,value])=>value);
+   const stats=[
+     ...(isGame?[['Rolüm',p.role],['Ekip',p.team||(!p.role?p.credit:'')],['Teknoloji',p.tag]]:[['Alan',p.tag],['Çalışma',p.credit]]),
+     ['Yıl',p.year]
+   ].filter(([,value])=>value);
    const jumps=[
      ...(player?[[p.mediaKind==='Fragman'?'Fragmanı izle':'Oynanışı izle','case-video']]:[]),
+     ...(p.story?[['Hikâye','case-story']]:[]),
+     ...(p.contribution?[['Katkım','case-contribution']]:[]),
      ...(process?[['Tasarım ve üretim','case-design']]:[]),
      ...(actions?[['Belgeler ve bağlantılar','case-files']]:[]),
    ];
@@ -101,7 +106,8 @@ function show(p,key){
      </div>
      <div class="frame case-body">
        ${p.detail?`<section class="case-about case-section"><h2>${esc(p.storyLabel||(isGame?'Oyun fikri':'Çalışma hakkında'))}</h2><p>${esc(p.detail)}</p></section>`:''}
-       ${p.contribution?`<section class="case-contribution case-section"><h2>Katkım</h2><p>${esc(p.contribution)}</p></section>`:''}
+       ${p.story?`<section class="case-story case-section" id="case-story"><h2>Hikâye</h2><p>${esc(p.story)}</p></section>`:''}
+       ${p.contribution?`<section class="case-contribution case-section" id="case-contribution"><h2>Katkım</h2><p>${esc(p.contribution)}</p></section>`:''}
        ${player?`<section class="case-player case-section" id="case-video"><h2 id="video-title">${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
        ${process}${gallery}${audio}
        ${actions?`<section class="case-files case-section" id="case-files"><h2>Belgeler ve bağlantılar</h2>${actions}</section>`:''}
