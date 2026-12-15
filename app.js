@@ -1,17 +1,12 @@
 const groups={oyunlar:{title:'Oyunlar',sub:'Oynanış, bölüm tasarımı ve oyun sistemleri.',items:games},projelerim:{title:'Projelerim',sub:'Yazılım, veri ve yapay zekâ.',items:others},tezler:{title:'Tezler',sub:'Bitirme çalışmaları ve akademik araştırma.',items:theses},seslendirme:{title:'Seslendirme',sub:'Seçili Türkçe dublaj çalışmaları.',items:voice}};
-const grid=document.querySelector('#project-grid'), dlg=document.querySelector('#project-dialog');
-const dialogContent=document.querySelector('#dialog-inner');
+const grid=document.querySelector('#project-grid');
 const indexPage=document.querySelector('#portfolio-index');
 const casePage=document.querySelector('#game-case');
 const filters=document.querySelector('#game-filters');
-let active='', trigger=null, videoFetch=null, localVideoUrl=null;
+const showcase=document.querySelector('#showcase');
+const sectionTitle=document.querySelector('#section-title');
+let active='';
 let activeFilter='Tümü';
-function releaseVideo(){
- videoFetch?.abort();
- videoFetch=null;
- if(localVideoUrl)URL.revokeObjectURL(localVideoUrl);
- localVideoUrl=null;
-}
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function projectImg(p, css) {return p.image?'<img class="'+css+'" src="media/'+p.image+'" alt="'+esc(p.title)+' proje görseli" loading="lazy">':''}
 function card(p) {
@@ -45,33 +40,44 @@ function renderCards(){
  const shown=isGames&&activeFilter!=='Tümü'?sorted.filter(p=>p.tag.includes(activeFilter)||(activeFilter==='Araştırma'&&p.id==='timerift')):sorted;
  filters.hidden=!isGames;
  filters.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.filter===activeFilter)));
- document.querySelector('#project-count').textContent=shown.length+(active==='tezler'?' çalışma':' proje');
+ const unit={tezler:'çalışma',seslendirme:'yapım'}[active]||'proje';
+ document.querySelector('#project-count').textContent=shown.length+' '+unit;
  grid.innerHTML=shown.map(card).join('');
 }
 function section(key) {
  const g=groups[key];
  if(active===key)return;
  active=key;
- document.querySelector('#section-title').textContent=g.title;
+ sectionTitle.textContent=g.title;
  document.querySelector('#section-copy').textContent=g.sub;
  document.querySelectorAll('[data-section]').forEach(a=>{if(a.dataset.section===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ showcase.hidden=key!=='oyunlar';
+ indexPage.dataset.section=key;
  grid.classList.toggle('compact',key!=='oyunlar');
  renderCards();
 }
-function show(p,isGame=false){
- releaseVideo();
- const media=isGame?casePage:dialogContent;
- if(!isGame)trigger=document.activeElement;
- const player=p.video?`<video controls playsinline preload="metadata" poster="media/${esc(p.image)}"></video><div class="seek"><button type="button" data-skip="-10">−10 sn</button><input type="range" min="0" max="1" step=".1" value="0" aria-label="Oynatma konumu" disabled><button type="button" data-skip="10">+10 sn</button><a href="media/${esc(p.video)}" target="_blank" rel="noopener">Videoyu aç</a><span class="video-status" role="status">Video yükleniyor…</span></div>`:'';
- const source=player||projectImg(p,'dialog-image');
+function clearCase(){
+ const video=casePage.querySelector('video');
+ if(video){
+   video.pause();
+   video.removeAttribute('src');
+   video.load();
+ }
+ casePage.replaceChildren();
+}
+function show(p,key){
+ clearCase();
+ const isGame=key==='oyunlar';
+ const media=casePage;
+ const address=p.video?'media/'+esc(p.video):'';
+ const player=p.video?`<video controls playsinline preload="metadata" poster="media/${esc(p.image)}" aria-labelledby="video-title"></video><div class="player-footer"><p class="video-status" role="status" hidden>Video yüklenemedi.</p><a href="${address}" target="_blank" rel="noopener">Videoyu ayrı aç ↗</a></div>`:'';
  const list=[...(p.links||[]),...(p.docs||[])];
  const actions=list.length?'<div class="actions">'+list.map(([label,url])=>'<a class="button" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join('')+'</div>':'';
- const heading=isGame?'h2':'h3';
+ const heading='h2';
  const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='timerift'?'Konsept ve araştırma':'Tasarım ve üretim'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
  const gallery=p.gallery?.length?`<section class="project-gallery"><${heading}>Proje galerisi</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
  const audio=p.audio?`<div class="audio-sample"><${heading}>Seslendirme örneği</${heading}><audio controls preload="metadata" src="media/${esc(p.audio)}"></audio></div>`:'';
- if(isGame){
-   const stats=[['Teknoloji',p.tag],['Ekip ve rol',p.role||p.credit],['Yıl',p.year]].filter(([,value])=>value);
+   const stats=[[isGame?'Teknoloji':'Alan',p.tag],[isGame?'Ekip ve rol':'Çalışma',p.role||p.credit],['Yıl',p.year]].filter(([,value])=>value);
    const jumps=[
      ...(player?[[p.mediaKind==='Fragman'?'Fragmanı izle':'Oynanışı izle','case-video']]:[]),
      ...(process?[['Tasarım ve üretim','case-design']]:[]),
@@ -81,10 +87,10 @@ function show(p,isGame=false){
    media.dataset.project=p.id;
    media.innerHTML=`
      <div class="frame case-top">
-       <a class="back" href="#projeler">Tüm oyunlar</a>
+       <a class="back" href="#${isGame?'projeler':key}">← ${esc(groups[key].title)}</a>
        <div class="case-hero">
          <div class="case-intro">
-           <p class="tag">${esc(p.type)}</p><h1 tabindex="-1">${esc(p.title)}</h1>
+           ${p.type?`<p class="tag">${esc(p.type)}</p>`:''}<h1 tabindex="-1">${esc(p.title)}</h1>
            <p class="case-hook">${esc(p.headline||p.summary)}</p>
            ${p.headline?`<p>${esc(p.summary)}</p>`:''}
            ${shortcuts}
@@ -94,19 +100,14 @@ function show(p,isGame=false){
        <dl class="case-meta">${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
      </div>
      <div class="frame case-body">
-       ${p.detail?`<section class="case-about case-section"><h2>${esc(p.storyLabel||'Oyun fikri')}</h2><p>${esc(p.detail)}</p></section>`:''}
+       ${p.detail?`<section class="case-about case-section"><h2>${esc(p.storyLabel||(isGame?'Oyun fikri':'Çalışma hakkında'))}</h2><p>${esc(p.detail)}</p></section>`:''}
        ${p.contribution?`<section class="case-contribution case-section"><h2>Katkım</h2><p>${esc(p.contribution)}</p></section>`:''}
-       ${player?`<section class="case-player case-section" id="case-video"><h2>${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
+       ${player?`<section class="case-player case-section" id="case-video"><h2 id="video-title">${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
        ${process}${gallery}${audio}
        ${actions?`<section class="case-files case-section" id="case-files"><h2>Belgeler ve bağlantılar</h2>${actions}</section>`:''}
      </div>`;
    casePage.hidden=false;
    indexPage.hidden=true;
-   window.scrollTo(0,0);
-   media.querySelector('h1').focus({preventScroll:true});
- }else{
-   media.innerHTML=source+'<div class="dialog-body"><p class="tag">'+esc(p.tag)+'</p><h2 id="dialog-title">'+esc(p.title)+'</h2><p class="dialog-lead">'+esc(p.summary)+'</p>'+(p.detail?'<p>'+esc(p.detail)+'</p>':'')+(p.credit?'<p class="credit">'+esc(p.credit)+'</p>':'')+process+gallery+audio+actions+'</div>';
- }
  if(p.gallery?.length){
    const panel=media.querySelector('.project-gallery');
    const main=panel.querySelector('.gallery-main');
@@ -121,36 +122,11 @@ function show(p,isGame=false){
    panel.addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(b)pick(Number(b.dataset.image));});
    pick(0);
  }
- const video=media.querySelector('video'), slider=media.querySelector('input[type=range]');
+ const video=media.querySelector('video');
  if(video){
    const status=media.querySelector('.video-status');
-   const seek=t=>{if(Number.isFinite(video.duration))video.currentTime=Math.max(0,Math.min(t,video.duration));};
-   const sync=()=>{if(Number.isFinite(video.duration)){slider.max=video.duration;slider.disabled=false;slider.value=video.currentTime;status.hidden=true;}};
-   video.addEventListener('loadedmetadata',sync);
-   video.addEventListener('timeupdate',sync);
-   slider.addEventListener('input',()=>seek(Number(slider.value)));
-   media.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>seek(video.currentTime+Number(b.dataset.skip))));
-   const address='media/'+p.video;
-   if(typeof fetch==='function'&&typeof URL.createObjectURL==='function'){
-     const request=new AbortController();
-     videoFetch=request;
-     fetch(address,{signal:request.signal}).then(response=>{
-       if(!response.ok)throw new Error('Video yüklenemedi');
-       return response.blob();
-     }).then(blob=>{
-       if(request.signal.aborted)return;
-       localVideoUrl=URL.createObjectURL(blob);
-       video.src=localVideoUrl;
-     }).catch(()=>{
-       if(request.signal.aborted)return;
-       video.src=address;
-     });
-   }else video.src=address;
-   video.addEventListener('error',()=>{status.hidden=false;status.textContent='Oynatıcı yüklenemedi. Videoyu ayrı açabilirsin.';});
- }
- if(!isGame){
-   if(!dlg.open)dlg.showModal();
-   document.body.classList.add('modal-open');
+   video.addEventListener('error',()=>{status.hidden=false;});
+   video.src='media/'+p.video;
  }
 }
 function jumpTo(sectionId){
@@ -165,36 +141,37 @@ casePage.addEventListener('click',event=>{
  if(button)jumpTo(button.dataset.jump);
 });
 function route(initial=false){
- const raw=location.hash.slice(1);
- const [slug,anchor]=raw.split('/');
+ const [slug,anchor]=location.hash.slice(1).split('/');
+ if(slug==='main'&&!initial)return;
  const hash=slug==='diger'?'projelerim':slug;
  const hit=Object.entries(groups).find(([,g])=>g.items.some(p=>p.id===hash));
- const key=hit?hit[0]:groups[hash]?hash:hash==='projeler'?'oyunlar':active||'oyunlar';
+ const key=hit?hit[0]:Object.hasOwn(groups,hash)?hash:'oyunlar';
  section(key);
- const isGame=hit?.[0]==='oyunlar';
- if(!isGame&&!casePage.hidden){
-   releaseVideo();
-   casePage.hidden=true;
-   casePage.replaceChildren();
-   indexPage.hidden=false;
- }
  if(hit){
-   if(isGame&&dlg.open)dlg.close();
-   show(hit[1].items.find(p=>p.id===hash),isGame);
-   if(isGame&&anchor==='video')jumpTo('case-video');
+   if(casePage.hidden||casePage.dataset.project!==hash)show(hit[1].items.find(p=>p.id===hash),key);
+   if(anchor==='video'){
+     jumpTo('case-video');
+   }else{
+     window.scrollTo({top:0,behavior:'instant'});
+     casePage.querySelector('h1').focus({preventScroll:true});
+   }
  }else{
-   if(dlg.open)dlg.close();
-   if((hash==='projeler'||groups[hash])&&(!initial||key!=='oyunlar'))document.querySelector('#projeler').scrollIntoView();
+   casePage.hidden=true;
+   clearCase();
+   indexPage.hidden=false;
+   if(hash==='projeler')jumpTo('projeler');
+   else if(!initial){
+     window.scrollTo({top:0,behavior:'instant'});
+     (key==='oyunlar'?document.querySelector('#main'):sectionTitle).focus({preventScroll:true});
+   }
  }
+ document.title=(hit?casePage.querySelector('h1').textContent+' — ':key==='oyunlar'?'':groups[key].title+' — ')+'Çağan Üstündağ · Portföy';
 }
 window.addEventListener('hashchange',()=>route());
-document.querySelector('.close').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',event=>{if(event.target===dlg)dlg.close()});
-dlg.addEventListener('close',()=>{
- if(casePage.hidden)releaseVideo();
- document.body.classList.remove('modal-open');
- dialogContent.replaceChildren();
- if(casePage.hidden&&groups[active].items.some(p=>p.id===location.hash.slice(1)))history.replaceState(null,'','#'+active);
- if(casePage.hidden&&trigger instanceof HTMLElement&&trigger.isConnected)trigger.focus();
+document.querySelector('.nav').addEventListener('click',event=>{
+ const link=event.target.closest('a[href^="#"]');
+ if(link?.hash!==location.hash||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ route();
 });
 route(true);
