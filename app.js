@@ -74,19 +74,17 @@ function show(p,key){
  const list=[...(p.links||[]),...(p.docs||[])];
  const actions=list.length?'<div class="actions">'+list.map(([label,url])=>'<a class="button" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join('')+'</div>':'';
  const heading='h2';
- const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='timerift'?'Konsept ve araştırma':'Tasarım ve üretim'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
+ const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.gdd?'Formlar ve bölüm tasarımı':p.id==='timerift'?'Konsept ve araştırma':'Tasarım ve üretim'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
  const gallery=p.gallery?.length?`<section class="project-gallery"><${heading}>Proje galerisi</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
  const audio=p.audio?`<div class="audio-sample"><${heading}>Seslendirme örneği</${heading}><audio controls preload="metadata" src="media/${esc(p.audio)}"></audio></div>`:'';
    const stats=[
      ...(isGame?[['Rolüm',p.role],['Ekip',p.team||(!p.role?p.credit:'')],['Teknoloji',p.tag]]:[['Alan',p.tag],['Çalışma',p.credit]]),
      ['Yıl',p.year]
    ].filter(([,value])=>value);
+   const gdd=p.gdd&&document.getElementById(p.gdd);
    const jumps=[
      ...(player?[[p.mediaKind==='Fragman'?'Fragmanı izle':'Oynanışı izle','case-video']]:[]),
-     ...(p.story?[['Hikâye','case-story']]:[]),
-     ...(p.contribution?[['Katkım','case-contribution']]:[]),
-     ...(process?[['Tasarım ve üretim','case-design']]:[]),
-     ...(actions?[['Belgeler ve bağlantılar','case-files']]:[]),
+     ...(gdd?[['GDD’yi aç','case-gdd']]:actions?[['Belgeler ve bağlantılar','case-files']]:[]),
    ];
    const shortcuts=jumps.length?`<div class="case-shortcuts">${jumps.map(([label,id],i)=>`<button type="button" class="button ${i===0?'primary':''}" data-jump="${id}">${label}</button>`).join('')}</div>`:'';
    media.dataset.project=p.id;
@@ -103,17 +101,21 @@ function show(p,key){
          ${p.image?`<figure>${projectImg(p,'')}${p.imageLabel?`<figcaption>${esc(p.imageLabel)}</figcaption>`:''}</figure>`:''}
        </div>
        <dl class="case-meta">${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+       ${gdd?'<details class="case-gdd case-section" id="case-gdd"><summary>Oyun tasarım belgesi (GDD)</summary><div class="gdd-document"></div></details>':''}
      </div>
      <div class="frame case-body">
+       ${p.detail||p.story||p.contribution?`<div class="case-overview">
        ${p.detail?`<section class="case-about case-section"><h2>${esc(p.storyLabel||(isGame?'Oyun fikri':'Çalışma hakkında'))}</h2><p>${esc(p.detail)}</p></section>`:''}
        ${p.story?`<section class="case-story case-section" id="case-story"><h2>Hikâye</h2><p>${esc(p.story)}</p></section>`:''}
        ${p.contribution?`<section class="case-contribution case-section" id="case-contribution"><h2>Katkım</h2><p>${esc(p.contribution)}</p></section>`:''}
+       </div>`:''}
        ${player?`<section class="case-player case-section" id="case-video"><h2 id="video-title">${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
        ${process}${gallery}${audio}
        ${actions?`<section class="case-files case-section" id="case-files"><h2>Belgeler ve bağlantılar</h2>${actions}</section>`:''}
      </div>`;
    casePage.hidden=false;
    indexPage.hidden=true;
+   if(gdd)media.querySelector('.gdd-document').append(gdd.content.cloneNode(true));
  if(p.gallery?.length){
    const panel=media.querySelector('.project-gallery');
    const main=panel.querySelector('.gallery-main');
@@ -138,8 +140,14 @@ function show(p,key){
 function jumpTo(sectionId){
  const target=document.getElementById(sectionId);
  if(!target)return;
- target.setAttribute('tabindex','-1');
- target.focus({preventScroll:true});
+ const summary=target.querySelector(':scope > summary');
+ if(summary){
+   target.open=true;
+   summary.focus({preventScroll:true});
+ }else{
+   target.setAttribute('tabindex','-1');
+   target.focus({preventScroll:true});
+ }
  target.scrollIntoView();
 }
 casePage.addEventListener('click',event=>{
@@ -155,8 +163,8 @@ function route(initial=false){
  section(key);
  if(hit){
    if(casePage.hidden||casePage.dataset.project!==hash)show(hit[1].items.find(p=>p.id===hash),key);
-   if(anchor==='video'){
-     jumpTo('case-video');
+   if(anchor==='video'||anchor==='gdd'){
+     jumpTo('case-'+anchor);
    }else{
      window.scrollTo({top:0,behavior:'instant'});
      casePage.querySelector('h1').focus({preventScroll:true});

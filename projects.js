@@ -40,22 +40,19 @@ const games = [
     team: "Kolsuzlar Studio (3 kişi)",
     role: "Unity Developer, bölüm ve oyun tasarımı",
     headline: "Üç ruh, tek beden",
-    summary: "Su, Doğa ve Karanlık formları arasında geçiş yaparak platformları aş, çevre bulmacalarını çöz ve düşmanlarla savaş.",
-    detail: "Geniş boşlukları ve suyu Su formuyla geçiyorsun. Ağır bir taşı yerinden oynatmak için Doğa’ya, düşmanlarla karşılaşınca veya bir uçurumu kancayla aşman gerektiğinde Karanlık’a geçiyorsun. Bölümün rotası, hangi formu ne zaman seçtiğine göre açılıyor.",
-    story: "Doğa Ana, başkalarını kurtarırken hayatlarını kaybeden Su savaşçısını, ormanın koruyucusunu ve gölge savaşçısını Tek Beden Sınavı’na çağırır. Artık bir bedeni paylaşırlar ve aynı anda yalnızca biri kontrolü alabilir. Başta her biri kendi yolunda diretse de sınav ilerledikçe ne zaman öne çıkacaklarını ve ne zaman kontrolü bırakacaklarını öğrenirler. Sonunda Doğa Ana onlara, ayrı ayrı mı yoksa birlikte mi var olmak istediklerini sorar.",
-    contribution: "Oyunun fikri ve hikâyesi üzerinde çalıştım, bölüm tasarımını üstlendim ve Unity geliştiricisi olarak projeye katkı verdim. Su, Doğa ve Karanlık’ın hangi sırada devreye gireceğini harita akışına işledim. Su ve Doğa rotalarının eskizlerinde platform boşluklarını, taşla açılan kapıyı ve dikey geçişleri planladım.",
+    summary: "Su’yla boşlukları aş, Doğa’yla yolu aç, Karanlık’la savaş. Geçidi açan yetenek bir sonraki engelde işe yaramayabilir.",
+    story: "Doğa Ana, hayatlarını kaybeden Su savaşçısını, ormanın koruyucusunu ve gölge savaşçısını Tek Beden Sınavı’na çağırır. Üçü aynı bedene bağlanır ve kontrolü sırayla alır. Her engel, aralarından birinin öne çıkmasını gerektirir. Sınavın sonunda onları bir karar bekler. Dünyaya ayrı ayrı mı dönecekler, birlikte mi?",
+    contribution: "Oyun fikrini ve hikâyeyi geliştirdim, bölüm tasarımını üstlendim ve oyunun Unity’de geliştirilmesinde çalıştım. Harita eskizlerinde Su’nun sıçrama mesafesini, Doğa’nın taşı iterek açtığı kapıyı ve dikey geçişleri planladım. Bölüm akışını, oyuncunun her formun yeteneğini öğrendikten sonra onu farklı bir engelde kullanacağı şekilde kurdum.",
     process: [
-      ["Su · Sıçrama ve yüzme","Asılı platformların arasını Su formunun sıçrama mesafesine göre açtım. Harita planındaki göl, üzerinden atlanamayacak kadar geniş. Oyuncu bu kez yüzerek ilerliyor."],
-      ["Doğa · Taş ve ağaç asansörü","Doğa formu taşı işaretli düzeneğe itip kapıyı açıyor. Labirentte sıçramanın yetmediği noktalarda yerden büyüyen ağaç oyuncuyu yukarı taşıyor."],
-      ["Karanlık · Çatışma ve kanca","Karanlık formu mağara platformlarında ateş edebiliyor. Bölüm planında arena karşılaşmasının ardından kancayla dikey geçiş var. Fragmanda kancayla bir engelin üzerinden geçildiği görülüyor."],
-      ["Sekiz aşamalı harita planı","Su açılışı, taş bulmacası ve ilk mağara çatışması form yeteneklerini sırayla tanıtıyor. Labirent, arena, göl ve kancalı geçiş, finaldeki son taş düzeneğine bağlanıyor."],
-      ["Görsel ve işitsel geri bildirim","Su bölgesindeki canlı mavi, Doğa’nın orman tonları ve Karanlık’ın siyah-beyaz görünümü form değişimlerini belirginleştiriyor. Teslimde sıçrama, kanca, taş sürükleme ve asansör için ayrı sesler bulunuyor."]
+      ["Su","Açılışta geniş platform aralıkları Su’nun uzun sıçrayışını öğretir. Göl geçişi ise oyuncuyu yüzmeye yönlendirir."],
+      ["Doğa","Ağır taş bir kapıyı açar. Labirentin yüksek noktalarında yerden büyüyen ağaç, asansör görevi görür."],
+      ["Karanlık","Mağarada ateş ederek düşmanları geçersin. Dikey geçişte kanca, zemine basmadan ilerlemeni sağlar."]
     ],
     image: "elements-ss5.webp",
     video: "elements.mp4",
     videoTitle: "Elements fragmanı",
     mediaKind: "Fragman",
-    mediaDetail: "35 sn · Oyun içi görüntüler ve oyunda kullanılan sesler",
+    mediaDetail: "35 sn · Oyun içi görüntüler ve sesler",
     gallery: [
       "elements.webp",
       "elements-ss8.webp",
@@ -72,9 +69,7 @@ const games = [
       "Su formu için sıçrama ve yüzme rotası eskizi",
       "Doğa formunda taşı ve yükseltiyi yerleştirdiğimiz bölüm eskizi"
     ],
-    docs: [
-      ["GDD ve bölüm tasarımı özeti","docs/elements.html"]
-    ]
+    gdd: "elements-gdd"
   },
   {
     id: "synthetic",
