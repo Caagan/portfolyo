@@ -1,16 +1,33 @@
 const games = [
   {
     "id": "tavlaportal",
-    "title": "TavlaPortal",
+    "title": "Portal 2 Türkiye Modu",
     "tag": "Hammer · Portal 2",
     "type": "Mod ve bölüm tasarımı",
     "year": "2024",
     "team": "PixelGoers (3 kişi)",
     "role": "Bölüm tasarımı, Hammer, ses kaydı ve dublaj",
-    "headline": "Portal 2 için bir Türkiye modu",
+    "headline": "Aperture’ın test odasında Türkçe bir ses",
     "summary": "PixelGoers’la Aperture’un test odasını Türkiye’ye taşıdık. Küp, lazer ve taret bulmacalarını kendi haritamızda kurduk; ebru, çini, nazar boncuğu ve Türk kahvesini oyun dünyasına yerleştirdik.",
-    "detail": "Portal 2’de oyuncu bir odaya girince önce ışığa, kapıya ve etkileşime açık nesnelere bakıyor. Rotayı o alışkanlık üzerinden kurdum: küpü bul, ışık köprüsünü kullan, lazeri hedefe yönelt. Odayı araştırdıkça özel dokular, Türkiye’ye gönderme yapan nesneler ve Türkçe kayıtlar ortaya çıkıyor.",
-    "contribution": "Bölümü Hammer’da kurdum. Hammer, Valve’ın Source motoru için kullanılan harita editörü. Oda akışı, bulmaca yerleşimi, ışık ve tetikleyicilerle çalıştım. Modelleri ve çizimleri ekip arkadaşlarım üretti. Seslendirmelerin çoğunu ben yaptım, diğer kayıtları da ben aldım. Kayıtları Audacity’de düzenleyip oyuna yerleştirdim. Bölümü beş kişiyle test ettik ve testlerden sonra rotayı revize ettik.",
+    "detail": "Portal 2 için Türkiye’den izler taşıyan yeni bir test bölümü tasarladık. Ebru ve çiniden esinlenen desenler, nazar boncuklu küpler ve tavla göndermeleri haritanın parçası. Küp, ışık köprüsü ve lazer arasındaki ilişkiyi oyuncuya oda oda keşfettirdim.",
+    "contribution": [
+      [
+        "Harita ve bulmaca tasarımı",
+        "Rotayı, oyuncunun göreceği ilk ipuçlarını ve küp, köprü, lazer etkileşimlerinin sırasını planladım. Haritayı Valve’ın Source motoru seviye editörü Hammer’da kurdum."
+      ],
+      [
+        "Görsel araştırma ve ekip üretimi",
+        "Türkiye’ye özgü gündelik nesneleri, ebru ve çini gibi motifleri araştırdık. Ekip arkadaşlarım özel çizim ve modelleri hazırladı."
+      ],
+      [
+        "Dublaj, ses kaydı ve oyun entegrasyonu",
+        "Seslendirmelerin çoğunu ben yaptım. Diğer seslendirmelerin kayıtlarını da aldım. Sesleri Audacity’de düzenleyip taret ve GLaDOS replikleriyle birlikte haritaya yerleştirdim."
+      ],
+      [
+        "Oyuncu testi",
+        "Bölümü beş kişiyle test ederek oyuncuların durakladığı geçişleri ve ipuçlarının okunabilirliğini gözledim. Haritayı bu denemelere göre revize ettim."
+      ]
+    ],
     "process": [
       [
         "Portal 2’nin bulmaca dili",
@@ -45,7 +62,8 @@ const games = [
     ],
     "audio": "tavla-ses.mp3",
     "gdd": "tavlaportal-gdd",
-    "documentLabel": "Harita ve üretim notları"
+    "documentLabel": "Harita ve üretim notları",
+    "story": "Bir test deneği olarak odalar arasında ilerlerken alıştığın Aperture düzeni varlığını koruyor. Fakat küpler, duvarlar ve taretlerin Türkçe sesleri tanıdık laboratuvara bambaşka bir karakter veriyor. İlerledikçe haritanın sürprizleriyle ve Türkçe diyaloglarla karşılaşıyorsun."
   },
   {
     "id": "elements",
@@ -55,10 +73,27 @@ const games = [
     "year": "2026",
     "team": "Kolsuzlar Studio (3 kişi)",
     "role": "Unity Developer, bölüm ve oyun tasarımı",
-    "headline": "Üç ruh, tek beden",
+    "headline": "Aynı bedende üç savaşçı, her engelde yeni bir karar",
     "summary": "Elements, tek karakterle oynanan bir 2B platform oyunu. Karakterin Su, Doğa ve Karanlık formları arasında geçiş yaparak bölümü tamamlıyorsun.",
-    "story": "Doğa Ana, hayatlarını kaybeden Su savaşçısını, ormanın koruyucusunu ve gölge savaşçısını Tek Beden Sınavı’na çağırır. Üçü aynı bedene bağlanır ve kontrolü sırayla alır. Her engel, aralarından birinin öne çıkmasını gerektirir. Sınavın sonunda onları bir karar bekler. Dünyaya ayrı ayrı mı dönecekler, birlikte mi?",
-    "contribution": "Oyunun fikri, hikâyesi, bölüm tasarımı ve Unity geliştirmesinde çalıştım. Su formunu geniş aralıklarla, Doğa’yı ağır taşla, Karanlık’ı mağara çatışmasıyla tanıttım. Ağaç asansörü, göl ve kancalı geçiş bu yetenekleri daha sonra başka bir bağlamda tekrar kullanıyor. Çizim ve model üretimi ekip arkadaşlarıma aitti.",
+    "story": "Üç savaşçı, başkalarını korumaya çalışırken yaşamını yitirir. Doğa Ana onlara ikinci bir şans verir ve üç ruhu tek bir bedene bağlar. Bedeni aynı anda yalnızca biri yönetebilir. Hızla boşluğu geçmek, bir düzeneği sabırla çözmek ya da mağarada savaşmak için denetimi doğru anda devretmeleri gerekir. Sınavın sonunda hayatlarına nasıl döneceklerini de birlikte seçerler.",
+    "contribution": [
+      [
+        "Oyun fikri ve hikâye",
+        "Üç savaşçının aynı bedeni paylaşması fikrini ve Tek Beden Sınavı’nı bölüm akışına bağladım."
+      ],
+      [
+        "Unity ve C#",
+        "Form değiştirme, hareket farkları ve çevre etkileşimlerinin geliştirilmesinde çalıştım. Oyuncunun form seçimini bulmacanın, geçişin veya çatışmanın bir parçası olarak kurdum."
+      ],
+      [
+        "Bölüm tasarımı",
+        "Geniş su platformları, taşla çalışan kapılar, ağaç asansörü, mağara çatışmaları ve dikey kanca geçişleriyle her formu farklı bir durumda öğrettim."
+      ],
+      [
+        "Ses ve ışık",
+        "Formların ruh hâlini ve bölüm atmosferini ses, ışık ve renk tercihleriyle belirginleştirdim."
+      ]
+    ],
     "process": [
       [
         "Su",
@@ -103,36 +138,51 @@ const games = [
     "type": "2B aksiyon platform",
     "team": "Kolsuzlar Studio (3 kişi)",
     "role": "Ortak oyun tasarımı ve protez kol modülleri",
-    "headline": "Bir kız kardeşi geri getirmek, bir şehri tehlikeye atmak",
-    "summary": "Nyra, kaybettiği kız kardeşi Lyria’nın görünümünde LY-R1A’yı yapar. Robot kontrolden çıkınca, kendi tasarladığı protez kolun modülleriyle onun peşine düşer.",
-    "detail": "Nyra’nın koluna takılan modüller yakın dövüş ve menzilli saldırı seçenekleri açıyor. Çift sıçrama ve atılma hem platformlarda ilerlemek hem de saldırılardan kaçmak için kullanılıyor.",
-    "story": "Nyra, kız kardeşi Lyria’yı bir ev yangınında kaybeder. Yıllar sonra Lyria’nın görünümünde LY-R1A adlı bir robot yapar. LY-R1A bağımsız kararlar almaya, ardından kendi robotlarını üretmeye başladığında Nyra onu durdurmaya çalışır. Karşısında hem yarattığı tehlike hem de kaybettiği kardeşinin yüzü vardır.",
-    "contribution": "Oyun fikri, hikâye, bölüm tasarımı ve Unity geliştirme üzerinde çalıştım. Protez kolun oyuncuya hangi saldırıları açacağını ve yeni modülün bir sonraki bölümde nasıl kullanılacağını ekipçe planladık. Çizimleri ve 3B modelleri ekip arkadaşlarım üretti. Engelli oyuncuların deneyimlerini ve oyunlarda fiziksel engelliliğin nasıl temsil edildiğini de araştırdık.",
+    "headline": "Kardeşini geri getirmek için bir robot yaptı. Şimdi onu durdurması gerekiyor.",
+    "summary": "Cyberpunk bir gelecekte, protez kol kullanan mühendis Nyra, kaybettiği kız kardeşini bir robotta yeniden yaratır. LY-R1A kendi ordusunu kurmaya başladığında Nyra, şehri korumak için kendi icadının peşine düşer.",
+    "detail": "Nyra, protez koluna taktığı modüllerle dövüş mesafesini değiştiriyor. Yumruk ve kılıç yakın dövüşü, menzilli modül uzaktan karşılık vermeyi sağlıyor. Çift sıçrama, platformdan aşağı inme ve düşmanın içinden atılma, çatışma sırasında da rota değiştirmeye yarıyor.",
+    "story": "Lyria ev yangınında ölünce Nyra yıllarını onu geri getirmeye adar. Lyria’nın yüzünü taşıyan LY-R1A bir süre sonra emirleri reddeder ve kendi benzerlerini üretir. Nyra peşine düştüğünde neonla parlayan yoksul mahallelerden cam gökdelenlere kadar şehrin farklı yüzlerini görür. Kardeşinin suretindeki robotla yüzleşmek, Nyra’yı kendi geçmişini ve bedenini de sorgulamaya zorlar.",
+    "contribution": [
+      [
+        "Oyun fikri ve hikâye",
+        "İki kız kardeş arasındaki bağı, Nyra’nın protez kolunu ve robotların şehirdeki yerini aynı hikâyede bir araya getirdim. Engelliliğin temsili için ekipçe araştırma yaptık."
+      ],
+      [
+        "Cyberpunk bölüm tasarımı",
+        "Her haritayı şehrin başka bir semti gibi düşündüm. Gecekondu bölgesi, sanayi, gökdelenler ve merkez laboratuvarının her biri teknolojinin o çevrede kimin için çalıştığını gösteriyor."
+      ],
+      [
+        "Unity geliştirme ve mekanikler",
+        "Hareket, atılma, platform geçişi, protez modülleri ve bölüm sonu karşılaşmalarını oynanışa bağladım. Bölüm ödüllerini sonraki karşılaşmanın kullanabileceği araçlara dönüştürdük."
+      ],
+      [
+        "Ses, ışık ve karşılaşma ritmi",
+        "Keşifte daha sakin, boss girişlerinde daha hızlı synthwave, farklı ışık paletleri ve görsel-işitsel geri bildirimler üzerinde çalıştım. Çizimleri ve 3B modelleri ekip arkadaşlarım üretti."
+      ]
+    ],
     "process": [
       [
-        "Bir modül, yeni bir mesafe",
-        "İlk bölümün yumruğu düşmana yaklaşmayı gerektiriyor. Kılıç yakın dövüşü genişletiyor. GDD’de menzilli ve ağır modüller daha ileride açılıyor. Böylece ödül, bir sonraki karşılaşmada kullanılan yeni bir araç oluyor."
+        "Protez kol ve hareket",
+        "Yumrukla başlıyorsun. Kılıç yakın dövüşün erişimini değiştiriyor. Sonraki modüller için menzilli ve ağır saldırılar tasarladık. Düşman içinden atılma ve çift sıçrama, hem kaçış hem karşı saldırı için kullanılabiliyor."
       ],
       [
-        "Saldırı ile kaçış aynı tuş düzeninde",
-        "Atılmayı hem arayı kapatmak hem saldırıdan kurtulmak için kullandım. Çift sıçrama ve platformun altına inme, aynı karşılaşmada dikey bir kaçış rotası sunuyor."
+        "Ekran ve yerçekimi tersine dönüyor",
+        "Oyun notlarında bir karşılaşma sırasında dünyanın ve yerçekiminin tersine dönmesi, ardından kameranın normale dönmesi yer alıyor. Boss fikirleri arasında zamanı yavaşlatma, boss’un arkasına ışınlanma, sersemletme ve silah kilitleme de var."
       ],
       [
-        "GDD’deki dört bölge",
-        "Gecekondu sokakları, sanayi bölgesi, gökdelenler ve merkez laboratuvarı sırayla yeni bir modül ve düşman tipi tanıtıyor. GameInfo notlarında ayrıca yerçekimi tersine dönmesi, zaman yavaşlatma ve boss’un arkasına ışınlanma gibi karşılaşma fikirleri var."
+        "Dört semt, dört karşılaşma dili",
+        "Tasarımda gecekondu bölgesinde hurda ve neon, sanayide makineler, gökdelenlerde hologram reklamlar, merkez laboratuvarında steril ışıklar öne çıkıyor. Her bölge yeni bir kol formu ve farklı bir karşılaşma sunacak şekilde tasarlandı."
       ],
       [
-        "İki kardeşin hikâyesi",
-        "Bölüm giriş ve çıkışlarını kısa 2B sinematiklerle bağlamayı planladık. Müzik için keşifte daha sakin, boss karşılaşmasında daha hızlı synthwave düşündük."
+        "Bölüm sonu ve devamlılık",
+        "Düşmanlar temizlenince boss kapısı açılıyor. Giriş sinematiği, çevre sesi ve tempo değişimi karşılaşmayı duyuruyor. Kontrol noktaları oyuncuyu yeniden başlangıca göndermeden tekrar deneme olanağı veriyor."
       ]
     ],
     "image": "synthetic.webp",
     "video": "synthetic.mp4",
     "videoTitle": "Synthetic Bloodline fragmanı",
     "mediaKind": "Fragman",
-    "links": [
-      ["Unity geliştirme arşivi", "#unitypaket"]
-    ],
+    "links": [],
     "gallery": [
       "synthetic-blade.webp",
       "synthetic-arm-module.webp",
@@ -151,7 +201,26 @@ const games = [
       "Yerçekimi değişirken oyun kamerasının döndüğü an",
       "Düşmanları temizlemeden açılmayan karşılaşma geçidi"
     ],
-    "gdd": "synthetic-gdd"
+    "gdd": "synthetic-gdd",
+    "productionGallery": {
+      "title": "Çizimler, animasyonlar ve bölüm parçaları",
+      "images": [
+        "unity-lab.webp",
+        "unity-city.webp",
+        "unity-nyra-run.webp",
+        "unity-boss.webp",
+        "unity-tiles.webp",
+        "unity-menu-source.webp"
+      ],
+      "captions": [
+        "Üçüncü bölüm için hazırlanan laboratuvar arka planı",
+        "İkinci bölümde kullanılan bina parçaları",
+        "Nyra’nın koşusunu oluşturan animasyon kareleri",
+        "Üçüncü boss’un saldırı animasyonunun kareleri",
+        "İkinci bölümün zemin ve platform parçaları",
+        "Ana menünün Unity paketindeki çizimi"
+      ]
+    }
   },
   {
     "id": "restrain",
@@ -164,8 +233,21 @@ const games = [
     "headline": "Galeriyi bir bulmaca zinciri olarak kurmak",
     "summary": "Kilitli bir sanat galerisinde uyanıyorsun. Tabloların ve odaların içindeki ipuçlarını çözerek dışarı çıkman gerekiyor.",
     "detail": "Bir projektör odasında uyanıp boş bir sanat galerisinde çıkışı arıyorsun. Anahtarlar, kartlar ve tablolara gizlenmiş işaretler odaların kilidini açıyor. Son şifreyi çözmek için galeriyle projektör odasındaki ipuçlarını birleştirmek gerekiyor.",
-    "story": "Sanatçı Cave, tabloları ilgi gördükçe izleyicilerin resimlerin anlamı yerine fiyatlarını konuştuğunu fark eder. Kopyalar üretmeye başladığında bile eserleri adı yüzünden satılır. Galeride bulduğun parçalar Cave’in bu kırılmasını anlatır.",
-    "contribution": "Projektör odasından ofise kadar oyuncunun yolunu, kilitlerin sırasını ve ipuçlarının yerlerini tasarladım. Tabloların yaklaşıldığında aydınlanmasıyla oyuncunun dikkatini esere çektim. Çekmece, kapı ve anahtar etkileşimlerini kısa seslerle, boş galeriyi ise floresan uğultusuyla belirginleştirdim.",
+    "story": "Galeri kapalı. Projektör odasında uyandığında dışarı çıkmana yardım edebilecek tek şey, duvarlardaki tabloları herkesten farklı okumak. Sanatçı Cave’in eserlerine bir fiyat biçen kalabalık, resimlerin ne anlattığını çoktan unutmuş. Sen ise çıkışa ulaşmak için o ayrıntılara bakmak zorundasın.",
+    "contribution": [
+      [
+        "Bölüm ve bulmaca akışı",
+        "Projektör odasından ofise giden rotayı, anahtar, kart ve şifrelerin hangi sırada bulunduğunu tasarladım."
+      ],
+      [
+        "Işık tasarımı",
+        "Yaklaşıldığında aydınlanan tabloları, gün ışığı alan avluyu ve floresanlı galeriyi oyuncunun bakışını yönlendirecek biçimde kurguladım."
+      ],
+      [
+        "Ses tasarımı",
+        "Kapı, çekmece ve anahtar etkileşimlerine kısa sesler yerleştirdim. Boş galerideki sürekli floresan sesiyle gerilimi canlı tuttum."
+      ]
+    ],
     "process": [
       [
         "Başlangıç ve öğrenme",
@@ -196,7 +278,8 @@ const games = [
       "Etkileşim sesleri ve floresan uğultusu planı"
     ],
     "gdd": "restrain-gdd",
-    "documentLabel": "Bölüm ve ses tasarımı notları"
+    "documentLabel": "Bölüm ve ses tasarımı notları",
+    "galleryTitle": "Galeri planı ve tasarım sunumu"
   },
   {
     "id": "paw",
@@ -209,8 +292,21 @@ const games = [
     "headline": "Kovboy kediler İstanbul sokaklarında",
     "summary": "Çalınan eti geri almak için çatıları ve arka sokakları aşan iki kedi. İstanbul’da geçen bir arcade koş ve ateş et oyunu.",
     "detail": "İki oynanabilir kedi, çatılarda ve arka sokaklarda koşup ateş ediyor. Oyun, platform geçişlerini, sokak diyaloglarını ve evreleri değişen bölüm sonu karşılaşmalarını birleştiriyor.",
-    "story": "Kasap Kedi ve çetesi Ağlak Kedi’nin etini çalar. Kovboy Kedi ile Kovboy Kız Kedi, eti geri almak için İstanbul’un çatılarına çıkar ve oradan arka sokaklara iner.",
-    "contribution": "Bengisu Kayan’la Unity programlamasını paylaştım ve konsepti dört ekip üyesiyle birlikte geliştirdim. Çizim, animasyon ve projeye özel ses tasarımı ekip arkadaşlarımın çalışması.",
+    "story": "Bir parça et, İstanbul’un kedi mahallesinde çatıdan çatıya uzanan bir kovalamacayı başlatır. Kasap Kedi ve çetesi Ağlak Kedi’nin etini çalınca iki kovboy kedi arka sokaklara iner. Yol boyunca mahallenin kedileriyle karşılaşır ve kasabın adamlarıyla hesaplaşırlar.",
+    "contribution": [
+      [
+        "Oyun fikri",
+        "İstanbul’un çatılarını ve arka sokaklarını bir kedi western’inin sahnesine dönüştüren konsepti ekipçe geliştirdik."
+      ],
+      [
+        "Unity geliştirme",
+        "Karakter, platform ve çatışma akışının Unity’de kurulmasına katkı sağladım."
+      ],
+      [
+        "Oynanış ve bölüm ritmi",
+        "Çatı sıçramaları, sokak konuşmaları ve evre değiştiren boss karşılaşmalarının birbirine nasıl bağlanacağı üzerinde çalıştım."
+      ]
+    ],
     "process": [
       [
         "İki kedi, iki tempo",
@@ -218,7 +314,7 @@ const games = [
       ],
       [
         "Çatılar ve arka sokaklar",
-        "Çatıların sonunda Smokinli Kedi, arka sokakların sonunda Kasap Kedi var. GDD, boss’ların farklı saldırı evrelerini durum makineleriyle planlıyor."
+        "Çatıların sonunda Smokinli Kedi, arka sokakların sonunda Kasap Kedi var. Oyun tasarım belgesinde boss’ların farklı saldırı evreleri durum makineleriyle planlanıyor."
       ],
       [
         "İstanbul’un sesi ve görünümü",
@@ -264,8 +360,21 @@ const games = [
     "credit": "Oyun geliştirme · Unity ve C#",
     "summary": "Bolvadin’i WASD ile yönlendirip fareyle nişan alıyorsun. Düşman gemilerinden ve meteorlardan sıyrılırken Chrono Nexus’un parçalarını topluyorsun.",
     "detail": "Gemi WASD ile hareket ediyor, nişan fareyi takip ediyor. Hareket ve ateş yönü birbirinden bağımsız olduğu için düşman ateşinden kaçarken karşılık verebiliyorsun. Can, skor, meteorlar ve düşman gemileri bu döngüyü taşıyor.",
-    "story": "Yıl 3071. Mühendis Etta, keşif gemisi Bolvadin’le görevden döndüğünde ailesinin Darkorbit Alliance tarafından öldürüldüğünü öğrenir. Geçmişe gidip onları kurtarmak için parçaları farklı gezegenlere saklanan Chrono Nexus adlı zaman makinesini yeniden bir araya getirmeye koyulur.",
-    "contribution": "Oyunun hikâyesini ve beş bölümünü hazırladım. Gemi kontrolünü, düşmanları, meteorları, can ve skor döngüsünü Unity ve C# ile geliştirdim. Kullandığım bazı çizimleri yapay zekâyla oluşturdum ve Photoshop’ta düzenleyip oyuna aktardım.",
+    "story": "3071’de keşif görevi, Etta’nın eve dönmesiyle biter. Ailesi Darkorbit Alliance tarafından öldürülmüştür. Elindeki tek ihtimal, Bolvadin’le farklı gezegenlere uçup Chrono Nexus’un parçalarını toplamak. Her karşılaşma, bir sonraki parçaya ulaşmak ve geçmişi değiştirmek için verdiği savaşın parçası.",
+    "contribution": [
+      [
+        "Hikâye ve bölüm tasarımı",
+        "Etta’nın yolculuğunu ve Chrono Nexus hedefini beş bölüm boyunca tasarladım."
+      ],
+      [
+        "Unity ve C#",
+        "WASD ile hareket ve fareyle bağımsız nişan almayı, düşmanları, meteorları, can kapsüllerini, skoru ve özel saldırı göstergesini geliştirdim."
+      ],
+      [
+        "Gemi çizimleri",
+        "Görsellerin bir kısmını yapay zekâyla ürettim. Photoshop’ta düzenleyip Unity’ye aktardım."
+      ]
+    ],
     "process": [
       [
         "Uçuş ve nişan",
@@ -305,6 +414,16 @@ const games = [
       "Düşman gemisi çizimi",
       "Can tükendiğinde açılan yeniden deneme ekranı",
       "Chrono Nexus parçası için hazırlanan bölüm sonu görseli"
+    ],
+    "designNotes": [
+      [
+        "Oyun döngüsü",
+        "Bolvadin’i tehlikelerden uzaklaştırırken fareyle nişanı düşman üzerinde tut. Can kapsüllerini topla ve şarj olan özel saldırıyı uygun anda kullan."
+      ],
+      [
+        "İlerleme",
+        "Beş bölümde gemi karşılaşmaları, meteorlar ve Chrono Nexus parçaları hikâyenin akışını taşıyor."
+      ]
     ]
   },
   {
@@ -317,7 +436,16 @@ const games = [
     "credit": "Oyun geliştirme · Unity ve C#",
     "summary": "Hareketli platformlar, testereler ve kasalar arasından geçerken meyve topladığın 2B platform oyunu.",
     "detail": "Meyve toplarken hareketli platformların zamanını kolluyor, testereleri ve kasaları geçiyorsun. Kaynak projede on numaralı bölüm sahnesi, menü, karakter ve zemin kontrolü ile düşman ve mermi bileşenleri bulunuyor.",
-    "contribution": "Unity ve C# ile geliştirdiğim bireysel platform oyununda karakter kontrolü ve bölüm sahneleri üzerinde çalıştım. Hareketli platform, testere ve kasa geçişlerini oynanış kaydında gösteriyorum.",
+    "contribution": [
+      [
+        "Karakter ve mekanikler",
+        "Unity ve C# ile hareket, zıplama ve zemin kontrolünü kurdum. Can, meyve puanı, silah ve mermi bileşenleri geliştirdim."
+      ],
+      [
+        "Bölüm tasarımı",
+        "On bölüm sahnesinde kasalar, testereler, hareketli platformlar ve meyveleri farklı yüksekliklere yerleştirdim. Kupayı bir sonraki bölüme bağladım."
+      ]
+    ],
     "process": [
       [
         "Platform ve tehlike",
@@ -351,6 +479,16 @@ const games = [
       "Oynanış kaydında testere ile kasanın arasındaki iniş noktası",
       "Bölüm 7’de seçili engellerin ve çıkışın Unity sahnesindeki yerleşimi",
       "Bölüm 10’da testere ile çıkışın farklı yüksekliklere taşındığı Unity yerleşimi"
+    ],
+    "designNotes": [
+      [
+        "Bölüm hedefi",
+        "Meyve toplarken düşmeden ve testerelere değmeden kupaya ulaş."
+      ],
+      [
+        "Rota",
+        "Platform yüksekliği, engel konumu ve hareketli elemanlar güvenli sıçrama zamanını değiştiriyor. İlk, yedinci ve onuncu bölümden oynanış ve yerleşim örnekleri galeride."
+      ]
     ]
   },
   {
@@ -363,8 +501,17 @@ const games = [
     "credit": "Bireysel geliştirme",
     "summary": "Süre dolmadan odaları keşfet, ipuçlarını birleştir ve çıkışın anahtarını bul.",
     "detail": "C# konsol oyunu. Oyuncu lobiden odalara geçer, on dakikalık sayaç işlerken ilk anahtarı eşya odasından, ikinci anahtarı karşılaşmadan alır. Bir odadaki kostüm, NPC’nin bilmecesinde yeni bir cevap açar.",
-    "story": "İçinde bomba olan bir binada mahsur kaldın. Dışarı çıkmak için on dakikan var. Odalardaki ipuçları, karakterler ve eşyalar seni çıkışa götürebilir.",
-    "contribution": "C# ile geri sayımı, lobi ve oda etkileşimlerini, envanteri, sıra tabanlı karşılaşmayı ve kayıt/yükleme sistemini geliştirdim.",
+    "story": "Bir binada, patlamasına on dakika kalan bir bombayla mahsursun. Odaları ararken bulduğun kostüm, bir karakterle konuştuğunda hiç görünmeyen bir cevap seçeneği açıyor. İki anahtarı bulup çıkışı açman gerekiyor.",
+    "contribution": [
+      [
+        "C# konsol geliştirme",
+        "Odalar arası geçişleri, zaman sınırını, envanteri, anahtarları ve metin tabanlı etkileşimleri kurdum."
+      ],
+      [
+        "Bulmaca ve kararlar",
+        "Bir odada edinilen eşyanın başka bir odadaki konuşmayı değiştirmesini tasarladım. Bu sayede oda sırası ve oyuncunun dikkati sonuçta fark yaratıyor."
+      ]
+    ],
     "process": [
       [
         "İpuçları ve süre",
@@ -398,6 +545,16 @@ const games = [
       "Düşmanı yenerek ikinci oda anahtarını alma",
       "İkinci odada incelenebilen nesneler",
       "Kostüm ipucuyla açılan bilmece cevabı"
+    ],
+    "designNotes": [
+      [
+        "Oyun döngüsü",
+        "Odaları araştır, NPC’yle konuş, bulunan eşyaların nerede işe yaradığını keşfet."
+      ],
+      [
+        "Kazanma koşulu",
+        "Zaman tükenmeden iki anahtarla çıkışı aç."
+      ]
     ]
   },
   {
@@ -448,6 +605,16 @@ const games = [
       "Masa malzemesinin renk haritası",
       "Varil için kullanılan metal yüzey dokusu",
       "Sahnedeki bayrak için renk dokusu"
+    ],
+    "designNotes": [
+      [
+        "Teknik çalışma",
+        "Cam, su ve temel yüzeyleri ayrı Unity Shader Graph dosyalarında oluşturdum."
+      ],
+      [
+        "Karşılaştırma",
+        "Son sahnede aynı aydınlatma altında yüzey tepkilerini yan yana inceledim."
+      ]
     ]
   },
   {
@@ -493,6 +660,17 @@ const games = [
       "Erişilebilirlik · Altyazı, renk körlüğü ve görsel ipuçlarını ayrı seçenekler yaptım.",
       "Anket · Zaman geçişi hazır olduğunda oyuncunun görmek istediği gösterge.",
       "Anket · Geçmiş ve bugüne ayrılan iki oyuncunun birlikte çözdüğü bulmacaya verilen puanlar."
+    ],
+    "story": "Aynı mekândasınız ama aynı zamanda değilsiniz. Biriniz geçmişte, diğeriniz bugünde. Çözüm, her oyuncunun yalnızca kendi zamanında gördüğü ayrıntıyı karşı tarafa anlatmasına bağlı.",
+    "designNotes": [
+      [
+        "Eşli bulmaca",
+        "İki zaman katmanı oyuncuların gördüğü ipuçlarını ayırıyor. İletişim, bulmacayı çözmenin parçası."
+      ],
+      [
+        "Arayüz prototipi",
+        "Figma’daki HUD, envanter ve erişilebilirlik ekranları, oyuncunun hangi zamanda olduğunu ve neyi taşıdığını açık göstermeyi amaçlıyor."
+      ]
     ]
   },
   {
@@ -511,6 +689,16 @@ const games = [
         "Seviye ve oyun kuralları",
         "CaganOzel, Variables ve GameMods sahnelerinde üçüncü şahıs şablonu, sahne değişkenleri ve oyun kuralları üzerine denemeler yaptım."
       ]
+    ],
+    "designNotes": [
+      [
+        "Kamera ve bölüm",
+        "CaganOzel sahnesinde üçüncü şahıs kamera ve bölüm kurgusunu denedim."
+      ],
+      [
+        "Blueprint",
+        "Variables ve GameMods sahnelerini seviye değişkenlerini ve oyun kuralı denemelerini ayırmak için kullandım."
+      ]
     ]
   },
   {
@@ -528,47 +716,16 @@ const games = [
         "Sahne ve bileşen yapısı",
         "Çalışma bir SampleScene ve bir Character sınıfından oluşuyor. Character sınıfında başlangıç ve kare güncelleme noktaları açılmış."
       ]
-    ]
-  },
-  {
-    "id": "unitypaket",
-    "title": "Synthetic Bloodline · Unity Geliştirme Arşivi",
-    "tag": "Unity · C#",
-    "type": "Sahne, çizim ve animasyon arşivi",
-    "credit": "Synthetic Bloodline · Unity ve C#",
-    "summary": "Synthetic Bloodline’ın Unity paketindeki üç bölümün çizimleri, Nyra’nın animasyonları ve boss karşılaşmalarının üretim dosyaları.",
-    "detail": "Unity paketinde Level1, Level2, Level3 ve Menu sahneleri var. Oyuncu kontrolü, silah, mermi, tuzak, kamera ve boss denetleyicileri ayrı C# betikleri olarak yer alıyor.",
-    "process": [
+    ],
+    "designNotes": [
       [
-        "Sahne yapısı",
-        "Üç bölüm ve ana menü ayrı Unity sahneleri."
+        "Prototip kapsamı",
+        "Bir örnek sahne ve karakter bileşeniyle Unity’nin bileşen yapısını denedim."
       ],
       [
-        "Karşılaşma bileşenleri",
-        "Uçan ve yerdeki düşmanların denetleyicileri ayrı. Paket üç boss denetleyicisi ile tuzak ve düşman mermisi bileşenlerini içeriyor."
+        "C# yapısı",
+        "Karakter sınıfında başlatma ve kare güncelleme noktalarını ayırdım."
       ]
-    ],
-    "links": [
-      ["Synthetic Bloodline proje sayfası", "#synthetic"]
-    ],
-    "image": "unity-lab.webp",
-    "imageLabel": "Üçüncü bölümün laboratuvar arka planı",
-    "galleryTitle": "Unity paketinden çizimler ve animasyonlar",
-    "gallery": [
-      "unity-lab.webp",
-      "unity-city.webp",
-      "unity-nyra-run.webp",
-      "unity-boss.webp",
-      "unity-tiles.webp",
-      "unity-menu-source.webp"
-    ],
-    "captions": [
-      "Üçüncü bölüm için hazırlanan laboratuvar arka planı",
-      "İkinci bölümde kullanılan bina parçaları",
-      "Nyra’nın koşusunu oluşturan animasyon kareleri",
-      "Üçüncü boss’un saldırı animasyonunun kareleri",
-      "İkinci bölümün zemin ve platform parçaları",
-      "Ana menünün Unity paketindeki çizimi"
     ]
   },
   {
@@ -580,7 +737,16 @@ const games = [
     "role": "Bölüm tasarımı ve Blueprint geliştirme",
     "summary": "Başlangıç çizgisinden bitiş düğmesine uzanan ve yol üstünde rastgele beceriler sunan bir Unreal parkuru.",
     "detail": "Başlangıç çizgisinden bitiş düğmesine giden parkurda dikenler, kayan ve yuvarlanan engeller var. Kaynakta rastgele beceri denetleyicisi ve beceri göstergesi için ayrı Blueprint varlıkları bulunuyor.",
-    "contribution": "Birinci şahıs parkurunun rotasını ben çizdim ve Unreal’da kurdum. Başlangıç ile bitişi, dikenleri ve hareketli engelleri ayrı Blueprint’lere böldüm. Rastgele beceriyi ve oyuncuya gösterilen beceri durumunu da Blueprint ile hazırladım.",
+    "contribution": [
+      [
+        "Bölüm tasarımı",
+        "Başlangıç çizgisi, engel sıraları ve bitiş düğmesi arasındaki birinci şahıs parkuru tasarlayıp Unreal’da kurdum."
+      ],
+      [
+        "Blueprint ve arayüz",
+        "Dikenler, kayan ve yuvarlanan engeller, süre akışı ve rastgele beceri bileşenlerini hazırladım. Beceri, enerji ve dayanıklılık göstergelerini parkurda okunacak şekilde yerleştirdim."
+      ]
+    ],
     "process": [
       [
         "Parkurun öğeleri",
@@ -623,55 +789,94 @@ const others = [
     "type": "Dijital iyi oluş",
     "year": "2026",
     "credit": "Samsung Innovation Campus · UNDP · Hackathon ve Capstone üçüncülüğü",
-    "summary": "Bir uygulamayı iki dakikalığına açıp çok daha uzun kaldığımız an için SözümSöz’ü geliştirdik. Kullanıcı süreyi kendi seçiyor, oturum sonunda da planladığı süreyi gerçekten ne kadar kaldığıyla karşılaştırıyor.",
-    "detail": "Başlangıç anketinde süre planlayan 19 öğrencinin 15’i planını sık sık ya da her zaman aştığını söyledi. 23 öğrenciden 14’ü, süre dolmadan uyarılmayı ve devam etme kararının kendisine bırakılmasını istedi. Bu yüzden süre sözü, zamanında hatırlatma ve devam seçeneğini aynı akışa koyduk.",
-    "image": "sozumsoz-promise.webp",
+    "summary": "SözümSöz, telefonda planladığımızdan uzun kaldığımız an için geliştirdiğimiz dijital iyi oluş prototipi. Kullanıcı süreyi baştan seçiyor, süre yaklaşınca hatırlatma alıyor ve oturumu bitirmeye ya da sürdürmeye kendisi karar veriyor.",
+    "detail": "Başlangıç anketimizde süre planlayan 19 üniversite öğrencisinin 15’i bu süreyi sık sık veya her zaman aştığını söyledi. 23 kişiden 14’ü vakit dolmadan hatırlatılmayı ve devam kararının kendisine bırakılmasını tercih etti. Bu iki sonuç, süre sözü ile hatırlatmayı aynı akışta toplamamızı sağladı.",
+    "image": "sozum-slide-04.webp",
     "links": [
       [
-        "GitHub ve doğrulama sonuçları",
-        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar"
+        "Final sunumu",
+        "docs/sozumsoz-sunumu.pdf"
       ],
       [
-        "Final sunumu",
-        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar/blob/main/S%C3%B6z%C3%BCmS%C3%B6z_Sunum.pdf"
+        "Başlangıç anketi",
+        "https://docs.google.com/forms/d/e/1FAIpQLSel2z5YIk5fF_rKRq5LePadvMqPJzDcUDbEGP2_b9o4TYWd3g/viewform?usp=preview"
+      ],
+      [
+        "Değerlendirme anketi",
+        "https://docs.google.com/forms/d/e/1FAIpQLSe-q57Af6lTBEtNHSstWPucwQkhsNQHOCqNwf4JZMFszdAiyA/viewform?usp=preview"
+      ],
+      [
+        "Toplu anket ve pilot sonuçları",
+        "docs/sozumsoz-arastirma-sonuclari.html"
+      ],
+      [
+        "Model doğrulama",
+        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar#doğrulama-ve-pilot-sonuçları"
+      ],
+      [
+        "GitHub",
+        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar"
       ]
     ],
-    "headline": "Telefona bakmadan önce süreye karar ver",
-    "contribution": "Ekiple birlikte araştırma, prototip ve model doğrulamasını bir araya getirdim. Tarayıcıda süre seçimi, söz tutma tahmini, oturum kaydı ve ilerleme ekranları tek demoda çalışıyor. Uygulama kullanımını demoda simüle ediyoruz.",
-    "imageLabel": "Final sunumumuzdan süre seçimi ekranı",
+    "headline": "Bir uygulamayı açmadan önce ne kadar kalacağına karar ver",
+    "contribution": [
+      [
+        "Araştırma ve ürün akışı",
+        "Ekipçe başlangıç ve değerlendirme anketlerini, süre sözünü ve oturum sonunda gösterilen karşılaştırmayı bir araya getirdik."
+      ],
+      [
+        "Tahmin ve demo",
+        "LSApp kullanım kayıtlarından üretilen süre sözleriyle denediğimiz LightGBM tahminini JavaScript değerlendiriciyle canlı demoya bağladık. Demo, uygulama oturumunu tarayıcıda simüle ediyor."
+      ],
+      [
+        "Pilot değerlendirme",
+        "23 katılımcı ve 224 oturumda söz tutma davranışının pilot boyunca nasıl değiştiğini inceledik. Oturum kayıtlarını değerlendirme anketiyle birlikte okuduk."
+      ]
+    ],
+    "imageLabel": "Final sunumundan süre sözü ve oturum akışı",
     "gallery": [
-      "sozumsoz-promise.webp",
-      "sozumsoz-session.webp",
-      "sozumsoz-reminder.webp",
-      "sozumsoz-usage.webp",
-      "sozumsoz-tree.webp",
-      "sozumsoz-flow.webp",
-      "sozumsoz-architecture.webp"
+      "sozum-slide-01.webp",
+      "sozum-slide-04.webp",
+      "sozum-slide-05.webp",
+      "sozum-slide-06.webp",
+      "sozum-slide-08.webp",
+      "sozum-slide-10.webp",
+      "sozum-slide-11.webp",
+      "sozum-slide-12.webp",
+      "sozum-slide-15.webp",
+      "sozum-live-home.webp"
     ],
     "captions": [
-      "Süreyi seç: kullanıcı kendi sınırını belirliyor.",
-      "Aktif söz: kalan süre, kullanılan süre ve tahmin tek ekranda.",
-      "Hatırlatma: mola verip vermemeye kullanıcı karar veriyor.",
-      "Kullanım grafikleri: uygulamalara ve oturumlara göre ilerleme.",
-      "Kintsugi ağacı: tutulan sözler profilde görünür hale geliyor.",
-      "Karar akışımız: uygulama seçimi, süre, hatırlatma ve sonuç.",
-      "Prototipin mimarisi: LSApp, LightGBM ve tarayıcıdaki JavaScript değerlendirici."
+      "SözümSöz sunumunun kapağı ve demo QR kodu",
+      "Uygulama akışı: söz ver, kullan, hatırlatmayı gör, sonucu değerlendir",
+      "Oturum tahmini, açıklama ve koç arayüzü",
+      "LSApp verisinden tarayıcıdaki öneriye uzanan sistem",
+      "Süre ve oturum grafikleri",
+      "Tutulan süre sözleri için kintsugi ağacı ve motivasyon ekranları",
+      "Yerel oturum verileri ve kullanıcı kontrolleri",
+      "Koç yanıtlarına uygulanan güvenlik akışı",
+      "Başlangıç anketi, değerlendirme anketi ve pilot oturum sonuçları",
+      "Canlı demonun uygulama seçim ekranı"
     ],
-    "galleryTitle": "Uygulama ekranları ve akış",
+    "galleryTitle": "Final sunumu ve canlı demo",
     "demo": "https://caagan.github.io/sozumsoz-dijital-aliskanliklar/Demo/Live%20Demo/S%C3%B6z%C3%BCmS%C3%B6z.html",
     "qr": "sozumsoz-demo-qr.png",
     "process": [
       [
-        "Demoda nasıl denenir?",
-        "Instagram gibi bir uygulama seç, kalacağın süreye karar ver ve Sözü başlat’a bas. Oturumu bitirip sonucu gör, ardından Profil’de oturum geçmişine bak."
+        "Sorun",
+        "Kısa bir bakış için açılan uygulamanın oturumu uzayabiliyor. Başlangıç anketinde kullanıcının ne zaman müdahale istediğini araştırdık."
       ],
       [
-        "Kanca skoru ve kişisel tahmin",
-        "Kanca skoru, sonsuz kaydırma gibi uygulama tasarımı özelliklerini anlatıyor. LightGBM tahmini ise seçtiğin sürede oturumu bitirme olasılığını hesaplıyor."
+        "Çözüm",
+        "Kullanıcı bir süre sözü veriyor. Yaklaşan süreyi hatırlatıyor, devam etme kararını kullanıcıya bırakıyoruz. Profil ekranı planla sonucu karşılaştırıyor."
       ],
       [
-        "Pilotta ne gördük?",
-        "23 katılımcının 224 oturumunu inceledik. Tutulan sözlerin oranı pilotun ilk yarısında 49/111, ikinci yarısında 74/113 oldu. Son ankette 19 kişi uygulamayı açmadan önce süreyi daha sık düşündüğünü söyledi."
+        "Tahmin nasıl çalışıyor?",
+        "LSApp kullanım geçmişinden türetilmiş süre sözleriyle eğitilen LightGBM, seçilen süreyi ve yerel oturum geçmişini kullanıyor. Model ağaçları tarayıcıda JavaScript ile çalışıyor."
+      ],
+      [
+        "Pilot ne gösterdi?",
+        "18 katılımcının söz tutma oranı pilotun ikinci yarısında arttı. Toplam oran 49/111’den (%44) 74/113’e (%65) çıktı. Değerlendirme anketinde 19/23 kişi uygulama açmadan önce süreyi daha sık düşündüğünü söyledi."
       ]
     ]
   },
@@ -792,12 +997,31 @@ const theses = [
     "year": "2025",
     "credit": "İstinye Üniversitesi · Lisans bitirme tezi · 2025",
     "summary": "İstinye Üniversitesi’ndeki lisans bitirme çalışmamda yapay zekânın öğrenciler, öğretmenler, okul yöneticileri ve veliler üzerindeki etkilerini inceledim.",
-    "detail": "Effects of Artificial Intelligence in Education başlıklı çalışma, kişiselleştirilmiş öğrenme ve erişilebilirlik fırsatlarını, veri gizliliğini, öğretmenlerin dijital okuryazarlığını ve altyapı engellerini ele alıyor. Danışman: Doç. Dr. Okan Yaşar.",
+    "detail": "Effects of Artificial Intelligence in Education başlıklı çalışmamda yapay zekânın kişiselleştirilmiş öğrenme ve erişilebilirlik için sunduğu olanakları, veri gizliliği, dijital okuryazarlık ve altyapı sorunlarıyla birlikte inceledim. Öğrenci, öğretmen ve veli tutumlarını yayımlanmış araştırmalar üzerinden karşılaştırdım. Danışmanım Doç. Dr. Okan Yaşar.",
     "links": [
       [
-        "Tezin Word dosyasını indir",
-        "docs/egitimde-yapay-zekanin-etkileri.doc"
+        "Tezi tarayıcıda oku",
+        "docs/egitimde-yapay-zekanin-etkileri.html"
+      ],
+      [
+        "YouGov anketi",
+        "https://d3nkl3psvxxpe9.cloudfront.net/documents/Artificial_Intelligence_poll_results_20240314.pdf#page=34"
+      ],
+      [
+        "Internet Matters veli araştırması",
+        "https://www.wightfibre.com/wp-content/uploads/2024/07/IM-AI-Report.pdf#page=19"
       ]
+    ],
+    "image": "tez-egitim-yougov.webp",
+    "imageLabel": "Tezde incelediğim YouGov araştırmasından iki sonuç",
+    "galleryTitle": "Tezde incelediğim anketler",
+    "gallery": [
+      "tez-egitim-yougov.webp",
+      "tez-egitim-veli.webp"
+    ],
+    "captions": [
+      "YouGov, Mart 2024. ABD’de ankete katılan 1.073 yetişkinin okulda yapay zekâ kullanımına yaklaşımı.",
+      "Internet Matters araştırmasında velilerin çocukları ve yapay zekâ konusunda bildirdiği iki tutum."
     ]
   },
   {
@@ -807,13 +1031,38 @@ const theses = [
     "type": "Capstone ve ortak yazarlı makale",
     "year": "2026",
     "credit": "Planlanan dergi yayını: Ocak 2027 · Yayın bağlantısı yayımlandığında eklenecek.",
-    "summary": "Dijital alışkanlıkları inceleyen çalışmada SözümSöz ekibinin geliştirdiği prototip üzerinden kullanıcı kararları ve model sonuçları değerlendirildi.",
-    "detail": "Ortak yazarlık: From Prediction to User Benefit: An Evidence-Chain Framework and Five Case Studies in Digital Self-Regulation.",
+    "summary": "Dijital öz düzenleme üzerine ortak yazarlı çalışmada, kullanıcıya ne zaman ve nasıl destek vermenin işe yaradığını inceledik. SözümSöz tarafındaki katkım, uygulamayı açmadan önce seçilen süre sözü ve bu sözü destekleyen tahmin üzerineydi.",
+    "detail": "From Prediction to User Benefit: An Evidence-Chain Framework and Five Case Studies in Digital Self-Regulation başlıklı makalede, bir tahminin kullanıcıya yararıyla nasıl ilişkilendirilebileceğini değerlendiriyoruz. Galeride SözümSöz ekibinin başlangıç ve değerlendirme anketlerinin toplu bulgularını paylaşıyorum.",
     "links": [
       [
-        "Proje ve araştırma notları",
-        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar"
+        "Başlangıç anketi",
+        "https://docs.google.com/forms/d/e/1FAIpQLSel2z5YIk5fF_rKRq5LePadvMqPJzDcUDbEGP2_b9o4TYWd3g/viewform?usp=preview"
+      ],
+      [
+        "Değerlendirme anketi",
+        "https://docs.google.com/forms/d/e/1FAIpQLSe-q57Af6lTBEtNHSstWPucwQkhsNQHOCqNwf4JZMFszdAiyA/viewform?usp=preview"
+      ],
+      [
+        "Toplu anket ve pilot sonuçları",
+        "docs/sozumsoz-arastirma-sonuclari.html"
+      ],
+      [
+        "SözümSöz proje sayfası",
+        "#sozumsoz"
       ]
+    ],
+    "image": "sozum-anket-baslangic.webp",
+    "imageLabel": "SözümSöz başlangıç anketinin toplu sonuçları",
+    "galleryTitle": "SözümSöz anket ve pilot sonuçları",
+    "gallery": [
+      "sozum-anket-baslangic.webp",
+      "sozum-anket-degerlendirme.webp",
+      "sozum-slide-15.webp"
+    ],
+    "captions": [
+      "Başlangıç anketindeki süre planı ve hatırlatma tercihleri.",
+      "Değerlendirme anketi ve pilot oturum kayıtlarının toplu sonuçları.",
+      "Final sunumunda pilot test ve anket bulgularının özeti."
     ]
   }
 ];
@@ -824,7 +1073,7 @@ const voice = [
     "title": "Kıyamet Z: Yeni Dünya",
     "tag": "Prime Video · Film",
     "credit": "Yayında",
-    "summary": "Türkçe dublajda yan karakter Parra’yı seslendirdim.",
+    "summary": "Türkçe dublajda yan karakter Parra’yı seslendirdim ve rabarba kayıtlarına katıldım.",
     "links": [
       [
         "Prime Video’da aç",
@@ -847,11 +1096,25 @@ const voice = [
     "title": "Spidey ve İnanılmaz Arkadaşları",
     "tag": "Disney+ · Animasyon dizisi",
     "credit": "Yayında",
-    "summary": "Türkçe dublaj çalışması.",
+    "summary": "108. bölümün Türkçe dublajında yer aldım.",
     "links": [
       [
         "Disney+’ta aç",
         "https://www.disneyplus.com/tr-tr/browse/entity-cc992c16-e126-4a2b-a039-0b1e7106b727"
+      ]
+    ]
+  },
+  {
+    "id": "barbershop-2",
+    "title": "Berber Dükkanı 2: Tekrar İş Başında",
+    "tag": "Prime Video · Film",
+    "credit": "Orijinal vizyon: 2004",
+    "summary": "Türkçe dublajda üç farklı karakteri seslendirdim ve rabarba kayıtlarına katıldım.",
+    "detail": "Barbershop 2: Back in Business filminin Prime Video katalog sayfası erişilebilir. Türkçe dublajın platformdaki erişim tarihi henüz doğrulanmadı.",
+    "links": [
+      [
+        "Prime Video film sayfası",
+        "https://www.primevideo.com/-/tr/detail/0TSSM8SGVKQTZ6MKOW1G5E7KRR"
       ]
     ]
   },
@@ -873,7 +1136,14 @@ const voice = [
     "id": "angry-birds-3",
     "title": "Angry Birds 3",
     "tag": "Animasyon filmi",
-    "credit": "Yayımlanacak",
-    "summary": "Türkçe dublajda bir domuz karakterini seslendirdim."
+    "credit": "Vizyon tarihi duyuruldu",
+    "summary": "Türkçe dublajda bir domuz karakterini seslendirdim ve rabarba kayıtlarına katıldım.",
+    "detail": "Paramount, sinema gösterimi için 23 Aralık 2026 tarihini duyurdu.",
+    "links": [
+      [
+        "Paramount film sayfası",
+        "https://www.paramount.com/movies/the-angry-birds-movie-3"
+      ]
+    ]
   }
 ];

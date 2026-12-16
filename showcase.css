@@ -95,6 +95,11 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .case-section, .project-gallery, .audio-sample { scroll-margin-top: var(--header-offset); }
 .case-overview > section { min-width: 0; }
 .case-contribution h2 { color: var(--accent); }
+.case-contribution ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1rem; padding: 0; margin: 1rem 0 0; list-style: none; }
+.case-contribution li { border-top: 1px solid var(--line, #35395a); padding-top: .8rem; }
+.case-contribution li strong { display: block; margin-bottom: .32rem; }
+.case-intro > .actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
+.case-intro > .actions .button { white-space: normal; }
 .case-body h2, .case-body h3 { font-size: clamp(1.45rem,2.7vw,2.15rem); letter-spacing: -.035em; line-height: 1.15; margin: 0 0 12px; }
 .case-overview p { max-width: 72ch; color: var(--muted); line-height: 1.72; margin: 0; }
 .case-gdd { margin-top: 17px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--white) 80%, var(--paper)); }

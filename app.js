@@ -73,22 +73,28 @@ function show(p,key){
  const address=p.video?'media/'+esc(p.video):'';
  const player=p.video?`<video controls playsinline preload="metadata" poster="media/${esc(p.image)}" aria-labelledby="video-title"></video><div class="player-footer"><p class="video-status" role="status" hidden>Video yüklenemedi.</p><a href="${address}" target="_blank" rel="noopener">Videoyu ayrı aç ↗</a></div>`:'';
  const list=[...(p.links||[]),...(p.docs||[])];
- const actions=list.length?'<div class="actions">'+list.map(([label,url])=>'<a class="button" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join('')+'</div>':'';
+ const actions=list.length?'<div class="actions">'+list.map(([label,url])=>'<a class="button" href="'+esc(url)+'"'+(url.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+esc(label)+'</a>').join('')+'</div>':'';
  const heading='h2';
  const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='elements'?'Formlar ve bölüm tasarımı':p.uiPrototype?'Araştırma ve tasarım kararlarım':isGame?'Mekanikler ve tasarım':'Nasıl çalışıyor?'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
  const galleryTitle=p.galleryTitle||(p.uiPrototype?'Figma ekranları ve anket sonuçları':key==='seslendirme'?'Yapım ve dublaj kadrosu':'Proje galerisi');
- const gallery=p.gallery?.length?`<section class="project-gallery" id="case-gallery"><${heading}>${esc(galleryTitle)}</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
+ const galleries=[
+   p.gallery?.length&&{id:'case-gallery',title:galleryTitle,images:p.gallery,captions:p.captions},
+   p.productionGallery&&{id:'case-production',...p.productionGallery}
+ ].filter(Boolean);
+ const gallery=galleries.map(g=>`<section class="project-gallery" id="${g.id}"><${heading}>${esc(g.title)}</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${g.images.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(g.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`).join('');
  const audio=p.audio?`<div class="audio-sample"><${heading}>Seslendirme örneği</${heading}><audio controls preload="metadata" src="media/${esc(p.audio)}"></audio></div>`:'';
    const stats=[
      ...(isGame?[['Rolüm',p.role],['Ekip',p.team||(!p.role?p.credit:'')],['Teknoloji',p.tag]]:[['Alan',p.tag],['Çalışma',p.credit]]),
      ['Yıl',p.year]
    ].filter(([,value])=>value);
    const gdd=p.gdd&&document.getElementById(p.gdd);
-   const documentLabel=p.documentLabel||'Oyun tasarım belgesi (GDD)';
+   const designNotes=p.designNotes;
+   const designTitle='Oyun Tasarım Belgesi';
    const jumps=[
      ...(p.uiPrototype&&gallery?[['Ekranları ve anketi gör','case-gallery']]:[]),
      ...(player?[[p.mediaKind==='Fragman'?'Fragmanı izle':'Oynanışı izle','case-video']]:[]),
-     ...(gdd?[[p.documentLabel?'Tasarım notlarını aç':'GDD’yi aç','case-gdd']]:actions?[['Belgeler ve bağlantılar','case-files']]:[]),
+     ...(gdd||designNotes?[[designTitle,'case-gdd']]:[]),
+     ...(p.productionGallery?[['Çizimler ve animasyonlar','case-production']]:[]),
    ];
    const shortcuts=jumps.length?`<div class="case-shortcuts">${jumps.map(([label,id],i)=>`<button type="button" class="button ${i===0?'primary':''}" data-jump="${id}">${label}</button>`).join('')}</div>`:'';
    media.dataset.project=p.id;
@@ -102,32 +108,32 @@ function show(p,key){
            ${p.headline?`<p>${esc(p.summary)}</p>`:''}
            ${p.demo?`<div class="case-demo"><div><a class="button primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Canlı demoyu dene ↗</a><p>Telefonunda açmak için QR kodu okut.</p></div><a href="${esc(p.demo)}" target="_blank" rel="noopener"><img src="media/${esc(p.qr)}" alt="SözümSöz canlı demo QR kodu" width="112" height="112"></a></div>`:''}
            ${shortcuts}
+           ${actions}
          </div>
          ${p.image?`<figure>${projectImg(p,'')}${p.imageLabel?`<figcaption>${esc(p.imageLabel)}</figcaption>`:''}</figure>`:''}
        </div>
        <dl class="case-meta">${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
-       ${gdd?`<details class="case-gdd case-section" id="case-gdd"><summary>${esc(documentLabel)}</summary><div class="gdd-document"></div></details>`:''}
+       ${gdd||designNotes?`<details class="case-gdd case-section" id="case-gdd"><summary>${designTitle}</summary><div class="gdd-document">${designNotes?designNotes.map(([title,copy])=>`<section><h3>${esc(title)}</h3><p>${esc(copy)}</p></section>`).join(''):''}</div></details>`:''}
      </div>
      <div class="frame case-body">
        ${p.detail||p.story||p.contribution?`<div class="case-overview">
        ${p.detail?`<section class="case-about case-section"><h2>${esc(p.storyLabel||(isGame?'Oyun fikri':'Çalışma hakkında'))}</h2><p>${esc(p.detail)}</p></section>`:''}
        ${p.story?`<section class="case-story case-section" id="case-story"><h2>Hikâye</h2><p>${esc(p.story)}</p></section>`:''}
-       ${p.contribution?`<section class="case-contribution case-section" id="case-contribution"><h2>Katkım</h2><p>${esc(p.contribution)}</p></section>`:''}
+       ${p.contribution?`<section class="case-contribution case-section" id="case-contribution"><h2>Katkılarım</h2>${Array.isArray(p.contribution)?`<ul>${p.contribution.map(([area,description])=>`<li><strong>${esc(area)}</strong><p>${esc(description)}</p></li>`).join('')}</ul>`:`<p>${esc(p.contribution)}</p>`}</section>`:''}
        </div>`:''}
        ${player?`<section class="case-player case-section" id="case-video"><h2 id="video-title">${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
        ${process}${gallery}${audio}
-       ${actions?`<section class="case-files case-section" id="case-files"><h2>Belgeler ve bağlantılar</h2>${actions}</section>`:''}
      </div>`;
    casePage.hidden=false;
    indexPage.hidden=true;
    if(gdd)media.querySelector('.gdd-document').append(gdd.content.cloneNode(true));
- if(p.gallery?.length){
-   const panel=media.querySelector('.project-gallery');
+ for(const g of galleries){
+   const panel=media.querySelector('#'+g.id);
    const main=panel.querySelector('.gallery-main');
    const pick=i=>{
-     main.href='media/'+p.gallery[i];
+     main.href='media/'+g.images[i];
      main.querySelector('img').src=main.href;
-     const caption=p.captions?.[i]||'';
+     const caption=g.captions?.[i]||'';
      main.querySelector('img').alt=caption||p.title+' galeri görseli';
      panel.querySelector('figcaption').textContent=caption;
      panel.querySelectorAll('[data-image]').forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -162,13 +168,15 @@ casePage.addEventListener('click',event=>{
 function route(initial=false){
  const [slug,anchor]=location.hash.slice(1).split('/');
  if(slug==='main'&&!initial)return;
- const hash=slug==='diger'?'projelerim':slug;
+ const hash=slug==='diger'?'projelerim':slug==='unitypaket'?'synthetic':slug;
  const hit=Object.entries(groups).find(([,g])=>g.items.some(p=>p.id===hash));
  const key=hit?hit[0]:Object.hasOwn(groups,hash)?hash:'oyunlar';
  section(key);
  if(hit){
    if(casePage.hidden||casePage.dataset.project!==hash)show(hit[1].items.find(p=>p.id===hash),key);
-   if(anchor==='video'||anchor==='gdd'||anchor==='gallery'){
+   if(slug==='unitypaket'){
+     jumpTo('case-production');
+   }else if(['video','gdd','gallery','production'].includes(anchor)){
      jumpTo('case-'+anchor);
    }else{
      window.scrollTo({top:0,behavior:'instant'});
