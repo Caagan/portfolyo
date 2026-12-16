@@ -130,6 +130,9 @@ const games = [
     "video": "synthetic.mp4",
     "videoTitle": "Synthetic Bloodline fragmanı",
     "mediaKind": "Fragman",
+    "links": [
+      ["Unity geliştirme arşivi", "#unitypaket"]
+    ],
     "gallery": [
       "synthetic-blade.webp",
       "synthetic-arm-module.webp",
@@ -277,8 +280,8 @@ const games = [
         "Gemi hasarı, mermiler ve ses yöneticisi atış döngüsünü destekliyor."
       ]
     ],
-    "image": "galactic-menu.webp",
-    "imageLabel": "Unity menü varlığı",
+    "image": "played-galactic-flight.webp",
+    "imageLabel": "Windows sürümünde Bolvadin ve düşman gemileri",
     "links": [
       [
         "Kaynak kodu ve derleme",
@@ -286,26 +289,27 @@ const games = [
       ]
     ],
     "headline": "Parçaları topla, geçmişe dön",
+    "galleryTitle": "Oynanış, kontroller ve gemi çizimleri",
     "gallery": [
-      "galactic-menu.webp",
-      "galactic-controls.webp",
+      "played-galactic-flight.webp",
+      "played-galactic-controls.webp",
       "galactic-ship.webp",
       "galactic-enemy.webp",
-      "galactic-clear.webp",
-      "galactic-ending.webp"
+      "played-galactic-result.webp",
+      "galactic-clear.webp"
     ],
     "captions": [
-      "Unity projesindeki ana menü görseli",
-      "Oyunun kontrol ve tehlike rehberi",
-      "Bolvadin için kullanılan gemi varlığı",
+      "İlk bölümde Bolvadin, düşman gemileri, can ve özel saldırı göstergesi",
+      "Windows sürümündeki uçuş, nişan ve özel saldırı rehberi",
+      "Bolvadin’in oyun dosyalarındaki gemi çizimi",
       "Düşman gemisi çizimi",
-      "Parça toplama hedefini hatırlatan bölüm tamamlama ekranı",
-      "Chrono Nexus ve hikâye kapanışı için hazırlanan ekran"
+      "Can tükendiğinde açılan yeniden deneme ekranı",
+      "Chrono Nexus parçası için hazırlanan bölüm sonu görseli"
     ]
   },
   {
     "id": "2doyun",
-    "title": "2Doyun2",
+    "title": "Pixel Pieces",
     "tag": "Unity · C#",
     "type": "2B platform oyunu",
     "year": "2024",
@@ -324,7 +328,8 @@ const games = [
         "Depoda menü ve Level1–Level10 sahneleri, karakter kontrolü, yer kontrolü, düşman ve mermi betikleri var."
       ]
     ],
-    "image": "2doyun-play.webp",
+    "image": "played-pixel-level01.webp",
+    "imageLabel": "Windows sürümünde birinci bölümün başlangıcı",
     "video": "2doyun-play.mp4",
     "links": [
       [
@@ -332,15 +337,20 @@ const games = [
         "https://github.com/Caagan/DGD202_CaganErdemUstundag_229913183"
       ]
     ],
+    "galleryTitle": "Oynanış ve bölüm yerleşimi",
     "gallery": [
-      "2doyun-play-04.webp",
+      "played-pixel-level01.webp",
+      "played-pixel-menu.webp",
       "2doyun-play-07.webp",
-      "2doyun-play-11.webp"
+      "pixel-layout-7.webp",
+      "pixel-layout-10.webp"
     ],
     "captions": [
-      "Üst rotaya geçmek için uzun sıçrama",
-      "Testere ile kasanın arasındaki iniş noktası",
-      "Alt platformdaki meyve rotası"
+      "Birinci bölümde iki yükseklikte platformlar, testere, silah ve bitiş kupası",
+      "Windows sürümünde Pixel Pieces ana menüsü",
+      "Oynanış kaydında testere ile kasanın arasındaki iniş noktası",
+      "Bölüm 7’de seçili engellerin ve çıkışın Unity sahnesindeki yerleşimi",
+      "Bölüm 10’da testere ile çıkışın farklı yüksekliklere taşındığı Unity yerleşimi"
     ]
   },
   {
@@ -522,11 +532,11 @@ const games = [
   },
   {
     "id": "unitypaket",
-    "title": "Unity Aksiyon Prototipi",
+    "title": "Synthetic Bloodline · Unity Geliştirme Arşivi",
     "tag": "Unity · C#",
-    "type": "Unity aksiyon prototipi",
-    "credit": "Çalışma arşivi · gddsesli.unitypackage",
-    "summary": "Üç bölüm, ana menü, uçan ve kara düşmanları ile bölüm sonu karşılaşmalarına ait Unity oyun prototipi.",
+    "type": "Sahne, çizim ve animasyon arşivi",
+    "credit": "Synthetic Bloodline · Unity ve C#",
+    "summary": "Synthetic Bloodline’ın Unity paketindeki üç bölümün çizimleri, Nyra’nın animasyonları ve boss karşılaşmalarının üretim dosyaları.",
     "detail": "Unity paketinde Level1, Level2, Level3 ve Menu sahneleri var. Oyuncu kontrolü, silah, mermi, tuzak, kamera ve boss denetleyicileri ayrı C# betikleri olarak yer alıyor.",
     "process": [
       [
@@ -537,6 +547,28 @@ const games = [
         "Karşılaşma bileşenleri",
         "Uçan ve yerdeki düşmanların denetleyicileri ayrı. Paket üç boss denetleyicisi ile tuzak ve düşman mermisi bileşenlerini içeriyor."
       ]
+    ],
+    "links": [
+      ["Synthetic Bloodline proje sayfası", "#synthetic"]
+    ],
+    "image": "unity-lab.webp",
+    "imageLabel": "Üçüncü bölümün laboratuvar arka planı",
+    "galleryTitle": "Unity paketinden çizimler ve animasyonlar",
+    "gallery": [
+      "unity-lab.webp",
+      "unity-city.webp",
+      "unity-nyra-run.webp",
+      "unity-boss.webp",
+      "unity-tiles.webp",
+      "unity-menu-source.webp"
+    ],
+    "captions": [
+      "Üçüncü bölüm için hazırlanan laboratuvar arka planı",
+      "İkinci bölümde kullanılan bina parçaları",
+      "Nyra’nın koşusunu oluşturan animasyon kareleri",
+      "Üçüncü boss’un saldırı animasyonunun kareleri",
+      "İkinci bölümün zemin ve platform parçaları",
+      "Ana menünün Unity paketindeki çizimi"
     ]
   },
   {
@@ -561,23 +593,24 @@ const games = [
     ],
     "gdd": "platformracer-gdd",
     "documentLabel": "Parkur ve Blueprint notları",
-    "image": "platform-bp_spike.webp",
-    "imageLabel": "Diken engelinin Unreal Editor önizlemesi",
+    "image": "played-platform-start.webp",
+    "imageLabel": "Windows sürümünde parkurun başlangıcı ve beceri göstergesi",
+    "galleryTitle": "Oynanış ve Blueprint önizlemeleri",
     "gallery": [
+      "played-platform-start.webp",
       "platform-bp_spike.webp",
       "platform-bp_slider.webp",
       "platform-bp_roll.webp",
       "platform-bp_finishbutton.webp",
-      "platform-bp_randomskill.webp",
-      "platform-wb_skill.webp"
+      "platform-bp_randomskill.webp"
     ],
     "captions": [
+      "Windows sürümünde başlangıç kemeri, engel rotası ve süre göstergesi",
       "Diken engelinin Unreal Editor önizlemesi",
       "Kayan engel Blueprint önizlemesi",
       "Yuvarlanan engel Blueprint önizlemesi",
       "Bitiş düğmesi Blueprint önizlemesi",
-      "Rastgele beceri bileşeninin Editor küçük resmi",
-      "Beceri arayüzü bileşeninin Editor küçük resmi"
+      "Rastgele beceri bileşeninin Unreal Editor önizlemesi"
     ]
   }
 ];
