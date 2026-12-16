@@ -111,6 +111,15 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .gdd-document caption { text-align: left; padding-bottom: 8px; }
 .gdd-document th, .gdd-document td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .gdd-document td { color: var(--muted); }
+.gdd-document .gdd-levels { list-style: none; padding: 0; }
+.gdd-document .gdd-levels li { border-top: 1px solid var(--line); padding-block: 8px; }
+.voice-contact { margin-top: 32px; padding: 20px 0; border-top: 1px solid var(--line); }
+.voice-contact h2 { margin: 0; font-size: 1.28rem; }
+.voice-contact p { color: var(--muted); }
+[data-project="timerift"] .gallery-main img, [data-project="kiyamet-z"] .gallery-main img { aspect-ratio: auto; max-height: 75vh; }
+[data-project="kiyamet-z"] .case-hero figure img { object-fit: contain; background: var(--black); }
+[data-project="platformracer"] .case-hero figure img,
+[data-project="platformracer"] .gallery-main img { object-fit: contain; max-height: 360px; background: var(--black); }
 .case-player video { display: block; width: 100%; aspect-ratio: 16/9; max-height: 70vh; object-fit: contain; background: #080809; border: 1px solid var(--line); border-radius: 13px; }
 .media-detail { margin: -5px 0 12px; color: var(--muted); }
 .player-footer { display: flex; flex-wrap: wrap; gap: 10px; justify-content: end; align-items: center; margin-top: 10px; color: var(--muted); font-size: .9rem; }

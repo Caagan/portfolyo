@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Çağan Üstündağ’ın oyun geliştirme, yazılım ve araştırma portföyü."><meta name="theme-color" content="#0d1025"><title>Çağan Üstündağ — Portföy</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio-v2.css"><script defer src="projects.js?v=7"></script><script defer src="app.js?v=7"></script><link rel="stylesheet" href="showcase.css?v=7"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Çağan Üstündağ’ın oyun geliştirme, yazılım ve araştırma portföyü."><meta name="theme-color" content="#0d1025"><title>Çağan Üstündağ — Portföy</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio-v2.css"><script defer src="projects.js?v=8"></script><script defer src="app.js?v=8"></script><link rel="stylesheet" href="showcase.css?v=8"></head>
 <body><a class="skip" href="#main">İçeriğe geç</a>
 <header class="bar"><div class="frame nav"><a class="brand" href="#oyunlar" aria-label="Çağan Üstündağ ana sayfa"><span class="mark" aria-hidden="true">Ç</span><span>ÇAĞAN ÜSTÜNDAĞ</span></a><nav aria-label="Portföy bölümleri"><a href="#oyunlar" data-section="oyunlar">Oyunlar</a><a href="#projelerim" data-section="projelerim">Projelerim</a><a href="#tezler" data-section="tezler">Tezler</a><a href="#seslendirme" data-section="seslendirme">Seslendirme</a></nav><a class="github" href="https://github.com/Caagan">GitHub</a></div></header>
 <main id="main" tabindex="-1"><div id="portfolio-index">
@@ -7,7 +7,7 @@
 <div class="identity"><h1 id="hero-heading">Çağan Üstündağ</h1><p>Oyun geliştirme, bölüm tasarımı ve ses</p></div>
 <div class="feature-layout"><div class="feature-stage" id="feature-stage"></div><div class="feature-list" id="feature-list" role="group" aria-label="Öne çıkan oyunlar"></div></div>
 </section>
-<section class="work frame" id="projeler" aria-labelledby="section-title"><div class="section-head"><div><h2 id="section-title" tabindex="-1">Oyunlar</h2><p id="section-copy">Oynanış, bölüm tasarımı ve oyun sistemleri.</p></div><span id="project-count" aria-live="polite"></span></div><div class="game-filters" id="game-filters" role="group" aria-label="Oyunları filtrele"></div><div id="project-grid" class="project-grid"></div></section>
+<section class="work frame" id="projeler" aria-labelledby="section-title"><div class="section-head"><div><h2 id="section-title" tabindex="-1">Oyunlar</h2><p id="section-copy">Oynanış, bölüm tasarımı ve oyun sistemleri.</p></div><span id="project-count" aria-live="polite"></span></div><div class="game-filters" id="game-filters" role="group" aria-label="Oyunları filtrele"></div><div id="project-grid" class="project-grid"></div><aside id="voice-contact" class="voice-contact" hidden><h2>Seslendirme için iletişim</h2><p>Diğer dublajlarım ve detaylar için benimle iletişime geçebilirsiniz.</p><a class="button" href="https://github.com/Caagan">GitHub profilim</a></aside></section>
 </div>
 <article id="game-case" class="game-case" hidden></article>
 <noscript><div class="frame"><p>Proje kartlarını görmek için JavaScript’i etkinleştir. Kaynak projeler GitHub’da açık.</p><a href="https://github.com/Caagan">GitHub profili</a></div></noscript></main>
@@ -48,8 +48,7 @@
   </section>
   <section>
     <h3>4. Bölüm Tasarımı ve Harita Akışı (Level Design)</h3>
-    <ol>
-      <li>Level 1: Giriş (Su): Havada asılı, aralığı çok geniş platformlar. Oyuncu 10x zıplama gücünü burada öğrenir.</li>
+    <ol class="gdd-levels"><li>Level 1: Giriş (Su): Havada asılı, aralığı çok geniş platformlar. Oyuncu 10x zıplama gücünü burada öğrenir.</li>
       <li>Level 2: Bulmaca I (Doğa): Kapalı bir kapı ve ağır bir taş. Oyuncu taşı iterek düzeneği çalıştırır ve kapıyı açar.</li>
       <li>Level 3: Çatışma I (Karanlık): Karanlık bir mağara. Platformlarda zıplayarak NPC&#x27;lerle savaşılır. Sadece bu formda ateş edilebilir.</li>
       <li>Level 4: Labirent (Doğa): Sadece doğa formunda hayatta kalınabilen zehirli/hassas bir labirent. Yüksek yerlere çıkmak için &quot;Ağaç Asansör&quot; mekaniği kullanılır.</li>
@@ -99,6 +98,7 @@
 </template>
 <template id="tavlaportal-gdd">
 <h2>TavlaPortal</h2><img src="media/tavla-map.webp" alt="TavlaPortal proje görseli"><section><h3>Tasarım hedefi</h3><p>Portal 2’nin tanıdık küp ve lazer mekaniklerini Türkiye’den görsel motiflerle yeniden yorumlamak.</p></section><section><h3>Harita ve görsel dil</h3><p>Hammer’da kurulan bölüm, odalar arasında görüş çizgileri ve tetikleyiciler kullanır. Nazar boncuklu küpler, çini desenleri ve özel çizimler kültürel temayı taşır.</p></section><section><h3>Ses üretimi</h3><p>Taret sesleri ve GLaDOS kayıtları için ayrı dosyalar üretildi. Final tesliminde harita, mod dosyaları ve oynanış videosu bulunur.</p></section>
+<section><h3>Benim işim</h3><p>Haritayı Hammer’da kurdum; ışık, bulmaca tetikleyicileri ve oyuncu rotası üzerinde çalıştım. Beş kişiyle test ettikten sonra bölümü revize ettik. Kayıtları alıp Audacity’de işledim.</p></section>
 </template>
 <template id="synthetic-gdd">
 <h2>Synthetic Bloodline</h2><img src="media/synthetic.webp" alt="Synthetic Bloodline proje görseli"><section><h3>Oyun döngüsü</h3><p>Nyra ile platformları aş, robot düşmanlarla karşılaş ve robot kolunun farklı biçimlerini kullan.</p></section><section><h3>Hareket ve çatışma</h3><p>Çift sıçrama ve atılma hareketi destekler. Robot kolu ilerledikçe yumruk ve kılıç gibi yeni saldırı biçimleri sunar.</p></section><section><h3>Anlatı ve mekân</h3><p>LY-R1A çatışması siberpunk bölgelerine yayılır. Bölge kimliği ve bölüm sonu düşmanları, mekaniklerle birlikte ilerler.</p></section><details><summary class="button">İngilizce tasarım belgesini aç</summary><div class="gdd-body"><p>Game High Concept Document</p><p>General Information</p><p>Studio Name: Kolsuzlar
@@ -120,10 +120,12 @@ Animation: Unity Animator, Aseprite, Juice FX
 Audio Editing: Audacity, Unity Audio Mixer
 Target Platform: PC (Windows)</p><p>Recommended System Requirements:</p><p>Operating System: Windows 7+</p><p>Processor: Intel Core i5</p><p>RAM: 2 GB</p><p>Graphics Card: Nvidia 450 GTS / Radeon HD 5750 or better</p><p>Storage: 2 GB available space</p><p>Core Message</p><p>“Artificial intelligence is not just a tool — it can be a mirror.
 When you look into it, does it reflect you, or the things you have done?”</p><p>Synthetic Bloodline is not just an action game;
-it is an emotional experience that questions humanity, regret, and the limits of creation.</p><div class="table-wrap"><table><tr><th>Level Name</th><th>Environment &amp; Theme</th><th>Social Meaning</th><th>New Mechanic / Arm Form</th><th>End-Level Boss</th></tr><tr><td>1. The Slums</td><td>Rusted metal, dark streets, neon lights</td><td>The struggle for survival of the lower class</td><td>Punch form with robotic arm</td><td>Scraplord (a giant scrap-collecting robot)</td></tr><tr><td>2. The Industrial Zone</td><td>Factories, massive engines, worker robots</td><td>Exploitation of production power</td><td>Sword attacks</td><td>Robot Vacuum (small enemies) and Boss</td></tr><tr><td>4. The Core</td><td>Underground research facility, bright white lights</td><td>God complex, the final boundary of humanity</td><td>Heavy weapon attacks</td><td>LY-R1A (Final Boss)</td></tr></table></div></div></details>
+it is an emotional experience that questions humanity, regret, and the limits of creation.</p><div class="table-wrap"><table><tr><th>Level Name</th><th>Environment &amp; Theme</th><th>Social Meaning</th><th>New Mechanic / Arm Form</th><th>End-Level Boss</th></tr><tr><td>1. The Slums</td><td>Rusted metal, dark streets, neon lights</td><td>The struggle for survival of the lower class</td><td>Punch form with robotic arm</td><td>Scraplord (a giant scrap-collecting robot)</td></tr><tr><td>2. The Industrial Zone</td><td>Factories, massive engines, worker robots</td><td>Exploitation of production power</td><td>Sword attacks</td><td>Robot Vacuum (small enemies) and Boss</td></tr><tr><td>3. Skyline District</td><td>Skyscrapers, holographic advertising, sterile environment</td><td>Luxury and detachment</td><td>Ranged weapon module</td><td>Mini enemies and a boss</td></tr><tr><td>4. The Core</td><td>Underground research facility, bright white lights</td><td>God complex, the final boundary of humanity</td><td>Heavy weapon attacks</td><td>LY-R1A (Final Boss)</td></tr></table></div></div></details>
+<section><h3>Üçüncü bölge ve kaynak notu</h3><p>Skyline District, GDD’de üçüncü bölge. Gökdelenler ve hologram reklamlarla tasarlanan bu bölgede menzilli kol modülü açılıyor. Dört bölge GDD’nin tasarım planı; portfolyodaki fragman ve ekran görüntüleri teslimden alınan örnekler.</p></section>
 </template>
 <template id="restrain-gdd">
 <h2>Restrain the Perception</h2><img src="media/restrain-level.webp" alt="Restrain the Perception proje görseli"><section><h3>Oyun döngüsü</h3><p>Galeriyi keşfet, tablolar ve odalardaki ipuçlarını birbirine bağla, kilitleri aç ve çıkışı bul.</p></section><section><h3>Bölüm akışı</h3><p>Odaları ve ipuçlarını katmanlı bir rota hâlinde düzenledik. Anahtarlar, şifreler ve görsel işaretler bir sonraki hedefi gösterir.</p></section><section><h3>Katkım</h3><p>Bölüm ve ses tasarımını üstlendim. Etkileşim sesleriyle oyuncunun aldığı geri bildirimi destekledik.</p></section>
+<section><h3>Bulmacanın akışı</h3><p>Projektör, lavabo, mağaza, galeri, heykel odası ve ofis. Kısa kapı ve çekmece seslerini sürekli floresan uğultusundan ayırdım. Tablolara yaklaşıldığında tetiklenen ışık, oyuncunun inceleyeceği eseri gösteriyor.</p></section>
 </template>
 <template id="paw-gdd">
 <h2>Paw West Showdown</h2>
@@ -145,6 +147,7 @@ it is an emotional experience that questions humanity, regret, and the limits of
     <h3>Ekip ve katkı</h3>
     <p>Çağan Üstündağ ve Bengisu Kayan programlamada, Ada Akcan çizim ve animasyonda, Esat Öztürk ses tasarımında çalıştı. Konsept tasarımına dört ekip üyesi de katkıda bulundu.</p>
   </section>
+<section><h3>Oynanabilir karakterlerin farkı</h3><p>Kovboy Kedi daha ağır ve güçlü, Kovboy Kız Kedi ise daha hızlı. İlk bölüm çatılarda, ikinci bölüm sokaklarda geçiyor. Her bölüm sonu düşmanı saldırı evreleriyle ilerliyor.</p></section>
 </template>
 <template id="platformracer-gdd">
 <h2>PlatformRacer</h2>
@@ -157,5 +160,6 @@ it is an emotional experience that questions humanity, regret, and the limits of
     <h3>Oyun durumu ve arayüz</h3>
     <p>Rastgele beceri ve ölüm davranışını yöneten Blueprint’lere oyuncu arayüzü, beceri, bitiş ve oyun sonu ekranları eşlik ediyor. Windows çıktısı final tesliminde yer alıyor.</p>
   </section>
+<section><h3>Parkurun kurulumu</h3><p>Başlangıç ve bitişi ayrı tetikleyicilerle kurdum. Kayan engel, yuvarlanan engel ve diken için ayrı Blueprint bileşenleri kullandım. Beceri göstergesi oyuncunun o anki yeteneğini arayüzde gösteriyor.</p></section>
 </template>
 </body></html>
