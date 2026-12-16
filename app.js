@@ -82,9 +82,10 @@ function show(p,key){
      ['Yıl',p.year]
    ].filter(([,value])=>value);
    const gdd=p.gdd&&document.getElementById(p.gdd);
+   const documentLabel=p.documentLabel||'Oyun tasarım belgesi (GDD)';
    const jumps=[
      ...(player?[[p.mediaKind==='Fragman'?'Fragmanı izle':'Oynanışı izle','case-video']]:[]),
-     ...(gdd?[['GDD’yi aç','case-gdd']]:actions?[['Belgeler ve bağlantılar','case-files']]:[]),
+     ...(gdd?[[p.documentLabel?'Tasarım notlarını aç':'GDD’yi aç','case-gdd']]:actions?[['Belgeler ve bağlantılar','case-files']]:[]),
    ];
    const shortcuts=jumps.length?`<div class="case-shortcuts">${jumps.map(([label,id],i)=>`<button type="button" class="button ${i===0?'primary':''}" data-jump="${id}">${label}</button>`).join('')}</div>`:'';
    media.dataset.project=p.id;
@@ -101,7 +102,7 @@ function show(p,key){
          ${p.image?`<figure>${projectImg(p,'')}${p.imageLabel?`<figcaption>${esc(p.imageLabel)}</figcaption>`:''}</figure>`:''}
        </div>
        <dl class="case-meta">${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
-       ${gdd?'<details class="case-gdd case-section" id="case-gdd"><summary>Oyun tasarım belgesi (GDD)</summary><div class="gdd-document"></div></details>':''}
+       ${gdd?`<details class="case-gdd case-section" id="case-gdd"><summary>${esc(documentLabel)}</summary><div class="gdd-document"></div></details>`:''}
      </div>
      <div class="frame case-body">
        ${p.detail||p.story||p.contribution?`<div class="case-overview">

@@ -8,9 +8,9 @@ const games = [
     team: "PixelGoers (3 kişi)",
     role: "Ortak bölüm tasarımı, görsel ve ses üretimi",
     headline: "Aperture’da bir Türkiye odası",
-    summary: "Küp ve lazer bulmacalarını ebru, çini, nazar boncuğu ve tavla motifleriyle yeniden kurduğumuz bir Portal 2 bölümü.",
-    detail: "Aperture, Türk kültüründen esinlenen bir test odası kuruyor. Oyuncu küpleri düğmelere yerleştirip lazeri yönlendirirken çini, ebru, nazar boncuğu ve tavla motifleriyle karşılaşıyor. GLaDOS’un anonsları ve taretlerin tepkileri test odasının mizahını taşıyor.",
-    contribution: "Üç kişilik ekiple Hammer’da özgün test odasını tasarladım. Harita eskizleri, projeye özel çizim, model ve dokular ile diyalog, dublaj ve ses efektleri ortak üretimimizdi.",
+    summary: "Portal 2 için Türk kahvesi, ebru, çini ve tavla göndermeleriyle bir test odası yaptık.",
+    detail: "Oyuncu küpleri ve lazeri kullanarak testten çıkmaya çalışıyor. GLaDOS’un anonsları, taretlerin tepkileri ve Türk kahvesiyle ilgili diyalog, odayı özgün Portal bölümlerinden ayıran ayrıntılar.",
+    contribution: "PixelGoers ekibiyle haritayı Hammer’da sıfırdan kurduk. Bölüm planı, çizimler, projeye özel modeller, dokular, diyalog, seslendirme ve efektler üç kişilik ekibimizin ortak çalışması.",
     process: [
       ["Hammer’da bölüm akışı","Test rotasını küp, düğme ve lazer etkileşimleriyle kurduk. Harita planında ışık köprüsü, cam panel ve taretler farklı kısımlara dağıtılıyor."],
       ["Çizim, model ve doku","Harita ve model eskizlerini özel doku ve varlıklara dönüştürdük. Çini yüzeyleri mekânı, nazar boncuklu küpler ise bulmaca nesnelerini Türkiye temasıyla buluşturuyor."],
@@ -27,9 +27,8 @@ const games = [
       "Küp ve lazer bulmacasından oyun içi kare"
     ],
     audio: "tavla-ses.mp3",
-    docs: [
-      ["Harita ve üretim özeti","docs/tavlaportal.html"]
-    ]
+    gdd: "tavlaportal-gdd",
+    documentLabel: "Harita ve üretim notları"
   },
   {
     id: "elements",
@@ -40,9 +39,9 @@ const games = [
     team: "Kolsuzlar Studio (3 kişi)",
     role: "Unity Developer, bölüm ve oyun tasarımı",
     headline: "Üç ruh, tek beden",
-    summary: "Su’yla boşlukları aş, Doğa’yla yolu aç, Karanlık’la savaş. Geçidi açan yetenek bir sonraki engelde işe yaramayabilir.",
+    summary: "Elements, tek karakterle oynanan bir 2B platform oyunu. Karakterin Su, Doğa ve Karanlık formları arasında geçiş yaparak bölümü tamamlıyorsun.",
     story: "Doğa Ana, hayatlarını kaybeden Su savaşçısını, ormanın koruyucusunu ve gölge savaşçısını Tek Beden Sınavı’na çağırır. Üçü aynı bedene bağlanır ve kontrolü sırayla alır. Her engel, aralarından birinin öne çıkmasını gerektirir. Sınavın sonunda onları bir karar bekler. Dünyaya ayrı ayrı mı dönecekler, birlikte mi?",
-    contribution: "Oyun fikrini ve hikâyeyi geliştirdim, bölüm tasarımını üstlendim ve oyunun Unity’de geliştirilmesinde çalıştım. Harita eskizlerinde Su’nun sıçrama mesafesini, Doğa’nın taşı iterek açtığı kapıyı ve dikey geçişleri planladım. Bölüm akışını, oyuncunun her formun yeteneğini öğrendikten sonra onu farklı bir engelde kullanacağı şekilde kurdum.",
+    contribution: "Oyun fikri ve hikâye üzerinde çalıştım, bölüm tasarımını üstlendim ve Unity geliştiricisi olarak ekipte yer aldım. İlk üç engeli her formun bir yeteneğini öğretecek şekilde sıraladım: Su’yla geniş aralığı geçmek, Doğa’yla taşı itip kapıyı açmak ve Karanlık’la mağaradaki düşmanları aşmak. Su ve Doğa bölümlerinin rota eskizleri galeride.",
     process: [
       ["Su","Açılışta geniş platform aralıkları Su’nun uzun sıçrayışını öğretir. Göl geçişi ise oyuncuyu yüzmeye yönlendirir."],
       ["Doğa","Ağır taş bir kapıyı açar. Labirentin yüksek noktalarında yerden büyüyen ağaç, asansör görevi görür."],
@@ -79,10 +78,10 @@ const games = [
     team: "Kolsuzlar Studio (3 kişi)",
     role: "Ortak oyun tasarımı ve protez kol modülleri",
     headline: "İki kız kardeş, bir mekanik kol",
-    summary: "Mekanik protez kol kullanan robot mühendisi Nyra, yangında kaybettiği kız kardeşi Lyria’yı bir robot olarak geri getirmeye çalışıyor.",
+    summary: "Robot mühendisi Nyra, yangında kaybettiği kız kardeşi Lyria’nın görünümünde bir robot yapar. Oyun, bu kararın sonuçlarını anlatan bir siberpunk platform oyunu.",
     detail: "Nyra’nın koluna takılan modüller yakın dövüş ve menzilli saldırı seçenekleri açıyor. Çift sıçrama ve atılma hem platformlarda ilerlemek hem de saldırılardan kaçmak için kullanılıyor.",
     story: "Nyra, kız kardeşi Lyria’yı bir ev yangınında kaybeder. Yıllar sonra Lyria’nın görünümünde LY-R1A adlı bir robot yapar. LY-R1A bağımsız kararlar almaya, ardından kendi robotlarını üretmeye başladığında Nyra onu durdurmaya çalışır. Karşısında hem yarattığı tehlike hem de kaybettiği kardeşinin yüzü vardır.",
-    contribution: "Nyra’nın protez koluna takılabilen silah modüllerinin ekipçe tasarlanıp modellenmesine katkı verdim. Projede engelli oyuncular ve oyunlarda fiziksel engellilik temsili üzerine araştırma yürüttük. Kılıç ve menzilli modülün modelleri galeride yer alıyor.",
+    contribution: "Nyra’nın protez koluna takılan silahları ekipçe tasarlayıp modelledik. Kılıç ve menzilli modülün modellerini galeride görebilirsin. Engelli oyuncuların deneyimlerini ve oyunlarda fiziksel engellilik temsilini de araştırdık. Bu çalışma, protezin karakterin hem hikâyesinde hem oynanışında yer almasına yön verdi.",
     process: [
       ["Protez kol ve silah geçişi","Yumruk ve kılıç yakın dövüşü, menzilli ve ağır modüller farklı saldırı mesafelerini açıyor. Oynanış notlarında boss’tan silah kazanma ve yeni bölgelerde silah değiştirme tarif ediliyor."],
       ["Platform ve çatışma","Oynanış notlarında çift sıçrama, platformun altına inme ve atılma belgeleniyor. Yerçekiminin tersine dönmesi, zamanın yavaşlaması ve boss’un arkasına ışınlanma da karşılaşma tasarımlarında yer alıyor."],
@@ -107,9 +106,7 @@ const games = [
       "Fragmandan neon kent ve platform rotası",
       "Fragmandan bir robotla karşılaşma"
     ],
-    docs: [
-      ["Oyun tasarım belgesi özeti","docs/synthetic.html"]
-    ]
+    gdd: "synthetic-gdd"
   },
   {
     id: "restrain",
@@ -136,9 +133,8 @@ const games = [
     captions: [
       "Galerinin dolaşım ve bulmaca planı"
     ],
-    docs: [
-      ["Bölüm planı ve tasarım özeti","docs/restrain.html"]
-    ]
+    gdd: "restrain-gdd",
+    documentLabel: "Bölüm ve ses tasarımı notları"
   },
   {
     id: "paw",
@@ -152,7 +148,7 @@ const games = [
     summary: "Çalınan eti geri almak için çatıları ve arka sokakları aşan iki kedi. İstanbul’da geçen bir arcade koş ve ateş et oyunu.",
     detail: "İki oynanabilir kedi, çatılarda ve arka sokaklarda koşup ateş ediyor. Oyun, platform geçişlerini, sokak diyaloglarını ve evreleri değişen bölüm sonu karşılaşmalarını birleştiriyor.",
     story: "Kasap Kedi ve çetesi Ağlak Kedi’nin etini çalar. Kovboy Kedi ile Kovboy Kız Kedi, eti geri almak için İstanbul’un çatılarına çıkar ve oradan arka sokaklara iner.",
-    contribution: "LonelyIsle ekibinde Bengisu Kayan’la programlamayı paylaştım. İstanbul’da geçen arcade oyun fikrini ve konsepti dört ekip üyesi birlikte geliştirdik.",
+    contribution: "Bengisu Kayan’la oyunun Unity programlamasını üstlendik. İstanbul’un çatılarında ve arka sokaklarında geçen kovboy kediler fikrini dört kişilik LonelyIsle ekibi olarak geliştirdik.",
     process: [
       ["İki kedi, iki tempo","Kovboy Kedi daha yavaş ama güçlü, Kovboy Kız Kedi hızlı saldırılarıyla öne çıkıyor. Dokuz can, arcade kayıp ve tekrar deneme döngüsünü kedilerin dokuz canlı olduğu anlatısına bağlıyor."],
       ["Çatılar ve arka sokaklar","Çatıların sonunda Smokinli Kedi, arka sokakların sonunda Kasap Kedi var. GDD, boss’ların farklı saldırı evrelerini durum makineleriyle planlıyor."],
@@ -181,9 +177,7 @@ const games = [
     links: [
       ["Takımın kaynak deposu","https://github.com/bengisukayan/DGD306-LonelyIsle-PawWestShowdown"]
     ],
-    docs: [
-      ["Oyun tasarım belgesi","docs/paw-west.html"]
-    ]
+    gdd: "paw-gdd"
   },
   {
     id: "galactic",
@@ -280,9 +274,9 @@ const games = [
     role: "Oyun konsepti ve kullanıcı araştırması",
     credit: "Oyun tasarımı ve kullanıcı araştırması",
     headline: "Aynı dünyanın iki zamanı, tek bulmaca",
-    summary: "Geçmiş ve bugün arasında anlık geçiş üzerine kurulu bir oyun konsepti. İki oyuncu, aynı mekânın farklı zamanlarında iş birliği yapabiliyor.",
-    detail: "Bir bulmacayı çözmek için aynı mekânı iki farklı zamanda okumak nasıl hissettirir? Time Rift bu fikirden yola çıkıyor. Eşli senaryoda oyuncular geçmiş ve günümüz arasında bölünüyor. Bulmacanın ilerleyişi, iki oyuncunun da kendi zaman diliminde ne olduğunu aktarmasına ve aynı hedef için hareket etmesine dayanıyor.",
-    contribution: "Zaman geçişi, eşli bulmaca ve geçişin ne zaman hazır olduğunu gösteren arayüz seçeneklerini kullanıcı araştırmasıyla değerlendirdim. Eşli bulmaca fikrine 21 yanıtın 12’si 5 üzerinden 4 veya 5 verdi.",
+    summary: "Aynı mekânın geçmişiyle bugünü arasında geçiş yaptığın bir oyun konsepti.",
+    detail: "Eşli bulmaca fikrinde iki oyuncu aynı mekânda farklı zamanlarda bulunuyor. Birinin gördüğü ipucu diğerinin rotasını açabiliyor. Tek oyunculu tasarımda ise iki zaman arasında aynı oyuncu geçiş yapıyor.",
+    contribution: "Zaman değiştirme arayüzü ve eşli bulmacalar için 21 kişilik kullanıcı araştırmasını değerlendirdim. Oyunculara geçişin ne zaman hazır olduğunu nasıl görmek istediklerini ve iki zaman dilimine bölünmüş bir bulmacayı ne kadar ilgi çekici bulduklarını sorduk.",
     process: [
       ["İki zamanda ortak problem","Araştırmada değerlendirilen eşli bulmacada bir oyuncu geçmişte, diğeri bugünde hareket ediyor. Tek kişilik konseptte ise oyuncu aynı mekânın iki zaman dilimi arasında anlık geçiş yapıyor."],
       ["Arayüz seçimi","Geçişin ne zaman hazır olacağını göstermek için üç arayüz fikri karşılaştırıldı. 21 yanıtın 10’u sayısal geri sayımı, 6’sı ekran kenarı parlamasını, 5’i renkli dolum çubuğunu seçti."],
@@ -347,9 +341,8 @@ const games = [
       ["Parkurun öğeleri","Özel MyLevel sahnesinde başlangıç çizgisi, bitiş düğmesi, dikenler ve kayan veya yuvarlanan engeller için ayrı varlıklar var."],
       ["Beceri ve geri bildirim","Rastgele beceri bileşeni, beceri göstergesi ve bitiş ile oyun sonu ekranları ayrı Blueprint’ler olarak düzenlenmiş."]
     ],
-    docs: [
-      ["Parkur ve Blueprint özeti","docs/platform-racer.html"]
-    ]
+    gdd: "platformracer-gdd",
+    documentLabel: "Parkur ve Blueprint notları"
   }
 ];
 
@@ -361,8 +354,8 @@ const others = [
     type: "Dijital iyi oluş",
     year: "2026",
     credit: "Samsung Innovation Campus · UNDP · Hackathon ve Capstone üçüncülüğü",
-    summary: "Bir uygulamayı açmadan önce ne kadar kalacağını seç. SözümSöz, seçtiğin süreye uyma olasılığını tahmin eder ve oturum sonunda sonucu gösterir.",
-    detail: "Ekip projesinde süre tahmini, hatırlatma akışı ve tarayıcıda çalışan prototip bir arada. Proje sayfasında model doğrulaması ve pilot çalışmanın özeti yer alıyor.",
+    summary: "Bir uygulamayı açmadan önce kendine bir süre koyuyorsun. SözümSöz, o süreye uyma olasılığını tahmin ediyor ve oturum bitince ne olduğunu gösteriyor.",
+    detail: "Ekip olarak LightGBM tahminini, süre hatırlatmasını ve oturum sonucunu tek bir tarayıcı demosunda birleştirdik. Proje Samsung Innovation Campus Hackathon ve Capstone’da üçüncülük aldı.",
     image: "sozumsoz.webp",
     links: [
       ["Canlı demoyu aç","https://caagan.github.io/sozumsoz-dijital-aliskanliklar/Demo/Live%20Demo/S%C3%B6z%C3%BCmS%C3%B6z.html"],
@@ -390,7 +383,7 @@ const others = [
     year: "2023",
     credit: "Bilgi Teknolojileri Stajı",
     summary: "Her gün elle yürütülen veri sorgulama ve çekme adımlarını otomatikleştirdim.",
-    detail: "Veri analizi sonuçlarını rapor ve sunumlara dönüştürerek ekiple paylaştım."
+    detail: "Hazırladığım otomasyon, her gün elle tekrarlanan veri çekme adımlarını tek akışta topladı. Çıkan verileri analiz edip bulguları rapor ve sunumlarla ekibe aktardım."
   },
   {
     id: "akbank",
