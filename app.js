@@ -75,8 +75,9 @@ function show(p,key){
  const list=[...(p.links||[]),...(p.docs||[])];
  const actions=list.length?'<div class="actions">'+list.map(([label,url])=>'<a class="button" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join('')+'</div>':'';
  const heading='h2';
- const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='elements'?'Formlar ve bölüm tasarımı':p.uiPrototype?'Araştırma ve tasarım kararlarım':'Mekanikler ve tasarım'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
- const gallery=p.gallery?.length?`<section class="project-gallery" id="case-gallery"><${heading}>${p.uiPrototype?'Figma ekranları ve anket sonuçları':key==='seslendirme'?'Yapım ve dublaj kadrosu':'Proje galerisi'}</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
+ const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='elements'?'Formlar ve bölüm tasarımı':p.uiPrototype?'Araştırma ve tasarım kararlarım':isGame?'Mekanikler ve tasarım':'Nasıl çalışıyor?'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
+ const galleryTitle=p.galleryTitle||(p.uiPrototype?'Figma ekranları ve anket sonuçları':key==='seslendirme'?'Yapım ve dublaj kadrosu':'Proje galerisi');
+ const gallery=p.gallery?.length?`<section class="project-gallery" id="case-gallery"><${heading}>${esc(galleryTitle)}</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
  const audio=p.audio?`<div class="audio-sample"><${heading}>Seslendirme örneği</${heading}><audio controls preload="metadata" src="media/${esc(p.audio)}"></audio></div>`:'';
    const stats=[
      ...(isGame?[['Rolüm',p.role],['Ekip',p.team||(!p.role?p.credit:'')],['Teknoloji',p.tag]]:[['Alan',p.tag],['Çalışma',p.credit]]),
@@ -99,6 +100,7 @@ function show(p,key){
            ${p.type?`<p class="tag">${esc(p.type)}</p>`:''}<h1 tabindex="-1">${esc(p.title)}</h1>
            <p class="case-hook">${esc(p.headline||p.summary)}</p>
            ${p.headline?`<p>${esc(p.summary)}</p>`:''}
+           ${p.demo?`<div class="case-demo"><div><a class="button primary" href="${esc(p.demo)}" target="_blank" rel="noopener">Canlı demoyu dene ↗</a><p>Telefonunda açmak için QR kodu okut.</p></div><a href="${esc(p.demo)}" target="_blank" rel="noopener"><img src="media/${esc(p.qr)}" alt="SözümSöz canlı demo QR kodu" width="112" height="112"></a></div>`:''}
            ${shortcuts}
          </div>
          ${p.image?`<figure>${projectImg(p,'')}${p.imageLabel?`<figcaption>${esc(p.imageLabel)}</figcaption>`:''}</figure>`:''}

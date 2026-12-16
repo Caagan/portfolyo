@@ -116,6 +116,13 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .voice-contact { margin-top: 32px; padding: 20px 0; border-top: 1px solid var(--line); }
 .voice-contact h2 { margin: 0; font-size: 1.28rem; }
 .voice-contact p { color: var(--muted); }
+.case-demo { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+.case-demo img { width: 112px; height: 112px; border-radius: 8px; }
+.case-demo p { font-size: .88rem; color: var(--muted); margin: 7px 0 0; }
+[data-project="sozumsoz"] .case-hero figure img,
+[data-project="sozumsoz"] .gallery-main img,
+[data-project="akbank"] .case-hero figure img { object-fit: contain; }
+[data-project="sozumsoz"] .gallery-main img { aspect-ratio: auto; max-height: 72vh; }
 [data-project="timerift"] .gallery-main img, [data-project="kiyamet-z"] .gallery-main img { aspect-ratio: auto; max-height: 75vh; }
 [data-project="kiyamet-z"] .case-hero figure img { object-fit: contain; background: var(--black); }
 [data-project="platformracer"] .case-hero figure img,

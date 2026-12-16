@@ -590,17 +590,55 @@ const others = [
     "type": "Dijital iyi oluş",
     "year": "2026",
     "credit": "Samsung Innovation Campus · UNDP · Hackathon ve Capstone üçüncülüğü",
-    "summary": "Bir uygulamayı açmadan önce kendine bir süre koyuyorsun. SözümSöz, o süreye uyma olasılığını tahmin ediyor ve oturum bitince ne olduğunu gösteriyor.",
-    "detail": "Ekip olarak LightGBM tahminini, süre hatırlatmasını ve oturum sonucunu tek bir tarayıcı demosunda birleştirdik. Proje Samsung Innovation Campus Hackathon ve Capstone’da üçüncülük aldı.",
-    "image": "sozumsoz.webp",
+    "summary": "Bir uygulamayı iki dakikalığına açıp çok daha uzun kaldığımız an için SözümSöz’ü geliştirdik. Kullanıcı süreyi kendi seçiyor, oturum sonunda da planladığı süreyi gerçekten ne kadar kaldığıyla karşılaştırıyor.",
+    "detail": "Başlangıç anketinde süre planlayan 19 öğrencinin 15’i planını sık sık ya da her zaman aştığını söyledi. 23 öğrenciden 14’ü, süre dolmadan uyarılmayı ve devam etme kararının kendisine bırakılmasını istedi. Bu yüzden süre sözü, zamanında hatırlatma ve devam seçeneğini aynı akışa koyduk.",
+    "image": "sozumsoz-promise.webp",
     "links": [
       [
-        "Canlı demoyu aç",
-        "https://caagan.github.io/sozumsoz-dijital-aliskanliklar/Demo/Live%20Demo/S%C3%B6z%C3%BCmS%C3%B6z.html"
+        "GitHub ve doğrulama sonuçları",
+        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar"
       ],
       [
-        "GitHub",
-        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar"
+        "Final sunumu",
+        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar/blob/main/S%C3%B6z%C3%BCmS%C3%B6z_Sunum.pdf"
+      ]
+    ],
+    "headline": "Telefona bakmadan önce süreye karar ver",
+    "contribution": "Ekiple birlikte araştırma, prototip ve model doğrulamasını bir araya getirdim. Tarayıcıda süre seçimi, söz tutma tahmini, oturum kaydı ve ilerleme ekranları tek demoda çalışıyor. Uygulama kullanımını demoda simüle ediyoruz.",
+    "imageLabel": "Final sunumumuzdan süre seçimi ekranı",
+    "gallery": [
+      "sozumsoz-promise.webp",
+      "sozumsoz-session.webp",
+      "sozumsoz-reminder.webp",
+      "sozumsoz-usage.webp",
+      "sozumsoz-tree.webp",
+      "sozumsoz-flow.webp",
+      "sozumsoz-architecture.webp"
+    ],
+    "captions": [
+      "Süreyi seç: kullanıcı kendi sınırını belirliyor.",
+      "Aktif söz: kalan süre, kullanılan süre ve tahmin tek ekranda.",
+      "Hatırlatma: mola verip vermemeye kullanıcı karar veriyor.",
+      "Kullanım grafikleri: uygulamalara ve oturumlara göre ilerleme.",
+      "Kintsugi ağacı: tutulan sözler profilde görünür hale geliyor.",
+      "Karar akışımız: uygulama seçimi, süre, hatırlatma ve sonuç.",
+      "Prototipin mimarisi: LSApp, LightGBM ve tarayıcıdaki JavaScript değerlendirici."
+    ],
+    "galleryTitle": "Uygulama ekranları ve akış",
+    "demo": "https://caagan.github.io/sozumsoz-dijital-aliskanliklar/Demo/Live%20Demo/S%C3%B6z%C3%BCmS%C3%B6z.html",
+    "qr": "sozumsoz-demo-qr.png",
+    "process": [
+      [
+        "Demoda nasıl denenir?",
+        "Instagram gibi bir uygulama seç, kalacağın süreye karar ver ve Sözü başlat’a bas. Oturumu bitirip sonucu gör, ardından Profil’de oturum geçmişine bak."
+      ],
+      [
+        "Kanca skoru ve kişisel tahmin",
+        "Kanca skoru, sonsuz kaydırma gibi uygulama tasarımı özelliklerini anlatıyor. LightGBM tahmini ise seçtiğin sürede oturumu bitirme olasılığını hesaplıyor."
+      ],
+      [
+        "Pilotta ne gördük?",
+        "23 katılımcının 224 oturumunu inceledik. Tutulan sözlerin oranı pilotun ilk yarısında 49/111, ikinci yarısında 74/113 oldu. Son ankette 19 kişi uygulamayı açmadan önce süreyi daha sık düşündüğünü söyledi."
       ]
     ]
   },
@@ -611,14 +649,34 @@ const others = [
     "type": "Kurumsal yapay zekâ",
     "year": "2026",
     "credit": "Softito Yapay Zekâ Yazılımcılığı Eğitimi",
-    "summary": "İTO için web ve veri tabanı aramalarını bir araya getiren araştırma asistanı.",
-    "detail": "Tavily destekli hibrit arama üzerinde çalıştım. Niyet tanıma ve filtreleme modüllerini asistanın API uç noktalarına entegre ettim.",
+    "summary": "Fuar ve pazar araştırmasında web sonuçlarını ve veri tabanındaki fuar kayıtlarını tek aramada topladık.",
+    "detail": "Kullanıcı bir sektör, ülke ya da fuar hakkında soru yazıyor. Asistan aramanın nerede yapılacağını seçiyor, ilgili kayıtları filtreleyip sonuçları okunabilir bir liste halinde gösteriyor.",
     "links": [
       [
-        "Açık eğitim çalışmaları",
-        "https://github.com/Caagan/Softito_Cagan"
+        "Proje raporu ve ekranlar",
+        "https://github.com/Caagan/SoftitoSunum/blob/main/BitirmeProjeRaporu_FuarvePazarAra%C5%9Ft%C4%B1rmaAsistan%C4%B1.pdf"
+      ],
+      [
+        "Açık sunum ve kod örnekleri",
+        "https://github.com/Caagan/SoftitoSunum"
       ]
-    ]
+    ],
+    "contribution": "Tavily destekli web ve veri tabanı araması üzerinde çalıştım. Sorgunun niyetini tanıma ve sonuçları filtreleme adımlarını API uç noktalarına bağladım.",
+    "image": "ito-home.webp",
+    "imageLabel": "Proje raporundaki giriş ekranı",
+    "gallery": [
+      "ito-home.webp",
+      "ito-search.webp",
+      "ito-results.webp",
+      "ito-search-flow.webp"
+    ],
+    "captions": [
+      "FAMARA giriş ekranından sorgu başlatma",
+      "Araştırma asistanında sonuç yanıtı",
+      "Fuar sonuçlarını kartlar halinde inceleme",
+      "Proje raporunda sorgunun arama ve filtreleme akışı"
+    ],
+    "galleryTitle": "Arayüz ve arama akışı"
   },
   {
     "id": "efes",
@@ -628,7 +686,17 @@ const others = [
     "year": "2023",
     "credit": "Bilgi Teknolojileri Stajı",
     "summary": "Her gün elle yürütülen veri sorgulama ve çekme adımlarını otomatikleştirdim.",
-    "detail": "Hazırladığım otomasyon, her gün elle tekrarlanan veri çekme adımlarını tek akışta topladı. Çıkan verileri analiz edip bulguları rapor ve sunumlarla ekibe aktardım."
+    "detail": "Bilgi teknolojileri stajımda her gün tekrarlanan veri sorgulama ve çekme adımlarını otomatikleştirdim. Elde ettiğim bulguları ekip için rapor ve sunumlara dönüştürdüm.",
+    "process": [
+      [
+        "İş akışı",
+        "Günlük sorguları aynı düzende çalıştırmayı ve sonuçları analiz için hazır hale getirmeyi hedefledim."
+      ],
+      [
+        "Raporlama",
+        "Veri çıktısını kullanarak bulguları özetledim ve ekip sunumlarında aktardım."
+      ]
+    ]
   },
   {
     "id": "akbank",
@@ -637,29 +705,46 @@ const others = [
     "type": "Derin öğrenme",
     "year": "2025",
     "credit": "Akbank ve 10 Million AI Derin Öğrenme Bootcamp",
-    "summary": "Kaggle görüntü verisiyle köpek ve kedi sınıflandırması üzerine çalıştığım bootcamp projesi.",
-    "detail": "Veri hazırlığı, sınıflandırma ve model değerlendirme adımları Jupyter Notebook’ta yer alıyor.",
+    "summary": "Bir fotoğrafta kedi mi köpek mi olduğunu tahmin eden bir CNN eğittim. Modelin nerede yanıldığını doğrulama verisiyle inceledim.",
+    "detail": "Kaggle görsellerini eğitim ve doğrulama için ayırdım. Eğitimde döndürme, kaydırma ve yatay çevirme uyguladım. Doğrulamada sınıf dağılımını, eğitim eğrilerini ve karışıklık matrisini karşılaştırdım.",
     "links": [
       [
-        "Notebook ve kaynak kodu",
-        "https://github.com/Caagan/AkbankDerinOgrenmeBootcamp_CaganErdemUstundag"
+        "Notebook’u aç",
+        "https://github.com/Caagan/AkbankDerinOgrenmeBootcamp_CaganErdemUstundag/blob/main/DerinOgrenme_Cagan.ipynb"
       ]
-    ]
+    ],
+    "image": "akbank-training.webp",
+    "imageLabel": "Jupyter Notebook eğitim ve doğrulama eğrileri",
+    "gallery": [
+      "akbank-training.webp",
+      "akbank-confusion.webp",
+      "akbank-distribution.webp"
+    ],
+    "captions": [
+      "Eğitim ve doğrulama için doğruluk ve kayıp eğrileri",
+      "Kedi ve köpek tahminlerinin karışıklık matrisi",
+      "Doğrulama kümesinde iki sınıfın dağılımı"
+    ],
+    "galleryTitle": "Notebook sonuçları"
   },
   {
     "id": "softito",
     "title": "Softito Eğitim Projeleri",
     "tag": "Python · GitHub",
-    "summary": "Softito Yapay Zekâ Yazılımcılığı programında geliştirdiğim uygulamalar ve teknik çalışmalar.",
-    "detail": "Eğitim projeleri ve sunumları ayrı GitHub depolarında yer alıyor.",
+    "summary": "Softito programında veri boru hatları, görüntü sınıflandırması ve dağıtık analiz üzerine ayrı projeler geliştirdim.",
+    "detail": "Depoda Airflow ile ETL simülasyonu, PySpark ile San Francisco 311 kayıtları üzerinde analiz ve PyTorch ile Fashion MNIST sınıflandırması var.",
     "links": [
       [
-        "Eğitim projeleri",
-        "https://github.com/Caagan/Softito_Cagan"
+        "Airflow ETL örneği",
+        "https://github.com/Caagan/Softito_Cagan/tree/main/Airflow/etl-pipeline-simulasyon"
       ],
       [
-        "Sunum deposu",
-        "https://github.com/Caagan/SoftitoSunum"
+        "PySpark 311 analizi",
+        "https://github.com/Caagan/Softito_Cagan/tree/main/BigData/big-data-log-analytics"
+      ],
+      [
+        "Fashion MNIST örneği",
+        "https://github.com/Caagan/Softito_Cagan/tree/main/DeepLearning/CNN/01-fashion-mnist-cnn"
       ]
     ]
   }
