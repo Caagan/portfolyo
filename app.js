@@ -75,7 +75,7 @@ function show(p,key){
  const actions=list.length?'<div class="actions">'+list.map(([label,url])=>'<a class="button" href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label)+'</a>').join('')+'</div>':'';
  const heading='h2';
  const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.gdd?'Formlar ve bölüm tasarımı':p.id==='timerift'?'Konsept ve araştırma':'Tasarım ve üretim'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
- const gallery=p.gallery?.length?`<section class="project-gallery"><${heading}>Proje galerisi</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
+ const gallery=p.gallery?.length?`<section class="project-gallery" id="case-gallery"><${heading}>${p.uiPrototype?'Figma prototip ekranları':'Proje galerisi'}</${heading}><figure><a class="gallery-main" target="_blank" rel="noopener"><img alt="${esc(p.title)} proje galerisi"></a><figcaption></figcaption></figure><div class="gallery-strip">${p.gallery.map((name,i)=>`<button type="button" data-image="${i}" aria-label="${esc(p.captions?.[i]||'Görsel '+(i+1))}"><img src="media/${esc(name)}" alt="" loading="lazy"></button>`).join('')}</div></section>`:'';
  const audio=p.audio?`<div class="audio-sample"><${heading}>Seslendirme örneği</${heading}><audio controls preload="metadata" src="media/${esc(p.audio)}"></audio></div>`:'';
    const stats=[
      ...(isGame?[['Rolüm',p.role],['Ekip',p.team||(!p.role?p.credit:'')],['Teknoloji',p.tag]]:[['Alan',p.tag],['Çalışma',p.credit]]),
@@ -84,6 +84,7 @@ function show(p,key){
    const gdd=p.gdd&&document.getElementById(p.gdd);
    const documentLabel=p.documentLabel||'Oyun tasarım belgesi (GDD)';
    const jumps=[
+     ...(p.uiPrototype&&gallery?[['Prototip ekranlarını gör','case-gallery']]:[]),
      ...(player?[[p.mediaKind==='Fragman'?'Fragmanı izle':'Oynanışı izle','case-video']]:[]),
      ...(gdd?[[p.documentLabel?'Tasarım notlarını aç':'GDD’yi aç','case-gdd']]:actions?[['Belgeler ve bağlantılar','case-files']]:[]),
    ];
@@ -164,7 +165,7 @@ function route(initial=false){
  section(key);
  if(hit){
    if(casePage.hidden||casePage.dataset.project!==hash)show(hit[1].items.find(p=>p.id===hash),key);
-   if(anchor==='video'||anchor==='gdd'){
+   if(anchor==='video'||anchor==='gdd'||anchor==='gallery'){
      jumpTo('case-'+anchor);
    }else{
      window.scrollTo({top:0,behavior:'instant'});

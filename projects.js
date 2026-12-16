@@ -269,21 +269,23 @@ const games = [
   {
     id: "timerift",
     title: "Time Rift",
-    tag: "Oyun tasarımı · Kullanıcı araştırması",
-    type: "Oyun konsepti ve araştırma",
-    role: "Oyun konsepti ve kullanıcı araştırması",
-    credit: "Oyun tasarımı ve kullanıcı araştırması",
-    headline: "Aynı dünyanın iki zamanı, tek bulmaca",
-    summary: "Aynı mekânın geçmişiyle bugünü arasında geçiş yaptığın bir oyun konsepti.",
-    detail: "Eşli bulmaca fikrinde iki oyuncu aynı mekânda farklı zamanlarda bulunuyor. Birinin gördüğü ipucu diğerinin rotasını açabiliyor. Tek oyunculu tasarımda ise iki zaman arasında aynı oyuncu geçiş yapıyor.",
-    contribution: "Zaman değiştirme arayüzü ve eşli bulmacalar için 21 kişilik kullanıcı araştırmasını değerlendirdim. Oyunculara geçişin ne zaman hazır olduğunu nasıl görmek istediklerini ve iki zaman dilimine bölünmüş bir bulmacayı ne kadar ilgi çekici bulduklarını sorduk.",
+    tag: "Figma · Oyun UI/UX · Kullanıcı araştırması",
+    type: "Etkileşimli Figma prototipi",
+    role: "Oyun arayüzü, etkileşim tasarımı ve kullanıcı araştırması",
+    summary: "Zaman değiştirme fikri üzerine kurulu bir oyun konsepti. Figma’da karakter seçiminden oyun içi HUD’a, envanterden erişilebilirlik ayarlarına kadar arayüzü prototipledim.",
+    detail: "Oyuncunun aynı mekânın farklı zamanlarına geçebildiği bir oyun fikri. Eşli bulmaca senaryosunda oyunculardan biri geçmişte, diğeri bugünde. Çözüm için kendi zamanında gördüğü ipucunu arkadaşına aktarması gerekiyor.",
+    contribution: "Önce açılış, ana menü, karakter seçimi ve oyun içi ekranlar arasındaki geçişleri çizdim. Sonra Figma’da wireframe’leri, ortak görsel bileşenleri ve tıklanabilir etkileşim senaryolarını hazırladım. Geçiş göstergesi ve eşli bulmaca fikirlerini 21 yanıtlık araştırmayla değerlendirdim.",
     process: [
-      ["İki zamanda ortak problem","Araştırmada değerlendirilen eşli bulmacada bir oyuncu geçmişte, diğeri bugünde hareket ediyor. Tek kişilik konseptte ise oyuncu aynı mekânın iki zaman dilimi arasında anlık geçiş yapıyor."],
-      ["Arayüz seçimi","Geçişin ne zaman hazır olacağını göstermek için üç arayüz fikri karşılaştırıldı. 21 yanıtın 10’u sayısal geri sayımı, 6’sı ekran kenarı parlamasını, 5’i renkli dolum çubuğunu seçti."],
-      ["Eşli oyun fikrine ilgi","21 yanıtın 12’si eşli zaman bulmacasına 5 üzerinden 4 veya 5 verdi. Açık dünya, altı kişiye kadar eşli oyun ve parti boyutuna göre ölçeklenen karşılaşmalar da araştırmada değerlendirilen fikirler arasındaydı."]
+      ["Menü ve oyun akışı","Açılış, kayıt ve karakter seçiminden HUD’a uzanan akışı tasarladım. Görev, harita ve beceri ağacının yanı sıra zafer, yenilgi ve bağlantı hatası ekranlarını da çizdim."],
+      ["HUD ve envanter","Zaman bilgisi, mini harita, takım iletişimi, can ve hızlı eşya yuvaları aynı HUD’da. Envanterde oyuncu kartı seçerek eşya bilgisine ulaşıyor."],
+      ["Erişilebilirlik","Ayar ekranında renk körlüğü, altyazı, görsel ipuçları ve geri bildirim için ayrı seçenekler tasarladım."],
+      ["Kullanıcı araştırması","Geçiş için 21 yanıtın 10’u sayısal geri sayımı, 6’sı ekran kenarı parlamasını, 5’i dolum çubuğunu seçti. Eşli zaman bulmacasına 12 kişi 5 üzerinden 4 veya 5 verdi."]
     ],
     image: "timerift.webp",
-    imageLabel: "Time Rift konsept görseli"
+    imageLabel: "Time Rift konsept görseli",
+    uiPrototype: true,
+    gallery: ["timerift-hud.png", "timerift-inventory.png", "timerift-accessibility.png"],
+    captions: ["Figma HUD taslağı · Zaman göstergesi, mini harita, takım iletişimi ve hızlı eşya yuvaları", "Figma envanter ekranı · Eşya kartları ve ikinci envanter sayfasına geçiş", "Figma erişilebilirlik ekranı · Renk körlüğü, altyazı, görsel ipuçları ve geri bildirim ayarları"]
   },
   {
     id: "unreal",
