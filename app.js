@@ -10,8 +10,9 @@ let activeFilter='Tümü';
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function projectImg(p, css) {return p.image?'<img class="'+css+'" src="media/'+p.image+'" alt="'+esc(p.title)+' proje görseli" loading="lazy">':''}
 function card(p) {
- const img=p.image?'<a class="card-image" href="#'+p.id+'" tabindex="-1" aria-hidden="true">'+projectImg(p,'')+(p.video?'<span class="play-chip"><span aria-hidden="true">▶</span> '+esc(p.mediaKind||'Oynanış')+'</span>':'')+'</a>':'';
- return '<article class="card '+(!p.image?'text-card':'')+'" data-project="'+esc(p.id)+'">'+img+'<div class="card-body"><p class="tag">'+esc(p.tag)+(p.year?'<span>'+p.year+'</span>':'')+'</p><h3><a href="#'+p.id+'">'+esc(p.title)+(p.subtitle?'<small>'+esc(p.subtitle)+'</small>':'')+'</a></h3><p>'+esc(p.headline||p.summary)+'</p><a class="card-link" href="#'+p.id+'" aria-label="'+esc(p.title)+' proje detayları">Projeyi incele</a></div></article>';
+ const target=esc(p.route||'#'+p.id);
+ const img=p.image?'<a class="card-image" href="'+target+'" tabindex="-1" aria-hidden="true">'+projectImg(p,'')+(p.video?'<span class="play-chip"><span aria-hidden="true">▶</span> '+esc(p.mediaKind||'Oynanış')+'</span>':'')+'</a>':'';
+ return '<article class="card '+(!p.image?'text-card':'')+'" data-project="'+esc(p.id)+'">'+img+'<div class="card-body"><p class="tag">'+esc(p.tag)+(p.year?'<span>'+p.year+'</span>':'')+'</p><h3><a href="'+target+'">'+esc(p.title)+(p.subtitle?'<small>'+esc(p.subtitle)+'</small>':'')+'</a></h3><p>'+esc(p.headline||p.summary)+'</p><a class="card-link" href="'+target+'" aria-label="'+esc(p.title)+' proje detayları">Projeyi incele</a></div></article>';
 }
 const front=['elements','synthetic','paw','tavlaportal'].map(id=>games.find(p=>p.id===id));
 const featureStage=document.querySelector('#feature-stage');
@@ -81,6 +82,15 @@ function show(p,key){
        <a href="${esc(url)}">${esc(title)}</a><span>${esc(description)}</span>
      </li>`).join('')}</ul>
    </section>`).join('');
+ const research=p.research?`
+   <section class="case-section case-about" id="case-makale">
+     <h2>${esc(p.research.title)}</h2>
+     <p>${esc(p.research.titleEnglish)}</p>
+     <p>${esc(p.research.publication)}</p>
+     <p>${esc(p.research.summary)}</p>
+     <p>${esc(p.research.detail)}</p>
+     <p>${esc(p.research.contribution)}</p>
+   </section>`:'';
  const heading='h2';
  const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='elements'?'Formlar ve bölüm tasarımı':p.uiPrototype?'Araştırma ve tasarım kararlarım':isGame?'Mekanikler ve tasarım':'Nasıl çalışıyor?'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
  const galleryTitle=p.galleryTitle||(p.uiPrototype?'Figma ekranları ve anket sonuçları':key==='seslendirme'?'Yapım ve dublaj kadrosu':'Proje galerisi');
@@ -129,7 +139,7 @@ function show(p,key){
        ${p.contribution?`<section class="case-contribution case-section" id="case-contribution"><h2>Katkılarım</h2>${Array.isArray(p.contribution)?`<ul>${p.contribution.map(([area,description])=>`<li><strong>${esc(area)}</strong><p>${esc(description)}</p></li>`).join('')}</ul>`:`<p>${esc(p.contribution)}</p>`}</section>`:''}
        </div>`:''}
        ${player?`<section class="case-player case-section" id="case-video"><h2 id="video-title">${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
-       ${groupedActions}${process}${gallery}${audio}
+       ${research}${groupedActions}${process}${gallery}${audio}
      </div>`;
    casePage.hidden=false;
    indexPage.hidden=true;
@@ -173,17 +183,21 @@ casePage.addEventListener('click',event=>{
  if(button)jumpTo(button.dataset.jump);
 });
 function route(initial=false){
+ if(location.hash==='#makale') history.replaceState(history.state,'','#sozumsoz/makale');
  const [slug,anchor]=location.hash.slice(1).split('/');
  if(slug==='main'&&!initial)return;
  const hash=slug==='diger'?'projelerim':slug==='unitypaket'?'synthetic':slug;
  const hit=Object.entries(groups).find(([,g])=>g.items.some(p=>p.id===hash));
- const key=hit?hit[0]:Object.hasOwn(groups,hash)?hash:'oyunlar';
+ const key=hash==='sozumsoz'&&anchor==='makale'?'tezler':hit?hit[0]:Object.hasOwn(groups,hash)?hash:'oyunlar';
  section(key);
  if(hit){
-   if(casePage.hidden||casePage.dataset.project!==hash)show(hit[1].items.find(p=>p.id===hash),key);
+   if(casePage.hidden||casePage.dataset.project!==hash||casePage.dataset.group!==key){
+     show(hit[1].items.find(p=>p.id===hash),key);
+     casePage.dataset.group=key;
+   }
    if(slug==='unitypaket'){
      jumpTo('case-production');
-   }else if(['video','gdd','gallery','production'].includes(anchor)){
+   }else if((['video','gdd','gallery','production'].includes(anchor)||(anchor==='makale'&&hash==='sozumsoz'))){
      jumpTo('case-'+anchor);
    }else{
      window.scrollTo({top:0,behavior:'instant'});

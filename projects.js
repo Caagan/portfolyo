@@ -784,6 +784,14 @@ const games = [
 const others = [
   {
     "id": "sozumsoz",
+    "research": {
+      "title": "SözümSöz ve Dijital Öz Düzenleme",
+      "publication": "Planlanan dergi yayını: Ocak 2027 · Yayın bağlantısı yayımlandığında eklenecek.",
+      "titleEnglish": "From Prediction to User Benefit: An Evidence-Chain Framework and Five Case Studies in Digital Self-Regulation",
+      "summary": "Dijital öz düzenleme üzerine ortak yazarlı makale, yapay zekâ sohbetleri, akşam telefon kullanımı, süre sözü, yoğun kullanım ve bildirimler üzerine beş vaka inceliyor.",
+      "detail": "SözümSöz makalenin üçüncü vakası. Araştırma, kullanıcı hedefinden gözlenen sinyale, modelin tahmin hedefinden destek kararına ve ölçülen kullanıcı sonucuna uzanan bir değerlendirme çerçevesi öneriyor. SözümSöz vakasında kullanıcı uygulamayı açmadan önce süre seçiyor. Tarayıcı prototipi oturumu simüle ediyor ve gerektiğinde hatırlatma gösteriyor.",
+      "contribution": "SözümSöz vakasında uygulamayı açmadan önce verilen süre sözü ve bu sözü destekleyen tahmin üzerinde çalıştım."
+    },
     "title": "SözümSöz",
     "tag": "LightGBM · JavaScript",
     "type": "Dijital iyi oluş",
@@ -1111,76 +1119,13 @@ const theses = [
     ]
   },
   {
-    "id": "makale",
+    "id": "sozumsoz",
+    "route": "#sozumsoz/makale",
     "title": "SözümSöz ve Dijital Öz Düzenleme",
     "tag": "Samsung Innovation Campus · UNDP",
-    "type": "Capstone ve ortak yazarlı makale",
     "year": "2027",
-    "credit": "Planlanan dergi yayını: Ocak 2027 · Yayın bağlantısı yayımlandığında eklenecek.",
     "summary": "Dijital öz düzenleme üzerine ortak yazarlı makale, yapay zekâ sohbetleri, akşam telefon kullanımı, süre sözü, yoğun kullanım ve bildirimler üzerine beş vaka inceliyor.",
-    "detail": "SözümSöz makalenin üçüncü vakası. Araştırma, kullanıcı hedefinden gözlenen sinyale, modelin tahmin hedefinden destek kararına ve ölçülen kullanıcı sonucuna uzanan bir değerlendirme çerçevesi öneriyor. SözümSöz vakasında kullanıcı uygulamayı açmadan önce süre seçiyor. Tarayıcı prototipi oturumu simüle ediyor ve gerektiğinde hatırlatma gösteriyor.",
-    "links": [
-      [
-        "SözümSöz proje sayfası ve demo",
-        "#sozumsoz"
-      ]
-    ],
-    "image": "sozum-anket-baslangic.webp",
-    "imageLabel": "SözümSöz başlangıç anketinin toplu sonuçları",
-    "galleryTitle": "SözümSöz anket ve pilot sonuçları",
-    "gallery": [
-      "sozum-anket-baslangic.webp",
-      "sozum-anket-degerlendirme.webp",
-      "sozum-slide-15.webp"
-    ],
-    "captions": [
-      "Başlangıç anketindeki süre planı ve hatırlatma tercihleri.",
-      "Değerlendirme anketi ve pilot oturum kayıtlarının toplu sonuçları.",
-      "Final sunumunda pilot test ve anket bulgularının özeti."
-    ],
-    "headline": "Bir tahminin kullanıcıya yararını nasıl ölçeriz?",
-    "contribution": "SözümSöz vakasında uygulama açılmadan önce verilen süre sözü ve bu sözü destekleyen tahmin üzerinde çalıştım. Vakanın ürün akışı, model değerlendirmesi, kullanıcı anketleri ve pilot kayıtları proje sayfasında yer alıyor.",
-    "linkGroups": [
-      [
-        "Proje kapsamında yapılan anketler ve pilot test",
-        [
-          [
-            "Başlangıç anketinin yanıtları",
-            "docs/sozumsoz-baslangic.html",
-            "Kullanım süresi ve hatırlatma tercihleri."
-          ],
-          [
-            "Değerlendirme anketinin yanıtları",
-            "docs/sozumsoz-degerlendirme.html",
-            "Demo sonrasında bildirilen deneyim."
-          ],
-          [
-            "Pilot testin sonuçları",
-            "docs/sozumsoz-pilot.html",
-            "224 oturumdaki süre sözü kayıtları."
-          ],
-          [
-            "Araştırma sonuçlarının özeti",
-            "docs/sozumsoz-arastirma-sonuclari.html",
-            "İki anketi ve pilotu birlikte incele."
-          ]
-        ]
-      ]
-    ],
-    "process": [
-      [
-        "Model değerlendirmesi",
-        "Süre sözü örnekleri, LSApp verisindeki önceki ziyaretlerden türetildi. Model, daha sonraki ziyaretlerden oluşan bir test diliminde karşılaştırıldı."
-      ],
-      [
-        "Uygulama ve pilot",
-        "Tarayıcı prototipi süre sözü, hatırlatma ve oturum özetini bir akışta topladı. Pilot, 23 katılımcının 224 oturumunu kapsadı."
-      ],
-      [
-        "Anket ve gözlem",
-        "Başlangıç anketi tasarım kararlarına girdi sağladı. Değerlendirme anketinde 19/23 kişi süreyi daha sık düşündüğünü bildirdi. Oturum kayıtlarında süre sözüne uyum %44’ten %65’e çıktı."
-      ]
-    ]
+    "image": "sozum-anket-baslangic.webp"
   }
 ];
 
