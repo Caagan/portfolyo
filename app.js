@@ -10,9 +10,8 @@ let activeFilter='Tümü';
 const esc = s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function projectImg(p, css) {return p.image?'<img class="'+css+'" src="media/'+p.image+'" alt="'+esc(p.title)+' proje görseli" loading="lazy">':''}
 function card(p) {
- const target=esc(p.route||'#'+p.id);
- const img=p.image?'<a class="card-image" href="'+target+'" tabindex="-1" aria-hidden="true">'+projectImg(p,'')+(p.video?'<span class="play-chip"><span aria-hidden="true">▶</span> '+esc(p.mediaKind||'Oynanış')+'</span>':'')+'</a>':'';
- return '<article class="card '+(!p.image?'text-card':'')+'" data-project="'+esc(p.id)+'">'+img+'<div class="card-body"><p class="tag">'+esc(p.tag)+(p.year?'<span>'+p.year+'</span>':'')+'</p><h3><a href="'+target+'">'+esc(p.title)+(p.subtitle?'<small>'+esc(p.subtitle)+'</small>':'')+'</a></h3><p>'+esc(p.headline||p.summary)+'</p><a class="card-link" href="'+target+'" aria-label="'+esc(p.title)+' proje detayları">Projeyi incele</a></div></article>';
+ const img=p.image?'<a class="card-image" href="#'+p.id+'" tabindex="-1" aria-hidden="true">'+projectImg(p,'')+(p.video?'<span class="play-chip"><span aria-hidden="true">▶</span> '+esc(p.mediaKind||'Oynanış')+'</span>':'')+'</a>':'';
+ return '<article class="card '+(!p.image?'text-card':'')+'" data-project="'+esc(p.id)+'">'+img+'<div class="card-body"><p class="tag">'+esc(p.tag)+(p.year?'<span>'+p.year+'</span>':'')+'</p><h3><a href="#'+p.id+'">'+esc(p.title)+(p.subtitle?'<small>'+esc(p.subtitle)+'</small>':'')+'</a></h3><p>'+esc(p.headline||p.summary)+'</p><a class="card-link" href="#'+p.id+'" aria-label="'+esc(p.title)+' proje detayları">Projeyi incele</a></div></article>';
 }
 const front=['elements','synthetic','paw','tavlaportal'].map(id=>games.find(p=>p.id===id));
 const featureStage=document.querySelector('#feature-stage');
@@ -79,17 +78,23 @@ function show(p,key){
    <section class="case-link-group">
      <h2>${esc(label)}</h2>
      <ul>${links.map(([title,url,description])=>`<li>
-       <a href="${esc(url)}">${esc(title)}</a><span>${esc(description)}</span>
+       <a class="button result-button" href="${esc(url)}">${esc(title)} <span aria-hidden="true">→</span></a><span>${esc(description)}</span>
      </li>`).join('')}</ul>
    </section>`).join('');
- const research=p.research?`
-   <section class="case-section case-about" id="case-makale">
-     <h2>${esc(p.research.title)}</h2>
-     <p>${esc(p.research.titleEnglish)}</p>
-     <p>${esc(p.research.publication)}</p>
-     <p>${esc(p.research.summary)}</p>
-     <p>${esc(p.research.detail)}</p>
-     <p>${esc(p.research.contribution)}</p>
+ const demoScreens=p.demoScreens?.length?`
+   <section class="case-section demo-screens"><h2>Demoda nasıl çalışıyor?</h2><div class="demo-screen-grid">
+     ${p.demoScreens.map(([title,image,description])=>`<figure>
+       <a href="media/${esc(image)}" target="_blank" rel="noopener"><img loading="lazy" src="media/${esc(image)}" alt="${esc(title)}"></a>
+       <figcaption><strong>${esc(title)}</strong><span>${esc(description)}</span></figcaption>
+     </figure>`).join('')}
+   </div></section>`:'';
+ const examples=p.examples?.length?`
+   <section class="case-section example-list"><h2>Çalışmalar ve çıktıları</h2>
+     ${p.examples.map(example=>`<article class="example-card">
+       <div><p class="tag">${esc(example.tech)}</p><h3>${esc(example.title)}</h3><p>${esc(example.description)}</p>
+       <div class="actions">${example.links.map(([label,url])=>`<a class="button" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`).join('')}</div></div>
+       <figure><a href="media/${esc(example.image)}" target="_blank" rel="noopener"><img loading="lazy" src="media/${esc(example.image)}" alt="${esc(example.title)} çıktısı"></a><figcaption>${esc(example.caption)}</figcaption></figure>
+     </article>`).join('')}
    </section>`:'';
  const heading='h2';
  const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='elements'?'Formlar ve bölüm tasarımı':p.uiPrototype?'Araştırma ve tasarım kararlarım':isGame?'Mekanikler ve tasarım':'Nasıl çalışıyor?'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
@@ -127,7 +132,7 @@ function show(p,key){
            ${shortcuts}
            ${actions}
          </div>
-         ${p.image?`<figure>${projectImg(p,'')}${p.imageLabel?`<figcaption>${esc(p.imageLabel)}</figcaption>`:''}</figure>`:''}
+         ${p.image?`<figure${p.logoCover?' class="logo-cover"':''}>${projectImg(p,'')}${p.imageLabel?`<figcaption>${esc(p.imageLabel)}</figcaption>`:''}</figure>`:''}
        </div>
        <dl class="case-meta">${stats.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
        ${gdd||designNotes?`<details class="case-gdd case-section" id="case-gdd"><summary>${designTitle}</summary><div class="gdd-document">${designNotes?designNotes.map(([title,copy])=>`<section><h3>${esc(title)}</h3><p>${esc(copy)}</p></section>`).join(''):''}</div></details>`:''}
@@ -139,7 +144,7 @@ function show(p,key){
        ${p.contribution?`<section class="case-contribution case-section" id="case-contribution"><h2>Katkılarım</h2>${Array.isArray(p.contribution)?`<ul>${p.contribution.map(([area,description])=>`<li><strong>${esc(area)}</strong><p>${esc(description)}</p></li>`).join('')}</ul>`:`<p>${esc(p.contribution)}</p>`}</section>`:''}
        </div>`:''}
        ${player?`<section class="case-player case-section" id="case-video"><h2 id="video-title">${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
-       ${research}${groupedActions}${process}${gallery}${audio}
+       ${p.id==='sozumsoz'?demoScreens:''}${groupedActions}${examples}${process}${gallery}${audio}
      </div>`;
    casePage.hidden=false;
    indexPage.hidden=true;
@@ -183,21 +188,17 @@ casePage.addEventListener('click',event=>{
  if(button)jumpTo(button.dataset.jump);
 });
 function route(initial=false){
- if(location.hash==='#makale') history.replaceState(history.state,'','#sozumsoz/makale');
  const [slug,anchor]=location.hash.slice(1).split('/');
  if(slug==='main'&&!initial)return;
  const hash=slug==='diger'?'projelerim':slug==='unitypaket'?'synthetic':slug;
  const hit=Object.entries(groups).find(([,g])=>g.items.some(p=>p.id===hash));
- const key=hash==='sozumsoz'&&anchor==='makale'?'tezler':hit?hit[0]:Object.hasOwn(groups,hash)?hash:'oyunlar';
+ const key=hit?hit[0]:Object.hasOwn(groups,hash)?hash:'oyunlar';
  section(key);
  if(hit){
-   if(casePage.hidden||casePage.dataset.project!==hash||casePage.dataset.group!==key){
-     show(hit[1].items.find(p=>p.id===hash),key);
-     casePage.dataset.group=key;
-   }
+   if(casePage.hidden||casePage.dataset.project!==hash)show(hit[1].items.find(p=>p.id===hash),key);
    if(slug==='unitypaket'){
      jumpTo('case-production');
-   }else if((['video','gdd','gallery','production'].includes(anchor)||(anchor==='makale'&&hash==='sozumsoz'))){
+   }else if(['video','gdd','gallery','production'].includes(anchor)){
      jumpTo('case-'+anchor);
    }else{
      window.scrollTo({top:0,behavior:'instant'});

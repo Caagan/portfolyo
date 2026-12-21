@@ -784,14 +784,6 @@ const games = [
 const others = [
   {
     "id": "sozumsoz",
-    "research": {
-      "title": "SözümSöz ve Dijital Öz Düzenleme",
-      "publication": "Planlanan dergi yayını: Ocak 2027 · Yayın bağlantısı yayımlandığında eklenecek.",
-      "titleEnglish": "From Prediction to User Benefit: An Evidence-Chain Framework and Five Case Studies in Digital Self-Regulation",
-      "summary": "Dijital öz düzenleme üzerine ortak yazarlı makale, yapay zekâ sohbetleri, akşam telefon kullanımı, süre sözü, yoğun kullanım ve bildirimler üzerine beş vaka inceliyor.",
-      "detail": "SözümSöz makalenin üçüncü vakası. Araştırma, kullanıcı hedefinden gözlenen sinyale, modelin tahmin hedefinden destek kararına ve ölçülen kullanıcı sonucuna uzanan bir değerlendirme çerçevesi öneriyor. SözümSöz vakasında kullanıcı uygulamayı açmadan önce süre seçiyor. Tarayıcı prototipi oturumu simüle ediyor ve gerektiğinde hatırlatma gösteriyor.",
-      "contribution": "SözümSöz vakasında uygulamayı açmadan önce verilen süre sözü ve bu sözü destekleyen tahmin üzerinde çalıştım."
-    },
     "title": "SözümSöz",
     "tag": "LightGBM · JavaScript",
     "type": "Dijital iyi oluş",
@@ -799,15 +791,11 @@ const others = [
     "credit": "Samsung Innovation Campus · UNDP · Hackathon ve Capstone üçüncülüğü",
     "summary": "SözümSöz, kullanıcının bir süre seçmesini, süre yaklaşınca hatırlatma almasını ve oturum sonunda planını gerçekleşen süreyle karşılaştırmasını sağlayan bir tarayıcı prototipi.",
     "detail": "Pilot çalışmada 23 kişinin 224 oturumunu inceledik. Süre sözüne uyulan oturumların oranı ilk yarıda 49/111 (%44), ikinci yarıda 74/113 (%65) oldu. Değerlendirme anketinde 19/23 kişi bir uygulamayı açmadan önce ne kadar kalacağını daha sık düşündüğünü belirtti.",
-    "image": "sozum-live-home.webp",
+    "image": "sozumsoz-logo.svg",
     "links": [],
     "headline": "Telefonda ne kadar kalacağını uygulamayı açmadan belirle",
-    "imageLabel": "Tarayıcı demosunda uygulama seçimi",
+    "imageLabel": "SözümSöz uygulama logosu",
     "gallery": [
-      "sozum-live-home.webp",
-      "sozumsoz-promise.webp",
-      "sozumsoz-session.webp",
-      "sozumsoz-reminder.webp",
       "sozumsoz-usage.webp",
       "sozumsoz-tree.webp",
       "sozumsoz-architecture.webp",
@@ -816,10 +804,6 @@ const others = [
       "sozum-sunum-son.webp"
     ],
     "captions": [
-      "Uygulama seçimi",
-      "Uygulamayı açmadan önce süre sözü verme",
-      "Devam eden oturum",
-      "Süre yaklaşınca gösterilen hatırlatma",
       "Söz verilen ve gerçekleşen süreler",
       "Sözler tutuldukça değişen kintsugi ağacı",
       "Tahmin modelinin veri hazırlığından tarayıcıya uzanan mimarisi",
@@ -827,7 +811,7 @@ const others = [
       "Proje sunumu, 7. sayfa",
       "Proje sunumu, son sayfa"
     ],
-    "galleryTitle": "Demo ekranları, sistem mimarisi ve proje sunumu",
+    "galleryTitle": "Kullanım grafikleri, mimari ve proje sunumu",
     "demo": "https://caagan.github.io/sozumsoz-dijital-aliskanliklar/Demo/Live%20Demo/S%C3%B6z%C3%BCmS%C3%B6z.html",
     "qr": "sozumsoz-demo-qr.png",
     "process": [
@@ -890,6 +874,29 @@ const others = [
             "Tahmin başarımı ve çevrimdışı hatırlatma ölçümleri."
           ]
         ]
+      ]
+    ],
+    "logoCover": true,
+    "demoScreens": [
+      [
+        "Süre sözü ver",
+        "sozumsoz-promise.webp",
+        "Uygulamayı açmadan önce ne kadar kalacağını seç."
+      ],
+      [
+        "Oturumu takip et",
+        "sozumsoz-session.webp",
+        "Söz verdiğin, kullandığın ve kalan süreyi aynı ekranda gör."
+      ],
+      [
+        "Hatırlatmayla karar ver",
+        "sozumsoz-reminder.webp",
+        "Süreyi aşma riski yükseldiğinde mola ver veya oturuma devam et."
+      ],
+      [
+        "Kullanımını değerlendir",
+        "sozumsoz-usage.webp",
+        "Oturum grafikleriyle söz verdiğin süreyi gerçekleşen kullanımla karşılaştır."
       ]
     ]
   },
@@ -992,60 +999,63 @@ const others = [
   {
     "id": "softito",
     "title": "Softito Eğitim Projeleri",
-    "tag": "Python · GitHub",
+    "tag": "Python · PySpark · PyTorch",
     "summary": "Softito programında veri boru hatları, görüntü sınıflandırması ve dağıtık analiz üzerine ayrı projeler geliştirdim.",
-    "detail": "Softito eğitiminde geliştirdiğim bu örnekler, ham veriyi işlemekten bir görüntünün sınıfını tahmin etmeye kadar farklı veri ve makine öğrenmesi görevlerini gösteriyor.",
+    "detail": "Softito eğitiminde geliştirdiğim üç çalışmada lojistik verisi için bir iş akışı kurdum, belediye başvurularını analiz ettim ve ürün fotoğraflarını sınıflandıran bir model eğittim.",
     "links": [
-      [
-        "Airflow ETL simülasyonunun kodu",
-        "https://github.com/Caagan/Softito_Cagan/blob/main/Airflow/etl-pipeline-simulasyon/airflow_simulasyon.py"
-      ],
-      [
-        "PySpark ile 311 analizinin kodu",
-        "https://github.com/Caagan/Softito_Cagan/blob/main/BigData/big-data-log-analytics/log_analytics.py"
-      ],
-      [
-        "Fashion-MNIST sınıflandırıcısının kodu",
-        "https://github.com/Caagan/Softito_Cagan/blob/main/DeepLearning/CNN/01-fashion-mnist-cnn/cnn_siniflandirma.py"
-      ],
       [
         "Tüm Softito eğitim projeleri",
         "https://github.com/Caagan/Softito_Cagan"
-      ],
-      [
-        "Güncel San Francisco 311 veri kaynağı",
-        "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6"
       ]
     ],
-    "process": [
-      [
-        "Airflow ETL simülasyonu",
-        "Veri çekme, temizleme, hedefe yükleme, kalite kontrolü ve raporlamanın hangi sırayla çalışacağını bir görev grafiğiyle gösterir. Python simülasyonu görev bağımlılıklarını ve hata durumunda tekrar denemeyi modeller. Çıktı görevlerin durumunu ve süresini gösteren konsol özetidir."
-      ],
-      [
-        "PySpark ile 311 başvurularını analiz etme",
-        "San Francisco 311 başvuruları CSV’den Spark DataFrame’e yüklenir. Kod kategori, tarih, bölge ve durum bazında kayıtları sayar. Çıktı, en sık başvuru türleri ve eksik veri sayıları gibi özet tablolardır. Kaynak URL değiştiği için yeniden üretimde aşağıdaki güncel DataSF adresi kullanılabilir."
-      ],
-      [
-        "PyTorch ile Fashion-MNIST",
-        "28 × 28 piksellik gri tonlu giysi görsellerini on sınıfa ayırır. Üç evrişim bloğunun ardından sınıf puanları hesaplanır. Betik, eğitim eğrileri, karışıklık matrisi ve gerçek etiketle tahmini karşılaştıran örnek görseller üretir."
-      ]
-    ],
-    "image": "softito-etl.webp",
-    "imageLabel": "Airflow simülasyonunun örnek çalıştırma çıktısı.",
-    "gallery": [
-      "softito-etl.webp",
-      "softito-311.webp",
-      "softito-fashion.webp",
-      "softito-fashion-predictions.webp"
-    ],
-    "captions": [
-      "Airflow simülasyonunun örnek çalıştırma çıktısı.",
-      "DataSF’nin güncel veri kümesindeki Ocak 2026 kayıtlarının kategori dağılımı. Projedeki kategori sayımıyla aynı işlem yeni kaynak üzerine uygulandı.",
-      "Fashion-MNIST test kümesinden on giriş görseli ve veri kümesindeki gerçek etiketler.",
-      "Aynı CNN mimarisinin küçük örnek çalıştırmasında gerçek etiketler ve tahminler."
-    ],
-    "galleryTitle": "Çalıştırma çıktıları ve veri örnekleri"
+    "image": "softito-fashion-predictions.webp",
+    "imageLabel": "Fashion-MNIST denemesi. Görsellerin altında gerçek etiket ve model tahmini yer alıyor.",
+    "headline": "Veri işleme ve görüntü sınıflandırma üzerine üç uygulama",
+    "examples": [
+      {
+        "title": "Fashion-MNIST görüntü sınıflandırma",
+        "tech": "PyTorch · Evrişimli sinir ağı",
+        "description": "Gri tonlu giysi görsellerini on sınıfa ayırdım. Bu örnek çalıştırmada ağ, 6.000 görselle üç tur eğitildi ve 600 test görselinde %83,3 doğruluk elde etti.",
+        "image": "softito-fashion-predictions.webp",
+        "caption": "Gerçek sınıf ve modelin tahmini birlikte gösteriliyor. Hatalı bir örnek de yer alıyor.",
+        "links": [
+          [
+            "Fashion-MNIST sınıflandırıcısının kodu",
+            "https://github.com/Caagan/Softito_Cagan/blob/main/DeepLearning/CNN/01-fashion-mnist-cnn/cnn_siniflandirma.py"
+          ]
+        ]
+      },
+      {
+        "title": "San Francisco 311 başvuru analizi",
+        "tech": "PySpark · Veri toplulaştırma",
+        "description": "Belediye başvurularını kategori, tarih, bölge ve durum bazında sayan bir analiz yazdım. Buradaki grafik, kategori sayımını güncel DataSF kaynağındaki Ocak 2026 kayıtlarıyla gösteriyor.",
+        "image": "softito-311.webp",
+        "caption": "Ocak 2026’da en çok başvuru alan hizmet kategorileri.",
+        "links": [
+          [
+            "PySpark ile 311 analizinin kodu",
+            "https://github.com/Caagan/Softito_Cagan/blob/main/BigData/big-data-log-analytics/log_analytics.py"
+          ],
+          [
+            "Güncel San Francisco 311 veri kaynağı",
+            "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6"
+          ]
+        ]
+      },
+      {
+        "title": "Lojistik verisi için ETL simülasyonu",
+        "tech": "Python · Airflow görev akışı",
+        "description": "Bir görevin bitişini diğerinin başlangıcına bağlayan ve hata durumunda yeniden deneyen bir simülasyon kurdum. Örnek çalıştırmada 200 lojistik kaydı çekildikten sonra depo stoku adımı tamamlandı.",
+        "image": "softito-etl.webp",
+        "caption": "Lojistik ve depo çıkarma görevlerinin örnek çalıştırma çıktısı.",
+        "links": [
+          [
+            "Airflow ETL simülasyonunun kodu",
+            "https://github.com/Caagan/Softito_Cagan/blob/main/Airflow/etl-pipeline-simulasyon/airflow_simulasyon.py"
+          ]
+        ]
+      }
+    ]
   }
 ];
 
@@ -1119,13 +1129,76 @@ const theses = [
     ]
   },
   {
-    "id": "sozumsoz",
-    "route": "#sozumsoz/makale",
+    "id": "makale",
     "title": "SözümSöz ve Dijital Öz Düzenleme",
     "tag": "Samsung Innovation Campus · UNDP",
+    "type": "Capstone ve ortak yazarlı makale",
     "year": "2027",
+    "credit": "Planlanan dergi yayını: Ocak 2027 · Yayın bağlantısı yayımlandığında eklenecek.",
     "summary": "Dijital öz düzenleme üzerine ortak yazarlı makale, yapay zekâ sohbetleri, akşam telefon kullanımı, süre sözü, yoğun kullanım ve bildirimler üzerine beş vaka inceliyor.",
-    "image": "sozum-anket-baslangic.webp"
+    "detail": "SözümSöz makalenin üçüncü vakası. Araştırma, kullanıcı hedefinden gözlenen sinyale, modelin tahmin hedefinden destek kararına ve ölçülen kullanıcı sonucuna uzanan bir değerlendirme çerçevesi öneriyor. SözümSöz vakasında kullanıcı uygulamayı açmadan önce süre seçiyor. Tarayıcı prototipi oturumu simüle ediyor ve gerektiğinde hatırlatma gösteriyor.",
+    "links": [
+      [
+        "SözümSöz proje sayfası ve demo",
+        "#sozumsoz"
+      ]
+    ],
+    "image": "sozum-anket-baslangic.webp",
+    "imageLabel": "SözümSöz başlangıç anketinin toplu sonuçları",
+    "galleryTitle": "SözümSöz anket ve pilot sonuçları",
+    "gallery": [
+      "sozum-anket-baslangic.webp",
+      "sozum-anket-degerlendirme.webp",
+      "sozum-slide-15.webp"
+    ],
+    "captions": [
+      "Başlangıç anketindeki süre planı ve hatırlatma tercihleri.",
+      "Değerlendirme anketi ve pilot oturum kayıtlarının toplu sonuçları.",
+      "Final sunumunda pilot test ve anket bulgularının özeti."
+    ],
+    "headline": "Bir tahminin kullanıcıya yararını nasıl ölçeriz?",
+    "contribution": "SözümSöz vakasında uygulama açılmadan önce verilen süre sözü ve bu sözü destekleyen tahmin üzerinde çalıştım. Vakanın ürün akışı, model değerlendirmesi, kullanıcı anketleri ve pilot kayıtları proje sayfasında yer alıyor.",
+    "linkGroups": [
+      [
+        "Proje kapsamında yapılan anketler ve pilot test",
+        [
+          [
+            "Başlangıç anketinin yanıtları",
+            "docs/sozumsoz-baslangic.html",
+            "Kullanım süresi ve hatırlatma tercihleri."
+          ],
+          [
+            "Değerlendirme anketinin yanıtları",
+            "docs/sozumsoz-degerlendirme.html",
+            "Demo sonrasında bildirilen deneyim."
+          ],
+          [
+            "Pilot testin sonuçları",
+            "docs/sozumsoz-pilot.html",
+            "224 oturumdaki süre sözü kayıtları."
+          ],
+          [
+            "Araştırma sonuçlarının özeti",
+            "docs/sozumsoz-arastirma-sonuclari.html",
+            "İki anketi ve pilotu birlikte incele."
+          ]
+        ]
+      ]
+    ],
+    "process": [
+      [
+        "Model değerlendirmesi",
+        "Süre sözü örnekleri, LSApp verisindeki önceki ziyaretlerden türetildi. Model, daha sonraki ziyaretlerden oluşan bir test diliminde karşılaştırıldı."
+      ],
+      [
+        "Uygulama ve pilot",
+        "Tarayıcı prototipi süre sözü, hatırlatma ve oturum özetini bir akışta topladı. Pilot, 23 katılımcının 224 oturumunu kapsadı."
+      ],
+      [
+        "Anket ve gözlem",
+        "Başlangıç anketi tasarım kararlarına girdi sağladı. Değerlendirme anketinde 19/23 kişi süreyi daha sık düşündüğünü bildirdi. Oturum kayıtlarında süre sözüne uyum %44’ten %65’e çıktı."
+      ]
+    ]
   }
 ];
 

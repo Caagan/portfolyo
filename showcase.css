@@ -190,3 +190,27 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: .94rem; }
 .case-link-group li { display: grid; align-content: start; gap: 5px; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
 .case-link-group a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 .case-link-group span { font-size: .9rem; }
+
+
+.case-link-group ul { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.case-link-group li { gap: 12px; align-content: start; }
+.case-link-group .result-button { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; background: #a6edcd; color: #102b23; border: 1px solid #a6edcd; border-radius: 8px; text-decoration: none; }
+.case-link-group .result-button:hover { background: #d3f8e7; color: #102b23; }
+.case-link-group .result-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.case-hero .logo-cover { min-height: clamp(215px, 35vw, 405px); display: grid; place-content: center; justify-items: center; gap: 16px; background: radial-gradient(ellipse at 50% 50%, #215843, #101d25 72%); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.case-hero .logo-cover img { width: clamp(116px, 18vw, 190px); aspect-ratio: 1; border: 0; border-radius: 21%; box-shadow: 0 10px 28px #0006; }
+.case-hero .logo-cover figcaption { margin: 0; }
+[data-project="sozumsoz"] .card-image:has(img[src$="sozumsoz-logo.svg"]) { background: radial-gradient(ellipse at 50% 50%, #215843, #101d25 76%); }
+[data-project="sozumsoz"] .card-image img[src$="sozumsoz-logo.svg"] { object-fit: contain; padding: clamp(25px, 5vw, 46px); }
+[data-project="softito"] .case-hero figure img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+.demo-screen-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.demo-screen-grid figure, .example-card figure { margin: 0; }
+.demo-screen-grid a, .example-card figure a { display: block; padding: 10px; background: #111b29; border: 1px solid var(--line); border-radius: 12px; }
+.demo-screen-grid img { display: block; width: 100%; height: clamp(180px, 24vw, 280px); object-fit: contain; }
+.demo-screen-grid figcaption, .example-card figcaption { padding: 8px 3px 0; }
+.demo-screen-grid strong, .demo-screen-grid figcaption span { display: block; }
+.example-list { display: grid; gap: 14px; }
+.example-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 22px; align-items: start; border: 1px solid var(--line); border-radius: 14px; padding: clamp(14px, 3vw, 26px); }
+.example-card h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
+.example-card img { display: block; width: 100%; height: auto; }
+@media(max-width:620px) { .demo-screen-grid, .example-card { grid-template-columns: minmax(0,1fr); } }
