@@ -789,94 +789,99 @@ const others = [
     "type": "Dijital iyi oluş",
     "year": "2026",
     "credit": "Samsung Innovation Campus · UNDP · Hackathon ve Capstone üçüncülüğü",
-    "summary": "SözümSöz, telefonda planladığımızdan uzun kaldığımız an için geliştirdiğimiz dijital iyi oluş prototipi. Kullanıcı süreyi baştan seçiyor, süre yaklaşınca hatırlatma alıyor ve oturumu bitirmeye ya da sürdürmeye kendisi karar veriyor.",
-    "detail": "Başlangıç anketimizde süre planlayan 19 üniversite öğrencisinin 15’i bu süreyi sık sık veya her zaman aştığını söyledi. 23 kişiden 14’ü vakit dolmadan hatırlatılmayı ve devam kararının kendisine bırakılmasını tercih etti. Bu iki sonuç, süre sözü ile hatırlatmayı aynı akışta toplamamızı sağladı.",
-    "image": "sozum-slide-04.webp",
-    "links": [
-      [
-        "Final sunumu",
-        "docs/sozumsoz-sunumu.pdf"
-      ],
-      [
-        "Başlangıç anketi",
-        "https://docs.google.com/forms/d/e/1FAIpQLSel2z5YIk5fF_rKRq5LePadvMqPJzDcUDbEGP2_b9o4TYWd3g/viewform?usp=preview"
-      ],
-      [
-        "Değerlendirme anketi",
-        "https://docs.google.com/forms/d/e/1FAIpQLSe-q57Af6lTBEtNHSstWPucwQkhsNQHOCqNwf4JZMFszdAiyA/viewform?usp=preview"
-      ],
-      [
-        "Toplu anket ve pilot sonuçları",
-        "docs/sozumsoz-arastirma-sonuclari.html"
-      ],
-      [
-        "Model doğrulama",
-        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar#doğrulama-ve-pilot-sonuçları"
-      ],
-      [
-        "GitHub",
-        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar"
-      ]
-    ],
-    "headline": "Bir uygulamayı açmadan önce ne kadar kalacağına karar ver",
-    "contribution": [
-      [
-        "Araştırma ve ürün akışı",
-        "Ekipçe başlangıç ve değerlendirme anketlerini, süre sözünü ve oturum sonunda gösterilen karşılaştırmayı bir araya getirdik."
-      ],
-      [
-        "Tahmin ve demo",
-        "LSApp kullanım kayıtlarından üretilen süre sözleriyle denediğimiz LightGBM tahminini JavaScript değerlendiriciyle canlı demoya bağladık. Demo, uygulama oturumunu tarayıcıda simüle ediyor."
-      ],
-      [
-        "Pilot değerlendirme",
-        "23 katılımcı ve 224 oturumda söz tutma davranışının pilot boyunca nasıl değiştiğini inceledik. Oturum kayıtlarını değerlendirme anketiyle birlikte okuduk."
-      ]
-    ],
-    "imageLabel": "Final sunumundan süre sözü ve oturum akışı",
+    "summary": "SözümSöz, kullanıcının bir süre seçmesini, süre yaklaşınca hatırlatma almasını ve oturum sonunda planını gerçekleşen süreyle karşılaştırmasını sağlayan bir tarayıcı prototipi.",
+    "detail": "Pilot çalışmada 23 kişinin 224 oturumunu inceledik. Süre sözüne uyulan oturumların oranı ilk yarıda 49/111 (%44), ikinci yarıda 74/113 (%65) oldu. Değerlendirme anketinde 19/23 kişi bir uygulamayı açmadan önce ne kadar kalacağını daha sık düşündüğünü belirtti.",
+    "image": "sozum-live-home.webp",
+    "links": [],
+    "headline": "Telefonda ne kadar kalacağını uygulamayı açmadan belirle",
+    "imageLabel": "Tarayıcı demosunda uygulama seçimi",
     "gallery": [
-      "sozum-slide-01.webp",
-      "sozum-slide-04.webp",
-      "sozum-slide-05.webp",
-      "sozum-slide-06.webp",
-      "sozum-slide-08.webp",
-      "sozum-slide-10.webp",
-      "sozum-slide-11.webp",
-      "sozum-slide-12.webp",
-      "sozum-slide-15.webp",
-      "sozum-live-home.webp"
+      "sozum-live-home.webp",
+      "sozumsoz-promise.webp",
+      "sozumsoz-session.webp",
+      "sozumsoz-reminder.webp",
+      "sozumsoz-usage.webp",
+      "sozumsoz-tree.webp",
+      "sozumsoz-architecture.webp",
+      "sozumsoz-flow.webp",
+      "sozum-sunum-07.webp",
+      "sozum-sunum-son.webp"
     ],
     "captions": [
-      "SözümSöz sunumunun kapağı ve demo QR kodu",
-      "Uygulama akışı: söz ver, kullan, hatırlatmayı gör, sonucu değerlendir",
-      "Oturum tahmini, açıklama ve koç arayüzü",
-      "LSApp verisinden tarayıcıdaki öneriye uzanan sistem",
-      "Süre ve oturum grafikleri",
-      "Tutulan süre sözleri için kintsugi ağacı ve motivasyon ekranları",
-      "Yerel oturum verileri ve kullanıcı kontrolleri",
-      "Koç yanıtlarına uygulanan güvenlik akışı",
-      "Başlangıç anketi, değerlendirme anketi ve pilot oturum sonuçları",
-      "Canlı demonun uygulama seçim ekranı"
+      "Uygulama seçimi",
+      "Uygulamayı açmadan önce süre sözü verme",
+      "Devam eden oturum",
+      "Süre yaklaşınca gösterilen hatırlatma",
+      "Söz verilen ve gerçekleşen süreler",
+      "Sözler tutuldukça değişen kintsugi ağacı",
+      "Tahmin modelinin veri hazırlığından tarayıcıya uzanan mimarisi",
+      "Süre sözü ile oturum sonu arasındaki akış",
+      "Proje sunumu, 7. sayfa",
+      "Proje sunumu, son sayfa"
     ],
-    "galleryTitle": "Final sunumu ve canlı demo",
+    "galleryTitle": "Demo ekranları, sistem mimarisi ve proje sunumu",
     "demo": "https://caagan.github.io/sozumsoz-dijital-aliskanliklar/Demo/Live%20Demo/S%C3%B6z%C3%BCmS%C3%B6z.html",
     "qr": "sozumsoz-demo-qr.png",
     "process": [
       [
-        "Sorun",
-        "Kısa bir bakış için açılan uygulamanın oturumu uzayabiliyor. Başlangıç anketinde kullanıcının ne zaman müdahale istediğini araştırdık."
+        "Araştırma ve tasarım",
+        "Başlangıç anketinde süre aşımını ve hatırlatma tercihlerini inceledik. Buradan uygulamayı açmadan önce süre sözü verme ve süre yaklaşınca kullanıcıya seçenek sunma akışını geliştirdik."
       ],
       [
-        "Çözüm",
-        "Kullanıcı bir süre sözü veriyor. Yaklaşan süreyi hatırlatıyor, devam etme kararını kullanıcıya bırakıyoruz. Profil ekranı planla sonucu karşılaştırıyor."
+        "Prototip ve mimari",
+        "LSApp kullanım geçmişinden önceki oturum sürelerini kullanarak eğitim için süre sözü örnekleri türettik. Kalibre edilmiş LightGBM modelini JavaScript ile tarayıcıya taşıdık. Demo süreyi, hatırlatmayı ve oturum özetini tarayıcıda simüle ediyor."
       ],
       [
-        "Tahmin nasıl çalışıyor?",
-        "LSApp kullanım geçmişinden türetilmiş süre sözleriyle eğitilen LightGBM, seçilen süreyi ve yerel oturum geçmişini kullanıyor. Model ağaçları tarayıcıda JavaScript ile çalışıyor."
+        "Değerlendirme",
+        "Pilot boyunca tutulan süre sözlerini kaydettik. Değerlendirme anketindeki kullanıcı beyanlarıyla oturum kayıtlarını birlikte yorumladık. Pilot, aynı katılımcıların iki dönemi arasındaki değişimi gösteriyor."
+      ]
+    ],
+    "storyLabel": "Pilot çalışmada ne gözledik?",
+    "linkGroups": [
+      [
+        "Proje kapsamında yapılan anketler ve pilot test",
+        [
+          [
+            "Başlangıç anketinin yanıtları",
+            "docs/sozumsoz-baslangic.html",
+            "Kullanım süresi ve hatırlatma tercihleri."
+          ],
+          [
+            "Değerlendirme anketinin yanıtları",
+            "docs/sozumsoz-degerlendirme.html",
+            "Demo sonrasında bildirilen deneyim."
+          ],
+          [
+            "Pilot testin sonuçları",
+            "docs/sozumsoz-pilot.html",
+            "224 oturumdaki süre sözü kayıtları."
+          ],
+          [
+            "Araştırma sonuçlarının özeti",
+            "docs/sozumsoz-arastirma-sonuclari.html",
+            "İki anketi ve pilotu birlikte incele."
+          ]
+        ]
       ],
       [
-        "Pilot ne gösterdi?",
-        "18 katılımcının söz tutma oranı pilotun ikinci yarısında arttı. Toplam oran 49/111’den (%44) 74/113’e (%65) çıktı. Değerlendirme anketinde 19/23 kişi uygulama açmadan önce süreyi daha sık düşündüğünü söyledi."
+        "Proje dosyaları",
+        [
+          [
+            "Proje Sunumu",
+            "docs/sozumsoz-sunumu.pdf",
+            "Ürün akışı, mimari, ekranlar ve araştırma bulguları."
+          ],
+          [
+            "Proje GitHub Linki",
+            "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar",
+            "Kaynak kodu, model ve proje belgeleri."
+          ],
+          [
+            "Model doğrulama sonuçları",
+            "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar#do%C4%9Frulama-ve-pilot-sonu%C3%A7lar%C4%B1",
+            "Tahmin başarımı ve çevrimdışı hatırlatma ölçümleri."
+          ]
+        ]
       ]
     ]
   },
@@ -917,38 +922,26 @@ const others = [
     "galleryTitle": "Arayüz ve arama akışı"
   },
   {
-    "id": "efes",
-    "title": "Günlük Veri Otomasyonu",
-    "tag": "Efes Varlık Yönetim · İş Bankası iştiraki",
-    "type": "Bilgi teknolojileri",
-    "year": "2023",
-    "credit": "Bilgi Teknolojileri Stajı",
-    "summary": "Her gün elle yürütülen veri sorgulama ve çekme adımlarını otomatikleştirdim.",
-    "detail": "Bilgi teknolojileri stajımda her gün tekrarlanan veri sorgulama ve çekme adımlarını otomatikleştirdim. Elde ettiğim bulguları ekip için rapor ve sunumlara dönüştürdüm.",
-    "process": [
-      [
-        "İş akışı",
-        "Günlük sorguları aynı düzende çalıştırmayı ve sonuçları analiz için hazır hale getirmeyi hedefledim."
-      ],
-      [
-        "Raporlama",
-        "Veri çıktısını kullanarak bulguları özetledim ve ekip sunumlarında aktardım."
-      ]
-    ]
-  },
-  {
     "id": "akbank",
     "title": "Dogs vs. Cats",
     "tag": "Python · Jupyter · CNN",
     "type": "Derin öğrenme",
     "year": "2025",
     "credit": "Akbank ve 10 Million AI Derin Öğrenme Bootcamp",
-    "summary": "Bir fotoğrafta kedi mi köpek mi olduğunu tahmin eden bir CNN eğittim. Modelin nerede yanıldığını doğrulama verisiyle inceledim.",
+    "summary": "Bu görüntü sınıflandırma çalışmasında eğittiğim CNN, 5.000 doğrulama fotoğrafında %93,18 doğruluk elde etti.",
     "detail": "Kaggle görsellerini eğitim ve doğrulama için ayırdım. Eğitimde döndürme, kaydırma ve yatay çevirme uyguladım. Doğrulamada sınıf dağılımını, eğitim eğrilerini ve karışıklık matrisini karşılaştırdım.",
     "links": [
       [
         "Notebook’u aç",
         "https://github.com/Caagan/AkbankDerinOgrenmeBootcamp_CaganErdemUstundag/blob/main/DerinOgrenme_Cagan.ipynb"
+      ],
+      [
+        "Çalıştırılabilir Kaggle Notebook",
+        "https://www.kaggle.com/code/aanstnda/akbankderinogrenmebootcamp-caganerdemustundag"
+      ],
+      [
+        "Kaggle veri kümesi",
+        "https://www.kaggle.com/c/dogs-vs-cats"
       ]
     ],
     "image": "akbank-training.webp",
@@ -963,28 +956,88 @@ const others = [
       "Kedi ve köpek tahminlerinin karışıklık matrisi",
       "Doğrulama kümesinde iki sınıfın dağılımı"
     ],
-    "galleryTitle": "Notebook sonuçları"
+    "galleryTitle": "Notebook sonuçları",
+    "headline": "Bir fotoğrafta kedi mi köpek mi olduğunu tahmin et",
+    "process": [
+      [
+        "Amaç ve veri",
+        "Etiketli kedi ve köpek fotoğraflarından iki sınıflı bir görüntü sınıflandırıcısı eğittim. Verinin %80’i eğitim ve %20’si doğrulama için ayrıldı."
+      ],
+      [
+        "Model",
+        "Görsellerin piksel değerlerini 0–1 aralığına ölçekledim. Eğitim görsellerine döndürme ve yatay çevirme gibi dönüşümler uyguladım. Evrişimli sinir ağı görüntüden özellik çıkarıp iki sınıftan birini tahmin ediyor."
+      ],
+      [
+        "Bir fotoğraf nasıl sınıflandırılıyor?",
+        "Notebook fotoğrafı 150 × 150 piksele getiriyor ve ağın 0 ile 1 arasındaki çıktısını hesaplıyor. Değer 0,5’in üzerindeyse köpek, diğer durumda kedi etiketi üretiliyor."
+      ],
+      [
+        "Sonuç",
+        "Doğrulama kümesinde 2.500 kedi ve 2.500 köpek görüntüsü var. Notebook’un kaydedilen modeli yeniden yükleyerek yaptığı değerlendirme %93,18 doğruluk ve 0,93 makro F1 verdi. Galeride eğitim eğrilerini ve doğru veya hatalı tahminlerin sayıldığı karışıklık matrisini görebilirsin."
+      ],
+      [
+        "Çalıştırma",
+        "Kaggle Notebook’u açıp bir kopyasını oluştur. Veri kümesini ekle ve hücreleri sırayla çalıştır. Notebook modeli eğitir, doğrulama sonuçlarını hesaplar ve grafikleri üretir."
+      ]
+    ]
   },
   {
     "id": "softito",
     "title": "Softito Eğitim Projeleri",
     "tag": "Python · GitHub",
     "summary": "Softito programında veri boru hatları, görüntü sınıflandırması ve dağıtık analiz üzerine ayrı projeler geliştirdim.",
-    "detail": "Depoda Airflow ile ETL simülasyonu, PySpark ile San Francisco 311 kayıtları üzerinde analiz ve PyTorch ile Fashion MNIST sınıflandırması var.",
+    "detail": "Softito eğitiminde geliştirdiğim bu örnekler, ham veriyi işlemekten bir görüntünün sınıfını tahmin etmeye kadar farklı veri ve makine öğrenmesi görevlerini gösteriyor.",
     "links": [
       [
-        "Airflow ETL örneği",
-        "https://github.com/Caagan/Softito_Cagan/tree/main/Airflow/etl-pipeline-simulasyon"
+        "Airflow ETL simülasyonunun kodu",
+        "https://github.com/Caagan/Softito_Cagan/blob/main/Airflow/etl-pipeline-simulasyon/airflow_simulasyon.py"
       ],
       [
-        "PySpark 311 analizi",
-        "https://github.com/Caagan/Softito_Cagan/tree/main/BigData/big-data-log-analytics"
+        "PySpark ile 311 analizinin kodu",
+        "https://github.com/Caagan/Softito_Cagan/blob/main/BigData/big-data-log-analytics/log_analytics.py"
       ],
       [
-        "Fashion MNIST örneği",
-        "https://github.com/Caagan/Softito_Cagan/tree/main/DeepLearning/CNN/01-fashion-mnist-cnn"
+        "Fashion-MNIST sınıflandırıcısının kodu",
+        "https://github.com/Caagan/Softito_Cagan/blob/main/DeepLearning/CNN/01-fashion-mnist-cnn/cnn_siniflandirma.py"
+      ],
+      [
+        "Tüm Softito eğitim projeleri",
+        "https://github.com/Caagan/Softito_Cagan"
+      ],
+      [
+        "Güncel San Francisco 311 veri kaynağı",
+        "https://data.sf.gov/City-Infrastructure/311-Cases/vw6y-z8j6"
       ]
-    ]
+    ],
+    "process": [
+      [
+        "Airflow ETL simülasyonu",
+        "Veri çekme, temizleme, hedefe yükleme, kalite kontrolü ve raporlamanın hangi sırayla çalışacağını bir görev grafiğiyle gösterir. Python simülasyonu görev bağımlılıklarını ve hata durumunda tekrar denemeyi modeller. Çıktı görevlerin durumunu ve süresini gösteren konsol özetidir."
+      ],
+      [
+        "PySpark ile 311 başvurularını analiz etme",
+        "San Francisco 311 başvuruları CSV’den Spark DataFrame’e yüklenir. Kod kategori, tarih, bölge ve durum bazında kayıtları sayar. Çıktı, en sık başvuru türleri ve eksik veri sayıları gibi özet tablolardır. Kaynak URL değiştiği için yeniden üretimde aşağıdaki güncel DataSF adresi kullanılabilir."
+      ],
+      [
+        "PyTorch ile Fashion-MNIST",
+        "28 × 28 piksellik gri tonlu giysi görsellerini on sınıfa ayırır. Üç evrişim bloğunun ardından sınıf puanları hesaplanır. Betik, eğitim eğrileri, karışıklık matrisi ve gerçek etiketle tahmini karşılaştıran örnek görseller üretir."
+      ]
+    ],
+    "image": "softito-etl.webp",
+    "imageLabel": "Airflow simülasyonunun örnek çalıştırma çıktısı.",
+    "gallery": [
+      "softito-etl.webp",
+      "softito-311.webp",
+      "softito-fashion.webp",
+      "softito-fashion-predictions.webp"
+    ],
+    "captions": [
+      "Airflow simülasyonunun örnek çalıştırma çıktısı.",
+      "DataSF’nin güncel veri kümesindeki Ocak 2026 kayıtlarının kategori dağılımı. Projedeki kategori sayımıyla aynı işlem yeni kaynak üzerine uygulandı.",
+      "Fashion-MNIST test kümesinden on giriş görseli ve veri kümesindeki gerçek etiketler.",
+      "Aynı CNN mimarisinin küçük örnek çalıştırmasında gerçek etiketler ve tahminler."
+    ],
+    "galleryTitle": "Çalıştırma çıktıları ve veri örnekleri"
   }
 ];
 
@@ -1014,14 +1067,47 @@ const theses = [
     ],
     "image": "tez-egitim-yougov.webp",
     "imageLabel": "Tezde incelediğim YouGov araştırmasından iki sonuç",
-    "galleryTitle": "Tezde incelediğim anketler",
+    "galleryTitle": "Tezde incelenen anketler, tablolar ve uygulama örnekleri",
     "gallery": [
-      "tez-egitim-yougov.webp",
-      "tez-egitim-veli.webp"
+      "tez-ornek-01.webp",
+      "tez-ornek-02.webp",
+      "tez-ornek-03.webp",
+      "tez-ornek-04.webp",
+      "tez-ornek-05.webp",
+      "tez-ornek-06.webp",
+      "tez-ornek-07.webp",
+      "tez-ornek-08.webp",
+      "tez-ornek-09.webp",
+      "tez-ornek-10.webp",
+      "tez-ornek-11.webp"
     ],
     "captions": [
-      "YouGov, Mart 2024. ABD’de ankete katılan 1.073 yetişkinin okulda yapay zekâ kullanımına yaklaşımı.",
-      "Internet Matters araştırmasında velilerin çocukları ve yapay zekâ konusunda bildirdiği iki tutum."
+      "Eğitim yaklaşımlarının dönemlere göre dönüşümü.",
+      "Okullar yapay zekâyı nasıl ele almalı? YouGov anketi.",
+      "Yaş gruplarına göre sınıfta yapay zekâya yaklaşım. YouGov anketi.",
+      "Öğretmenlerin iş yükü ve yapay zekâ hakkındaki görüşleri. Quizlet anketi.",
+      "Öğretmen ve öğrencilerin yapay zekâya yaklaşımı. Quizlet anketi.",
+      "Öğretmenlerin yarar ve zarar beklentileri. Pew Research Center anketi.",
+      "Velilerin çocuklarının yaşamında yapay zekâya yaklaşımı. Internet Matters anketi.",
+      "Öğrencilerin üretken yapay zekâyı kullanma amaçları. Internet Matters araştırması.",
+      "Öğrenci ve öğretmenlerin yapay zekâ kullanım alanları. Quizlet anketi.",
+      "Öğrencilerin yapay zekâyı eğitimde kullanma biçimleri. HEPI araştırması.",
+      "Eğitimde erken müdahale. Google for Education vaka örneği."
+    ],
+    "contribution": "Bu bireysel bitirme çalışmasında eğitimde yapay zekâ literatürünü taradım, yayımlanmış öğrenci, öğretmen ve veli anketlerini karşılaştırdım ve okullar için dijital hazırlık, öğretmen eğitimi, veri gizliliği ve erişilebilirlik önerileri geliştirdim.",
+    "process": [
+      [
+        "Anketleri karşılaştırma",
+        "YouGov araştırmasında okulda yapay zekânın uygun kullanımının öğretilmesi ve yaş gruplarına göre tutumlar yer alıyor. Quizlet öğretmen ve öğrenci görüşlerini, Internet Matters veli görüşlerini gösteriyor."
+      ],
+      [
+        "Literatürdeki iki uygulama örneği",
+        "Tez, Cheng ve çalışma arkadaşlarının tıbbi görüntüleme eğitimini ve Yurtsal ile Kaynar’ın sağlık müfredatı için genetik algoritma örneğini inceliyor."
+      ],
+      [
+        "Yöntem",
+        "Portfolyodaki anket sonuçları tezde incelenen yayımlanmış kaynaklardan geliyor. Tezin kamuya açık kopyasında bağımsız bir katılımcı toplama süreci veya bana ait bir ham anket dökümü yer almıyor."
+      ]
     ]
   },
   {
@@ -1029,25 +1115,13 @@ const theses = [
     "title": "SözümSöz ve Dijital Öz Düzenleme",
     "tag": "Samsung Innovation Campus · UNDP",
     "type": "Capstone ve ortak yazarlı makale",
-    "year": "2026",
+    "year": "2027",
     "credit": "Planlanan dergi yayını: Ocak 2027 · Yayın bağlantısı yayımlandığında eklenecek.",
-    "summary": "Dijital öz düzenleme üzerine ortak yazarlı çalışmada, kullanıcıya ne zaman ve nasıl destek vermenin işe yaradığını inceledik. SözümSöz tarafındaki katkım, uygulamayı açmadan önce seçilen süre sözü ve bu sözü destekleyen tahmin üzerineydi.",
-    "detail": "From Prediction to User Benefit: An Evidence-Chain Framework and Five Case Studies in Digital Self-Regulation başlıklı makalede, bir tahminin kullanıcıya yararıyla nasıl ilişkilendirilebileceğini değerlendiriyoruz. Galeride SözümSöz ekibinin başlangıç ve değerlendirme anketlerinin toplu bulgularını paylaşıyorum.",
+    "summary": "Dijital öz düzenleme üzerine ortak yazarlı makale, yapay zekâ sohbetleri, akşam telefon kullanımı, süre sözü, yoğun kullanım ve bildirimler üzerine beş vaka inceliyor.",
+    "detail": "SözümSöz makalenin üçüncü vakası. Araştırma, kullanıcı hedefinden gözlenen sinyale, modelin tahmin hedefinden destek kararına ve ölçülen kullanıcı sonucuna uzanan bir değerlendirme çerçevesi öneriyor. SözümSöz vakasında kullanıcı uygulamayı açmadan önce süre seçiyor. Tarayıcı prototipi oturumu simüle ediyor ve gerektiğinde hatırlatma gösteriyor.",
     "links": [
       [
-        "Başlangıç anketi",
-        "https://docs.google.com/forms/d/e/1FAIpQLSel2z5YIk5fF_rKRq5LePadvMqPJzDcUDbEGP2_b9o4TYWd3g/viewform?usp=preview"
-      ],
-      [
-        "Değerlendirme anketi",
-        "https://docs.google.com/forms/d/e/1FAIpQLSe-q57Af6lTBEtNHSstWPucwQkhsNQHOCqNwf4JZMFszdAiyA/viewform?usp=preview"
-      ],
-      [
-        "Toplu anket ve pilot sonuçları",
-        "docs/sozumsoz-arastirma-sonuclari.html"
-      ],
-      [
-        "SözümSöz proje sayfası",
+        "SözümSöz proje sayfası ve demo",
         "#sozumsoz"
       ]
     ],
@@ -1063,6 +1137,49 @@ const theses = [
       "Başlangıç anketindeki süre planı ve hatırlatma tercihleri.",
       "Değerlendirme anketi ve pilot oturum kayıtlarının toplu sonuçları.",
       "Final sunumunda pilot test ve anket bulgularının özeti."
+    ],
+    "headline": "Bir tahminin kullanıcıya yararını nasıl ölçeriz?",
+    "contribution": "SözümSöz vakasında uygulama açılmadan önce verilen süre sözü ve bu sözü destekleyen tahmin üzerinde çalıştım. Vakanın ürün akışı, model değerlendirmesi, kullanıcı anketleri ve pilot kayıtları proje sayfasında yer alıyor.",
+    "linkGroups": [
+      [
+        "Proje kapsamında yapılan anketler ve pilot test",
+        [
+          [
+            "Başlangıç anketinin yanıtları",
+            "docs/sozumsoz-baslangic.html",
+            "Kullanım süresi ve hatırlatma tercihleri."
+          ],
+          [
+            "Değerlendirme anketinin yanıtları",
+            "docs/sozumsoz-degerlendirme.html",
+            "Demo sonrasında bildirilen deneyim."
+          ],
+          [
+            "Pilot testin sonuçları",
+            "docs/sozumsoz-pilot.html",
+            "224 oturumdaki süre sözü kayıtları."
+          ],
+          [
+            "Araştırma sonuçlarının özeti",
+            "docs/sozumsoz-arastirma-sonuclari.html",
+            "İki anketi ve pilotu birlikte incele."
+          ]
+        ]
+      ]
+    ],
+    "process": [
+      [
+        "Model değerlendirmesi",
+        "Süre sözü örnekleri, LSApp verisindeki önceki ziyaretlerden türetildi. Model, daha sonraki ziyaretlerden oluşan bir test diliminde karşılaştırıldı."
+      ],
+      [
+        "Uygulama ve pilot",
+        "Tarayıcı prototipi süre sözü, hatırlatma ve oturum özetini bir akışta topladı. Pilot, 23 katılımcının 224 oturumunu kapsadı."
+      ],
+      [
+        "Anket ve gözlem",
+        "Başlangıç anketi tasarım kararlarına girdi sağladı. Değerlendirme anketinde 19/23 kişi süreyi daha sık düşündüğünü bildirdi. Oturum kayıtlarında süre sözüne uyum %44’ten %65’e çıktı."
+      ]
     ]
   }
 ];
@@ -1081,28 +1198,23 @@ const voice = [
       ]
     ],
     "detail": "Orijinal yapımda Parra’yı David Marsol canlandırıyor. Türkçe kadro görselinde Parra kredisi yer alıyor.",
-    "image": "kiyamet-z-prime.png",
-    "gallery": [
-      "kiyamet-z-prime.png",
-      "kiyamet-z-credits.png"
-    ],
-    "captions": [
-      "Prime Video’daki Kıyamet Z: Yeni Dünya sayfası",
-      "Türkçe seslendirme kadrosu · Parra kredisi"
-    ]
+    "image": "voice-kiyamet-z.webp",
+    "imageLabel": "Yapımın tanıtım görseli"
   },
   {
     "id": "spidey",
     "title": "Spidey ve İnanılmaz Arkadaşları",
     "tag": "Disney+ · Animasyon dizisi",
     "credit": "Yayında",
-    "summary": "108. bölümün Türkçe dublajında yer aldım.",
+    "summary": "108. bölümün Türkçe dublajında yan karakter olmak üzere farklı bölümlerin rabarba kayıtlarına katıldım.",
     "links": [
       [
         "Disney+’ta aç",
         "https://www.disneyplus.com/tr-tr/browse/entity-cc992c16-e126-4a2b-a039-0b1e7106b727"
       ]
-    ]
+    ],
+    "image": "voice-spidey.webp",
+    "imageLabel": "Yapımın tanıtım görseli"
   },
   {
     "id": "barbershop-2",
@@ -1114,9 +1226,11 @@ const voice = [
     "links": [
       [
         "Prime Video film sayfası",
-        "https://www.primevideo.com/-/tr/detail/0TSSM8SGVKQTZ6MKOW1G5E7KRR"
+        "https://www.primevideo.com/detail/0TSSM8SGKVQTZ6MKOW1G5E7KRR"
       ]
-    ]
+    ],
+    "image": "voice-barbershop-2.webp",
+    "imageLabel": "Apple TV tanıtım görseli"
   },
   {
     "id": "doomsday",
@@ -1130,7 +1244,9 @@ const voice = [
         "https://movies.disney.com/avengers-doomsday"
       ]
     ],
-    "detail": "Kalabalık ve arka plan seslendirmelerinde yer aldım."
+    "detail": "Kalabalık ve arka plan seslendirmelerinde yer aldım.",
+    "image": "voice-doomsday.webp",
+    "imageLabel": "Yapımın tanıtım görseli"
   },
   {
     "id": "angry-birds-3",
@@ -1144,6 +1260,8 @@ const voice = [
         "Paramount film sayfası",
         "https://www.paramount.com/movies/the-angry-birds-movie-3"
       ]
-    ]
+    ],
+    "image": "voice-angry-birds-3.webp",
+    "imageLabel": "Paramount’un resmî fragman görseli"
   }
 ];

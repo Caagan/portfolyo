@@ -1,4 +1,4 @@
-const groups={oyunlar:{title:'Oyunlar',sub:'Oynanış, bölüm tasarımı ve oyun sistemleri.',items:games},projelerim:{title:'Projelerim',sub:'Yazılım, veri ve yapay zekâ.',items:others},tezler:{title:'Tezler',sub:'Bitirme çalışmaları ve akademik araştırma.',items:theses},seslendirme:{title:'Seslendirme',sub:'Seçili Türkçe dublaj çalışmaları.',items:voice}};
+const groups={oyunlar:{title:'Oyunlar',sub:'Oynanış, bölüm tasarımı ve oyun sistemleri.',items:games},projelerim:{title:'Projelerim',sub:'Yazılım, veri ve yapay zekâ.',items:others},tezler:{title:'Tezler',sub:'Bitirme çalışmaları ve akademik araştırma.',items:theses},seslendirme:{title:'Seslendirme',sub:'Türkçe dublajına katıldığım seslendirme örnekleri (Telif sebebiyle içerik eklenmemiştir.)',items:voice}};
 const grid=document.querySelector('#project-grid');
 const indexPage=document.querySelector('#portfolio-index');
 const casePage=document.querySelector('#game-case');
@@ -74,6 +74,13 @@ function show(p,key){
  const player=p.video?`<video controls playsinline preload="metadata" poster="media/${esc(p.image)}" aria-labelledby="video-title"></video><div class="player-footer"><p class="video-status" role="status" hidden>Video yüklenemedi.</p><a href="${address}" target="_blank" rel="noopener">Videoyu ayrı aç ↗</a></div>`:'';
  const list=[...(p.links||[]),...(p.docs||[])];
  const actions=list.length?'<div class="actions">'+list.map(([label,url])=>'<a class="button" href="'+esc(url)+'"'+(url.startsWith('#')?'':' target="_blank" rel="noopener"')+'>'+esc(label)+'</a>').join('')+'</div>':'';
+ const groupedActions=(p.linkGroups||[]).map(([label,links])=>`
+   <section class="case-link-group">
+     <h2>${esc(label)}</h2>
+     <ul>${links.map(([title,url,description])=>`<li>
+       <a href="${esc(url)}">${esc(title)}</a><span>${esc(description)}</span>
+     </li>`).join('')}</ul>
+   </section>`).join('');
  const heading='h2';
  const process=p.process?.length?`<section class="process case-section" id="case-design"><${heading}>${p.id==='elements'?'Formlar ve bölüm tasarımı':p.uiPrototype?'Araştırma ve tasarım kararlarım':isGame?'Mekanikler ve tasarım':'Nasıl çalışıyor?'}</${heading}><dl>${p.process.map(([label,body])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(body)+'</dd></div>').join('')}</dl></section>`:'';
  const galleryTitle=p.galleryTitle||(p.uiPrototype?'Figma ekranları ve anket sonuçları':key==='seslendirme'?'Yapım ve dublaj kadrosu':'Proje galerisi');
@@ -122,7 +129,7 @@ function show(p,key){
        ${p.contribution?`<section class="case-contribution case-section" id="case-contribution"><h2>Katkılarım</h2>${Array.isArray(p.contribution)?`<ul>${p.contribution.map(([area,description])=>`<li><strong>${esc(area)}</strong><p>${esc(description)}</p></li>`).join('')}</ul>`:`<p>${esc(p.contribution)}</p>`}</section>`:''}
        </div>`:''}
        ${player?`<section class="case-player case-section" id="case-video"><h2 id="video-title">${esc(p.videoTitle||'Oynanış videosu')}</h2>${p.mediaDetail?`<p class="media-detail">${esc(p.mediaDetail)}</p>`:''}${player}</section>`:''}
-       ${process}${gallery}${audio}
+       ${groupedActions}${process}${gallery}${audio}
      </div>`;
    casePage.hidden=false;
    indexPage.hidden=true;
