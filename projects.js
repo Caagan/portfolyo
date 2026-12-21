@@ -1198,8 +1198,15 @@ const voice = [
       ]
     ],
     "detail": "Orijinal yapımda Parra’yı David Marsol canlandırıyor. Türkçe kadro görselinde Parra kredisi yer alıyor.",
-    "image": "voice-kiyamet-z.webp",
-    "imageLabel": "Yapımın tanıtım görseli"
+    "image": "kiyamet-z-prime.png",
+    "gallery": [
+      "kiyamet-z-prime.png",
+      "kiyamet-z-credits.png"
+    ],
+    "captions": [
+      "Prime Video’daki Kıyamet Z: Yeni Dünya sayfası",
+      "Türkçe seslendirme kadrosu · Parra kredisi"
+    ]
   },
   {
     "id": "spidey",
