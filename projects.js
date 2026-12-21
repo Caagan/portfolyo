@@ -789,11 +789,16 @@ const others = [
     "type": "Dijital iyi oluş",
     "year": "2026",
     "credit": "Samsung Innovation Campus · UNDP · Hackathon ve Capstone üçüncülüğü",
-    "summary": "SözümSöz, kullanıcının bir süre seçmesini, süre yaklaşınca hatırlatma almasını ve oturum sonunda planını gerçekleşen süreyle karşılaştırmasını sağlayan bir tarayıcı prototipi.",
-    "detail": "Pilot çalışmada 23 kişinin 224 oturumunu inceledik. Süre sözüne uyulan oturumların oranı ilk yarıda 49/111 (%44), ikinci yarıda 74/113 (%65) oldu. Değerlendirme anketinde 19/23 kişi bir uygulamayı açmadan önce ne kadar kalacağını daha sık düşündüğünü belirtti.",
+    "summary": "SözümSöz, bir uygulamayı açarken kalacağın süreyi seçmeni ve oturum bitince kendi kararının sonucunu görmeni sağlayan, yapay zekâ destekli dijital iyi oluş prototipi.",
+    "detail": "Bir uygulamayı kısa süreliğine açıp planladığımızdan daha uzun kalıyoruz. 23 üniversite öğrencisiyle yaptığımız başlangıç anketinde süre planlayan 19 kişiden 15’i planını sık sık ya da her zaman aştığını söyledi. 23 kişiden 14’ü süre dolmadan hatırlatılmayı ve devam kararının kendisine bırakılmasını tercih etti. Süre sözü ve isteğe göre devam etme fikrini bu iki bulgu üzerine kurduk.",
     "image": "sozumsoz-logo.svg",
-    "links": [],
-    "headline": "Telefonda ne kadar kalacağını uygulamayı açmadan belirle",
+    "links": [
+      [
+        "SözümSöz GitHub deposunu aç ↗",
+        "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar"
+      ]
+    ],
+    "headline": "“İki dakika bakıp çıkacağım.” O iki dakika çoğu zaman ne kadar sürüyor?",
     "imageLabel": "SözümSöz uygulama logosu",
     "gallery": [
       "sozumsoz-usage.webp",
@@ -816,19 +821,31 @@ const others = [
     "qr": "sozumsoz-demo-qr.png",
     "process": [
       [
-        "Araştırma ve tasarım",
-        "Başlangıç anketinde süre aşımını ve hatırlatma tercihlerini inceledik. Buradan uygulamayı açmadan önce süre sözü verme ve süre yaklaşınca kullanıcıya seçenek sunma akışını geliştirdik."
+        "Süre kararı ve oturum",
+        "Menüden Instagram gibi bir uygulama seç, süre seçeneklerini karşılaştır ve sözü başlat. Model, seçtiğin süreye göre sözünü tutma olasılığını hesaplar. Kanca Skoru ise sonsuz kaydırma gibi dikkat tutan tasarım özelliklerini gösterir. Hatırlatma geldiğinde mola verme ya da devam etme kararı sende kalır."
       ],
       [
-        "Prototip ve mimari",
-        "LSApp kullanım geçmişinden önceki oturum sürelerini kullanarak eğitim için süre sözü örnekleri türettik. Kalibre edilmiş LightGBM modelini JavaScript ile tarayıcıya taşıdık. Demo süreyi, hatırlatmayı ve oturum özetini tarayıcıda simüle ediyor."
+        "İlerleme, motivasyon ve mola",
+        "Oturumu bitirince söz verdiğin süreyi gerçekleşen kullanımla karşılaştır. Profil’de kintsugi ağacını, seviyeleri, rozetleri, geçmişi ve kullanım grafiklerini incele. Mola Kasası’ndan nefes, hareket veya doğa sesi molası seçebilirsin."
       ],
       [
-        "Değerlendirme",
-        "Pilot boyunca tutulan süre sözlerini kaydettik. Değerlendirme anketindeki kullanıcı beyanlarıyla oturum kayıtlarını birlikte yorumladık. Pilot, aynı katılımcıların iki dönemi arasındaki değişimi gösteriyor."
+        "Koç, öneriler ve rehber",
+        "Hazır bir Koç sorusu seç, günlük ve haftalık özetleri incele veya ilk kullanım için Öğretici’yi aç. Varsayılan demo şablon Koç yanıtları kullanır."
+      ],
+      [
+        "Tarayıcıdaki model ve kanıt paneli",
+        "LightGBM modelini LSApp kullanım geçmişinden türetilen süre sözleriyle eğittik. Tahmini ve JavaScript değerlendiriciyi tek HTML dosyasında çalıştırdık. Kanıt panelinde örnek CSV’yi veya kendi CSV dosyanı kullanarak ROC-AUC, Brier ve ECE ölçümlerini inceleyebilirsin."
+      ],
+      [
+        "Pilot ve anket bulguları",
+        "23 kişinin 224 oturumunda söz tutma oranı ilk yarıda 49/111 (%44), ikinci yarıda 74/113 (%65) oldu. 18 katılımcıda oran arttı. Son ankette 19 kişi uygulamayı açmadan önce ne kadar kalacağını daha sık düşündüğünü belirtti."
+      ],
+      [
+        "Gizlilik ve demo kapsamı",
+        "Süre tahmini, yerel oturum geçmişi ve CSV değerlendirmesi tarayıcıda çalışır. İsteğe bağlı canlı Koç açıldığında ilgili istek seçilen sağlayıcıya gider. Web demosu oturumları simüle eder ve örnek arkadaş profilleri kullanır."
       ]
     ],
-    "storyLabel": "Pilot çalışmada ne gözledik?",
+    "storyLabel": "Sorun ve hedefimiz",
     "linkGroups": [
       [
         "Proje kapsamında yapılan anketler ve pilot test",
@@ -856,7 +873,7 @@ const others = [
         ]
       ],
       [
-        "Proje dosyaları",
+        "Depo ve teslim dosyaları",
         [
           [
             "Proje Sunumu",
@@ -864,16 +881,12 @@ const others = [
             "Ürün akışı, mimari, ekranlar ve araştırma bulguları."
           ],
           [
-            "Proje GitHub Linki",
-            "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar",
-            "Kaynak kodu, model ve proje belgeleri."
-          ],
-          [
             "Model doğrulama sonuçları",
             "https://github.com/Caagan/sozumsoz-dijital-aliskanliklar#do%C4%9Frulama-ve-pilot-sonu%C3%A7lar%C4%B1",
             "Tahmin başarımı ve çevrimdışı hatırlatma ölçümleri."
           ]
-        ]
+        ],
+        "Depoda araştırma belgeleri, dağıtılan demo ve güncel sunumun kopyaları bulunuyor. Tarihli teslimlere ilk yüklendikleri klasörlerden ulaşabilirsin."
       ]
     ],
     "logoCover": true,
@@ -898,7 +911,8 @@ const others = [
         "sozumsoz-usage.webp",
         "Oturum grafikleriyle söz verdiğin süreyi gerçekleşen kullanımla karşılaştır."
       ]
-    ]
+    ],
+    "processTitle": "SözümSöz’de neler var?"
   },
   {
     "id": "ito",
@@ -1067,97 +1081,122 @@ const theses = [
     "type": "Bitirme tezi",
     "year": "2025",
     "credit": "İstinye Üniversitesi · Lisans bitirme tezi · 2025",
-    "summary": "İstinye Üniversitesi’ndeki lisans bitirme çalışmamda yapay zekânın öğrenciler, öğretmenler, okul yöneticileri ve veliler üzerindeki etkilerini inceledim.",
-    "detail": "Effects of Artificial Intelligence in Education başlıklı çalışmamda yapay zekânın kişiselleştirilmiş öğrenme ve erişilebilirlik için sunduğu olanakları, veri gizliliği, dijital okuryazarlık ve altyapı sorunlarıyla birlikte inceledim. Öğrenci, öğretmen ve veli tutumlarını yayımlanmış araştırmalar üzerinden karşılaştırdım. Danışmanım Doç. Dr. Okan Yaşar.",
-    "links": [
-      [
-        "Tezi tarayıcıda oku",
-        "docs/egitimde-yapay-zekanin-etkileri.html"
-      ],
-      [
-        "YouGov anketi",
-        "https://d3nkl3psvxxpe9.cloudfront.net/documents/Artificial_Intelligence_poll_results_20240314.pdf#page=34"
-      ],
-      [
-        "Internet Matters veli araştırması",
-        "https://www.wightfibre.com/wp-content/uploads/2024/07/IM-AI-Report.pdf#page=19"
-      ]
-    ],
-    "image": "tez-egitim-yougov.webp",
-    "imageLabel": "Tezde incelediğim YouGov araştırmasından iki sonuç",
+    "summary": "İstinye Üniversitesi’ndeki lisans bitirme tezimde yapay zekânın öğrenme, öğretmen iş yükü, erişilebilirlik ve okul altyapısı üzerindeki etkilerini yayımlanmış araştırmalar üzerinden inceledim.",
+    "detail": "Kişiselleştirilmiş öğrenme ve erişilebilirlik gibi fırsatları, veri gizliliği, öğretmenlerin dijital okuryazarlığı ve altyapı eşitsizliğiyle birlikte ele aldım. Yayımlanmış anketlerde öğrencilerin, öğretmenlerin ve velilerin önceliklerini karşılaştırdım. Okul yönetimleri için de bu bulguların nasıl uygulamaya dönüştürülebileceğini tartıştım.",
+    "links": [],
+    "image": "tez-ornek-06.webp",
+    "imageLabel": "Pew Research Center öğretmen anketinden tezde incelenen sonuçlar",
     "galleryTitle": "Tezde incelenen anketler, tablolar ve uygulama örnekleri",
     "gallery": [
-      "tez-ornek-01.webp",
-      "tez-ornek-02.webp",
+      "tez-ornek-06.webp",
       "tez-ornek-03.webp",
       "tez-ornek-04.webp",
-      "tez-ornek-05.webp",
-      "tez-ornek-06.webp",
       "tez-ornek-07.webp",
       "tez-ornek-08.webp",
       "tez-ornek-09.webp",
       "tez-ornek-10.webp",
+      "tez-ornek-02.webp",
+      "tez-ornek-05.webp",
+      "tez-ornek-01.webp",
       "tez-ornek-11.webp"
     ],
     "captions": [
-      "Eğitim yaklaşımlarının dönemlere göre dönüşümü.",
-      "Okullar yapay zekâyı nasıl ele almalı? YouGov anketi.",
+      "Öğretmenlerin yarar ve zarar beklentileri. Pew Research Center anketi.",
       "Yaş gruplarına göre sınıfta yapay zekâya yaklaşım. YouGov anketi.",
       "Öğretmenlerin iş yükü ve yapay zekâ hakkındaki görüşleri. Quizlet anketi.",
-      "Öğretmen ve öğrencilerin yapay zekâya yaklaşımı. Quizlet anketi.",
-      "Öğretmenlerin yarar ve zarar beklentileri. Pew Research Center anketi.",
       "Velilerin çocuklarının yaşamında yapay zekâya yaklaşımı. Internet Matters anketi.",
       "Öğrencilerin üretken yapay zekâyı kullanma amaçları. Internet Matters araştırması.",
       "Öğrenci ve öğretmenlerin yapay zekâ kullanım alanları. Quizlet anketi.",
       "Öğrencilerin yapay zekâyı eğitimde kullanma biçimleri. HEPI araştırması.",
+      "Okullar yapay zekâyı nasıl ele almalı? YouGov anketi.",
+      "Öğretmen ve öğrencilerin yapay zekâya yaklaşımı. Quizlet anketi.",
+      "Eğitim yaklaşımlarının dönemlere göre dönüşümü.",
       "Eğitimde erken müdahale. Google for Education vaka örneği."
     ],
-    "contribution": "Bu bireysel bitirme çalışmasında eğitimde yapay zekâ literatürünü taradım, yayımlanmış öğrenci, öğretmen ve veli anketlerini karşılaştırdım ve okullar için dijital hazırlık, öğretmen eğitimi, veri gizliliği ve erişilebilirlik önerileri geliştirdim.",
+    "contribution": "Literatür taramasında akademik makaleleri, anket raporlarını ve uygulama vakalarını okudum. YouGov, Quizlet, Pew Research Center, Internet Matters ve HEPI verilerini öğrenci, öğretmen ve veli perspektiflerine göre karşılaştırdım. Tezin sonunda bulguları dijital hazırlık, öğretmen eğitimi, veri yönetimi ve erişilebilirlik önerilerine dönüştürdüm.",
     "process": [
       [
-        "Anketleri karşılaştırma",
-        "YouGov araştırmasında okulda yapay zekânın uygun kullanımının öğretilmesi ve yaş gruplarına göre tutumlar yer alıyor. Quizlet öğretmen ve öğrenci görüşlerini, Internet Matters veli görüşlerini gösteriyor."
+        "Paydaşların görüşleri",
+        "YouGov’dan yaş gruplarına göre tutumları, Quizlet ve Pew’den öğretmenlerin beklenti ve kaygılarını, Internet Matters’tan velilerin yaklaşımını ve HEPI’den öğrencilerin kullanım biçimlerini inceledim."
       ],
       [
-        "Literatürdeki iki uygulama örneği",
-        "Tez, Cheng ve çalışma arkadaşlarının tıbbi görüntüleme eğitimini ve Yurtsal ile Kaynar’ın sağlık müfredatı için genetik algoritma örneğini inceliyor."
+        "Uygulama örnekleri",
+        "Tıbbi görüntüleme eğitiminde yapay zekâ destekli öğrenmeyi ve sağlık müfredatının genetik algoritmayla iyileştirilmesini araştırma örneği olarak karşılaştırdım."
       ],
       [
-        "Yöntem",
-        "Portfolyodaki anket sonuçları tezde incelenen yayımlanmış kaynaklardan geliyor. Tezin kamuya açık kopyasında bağımsız bir katılımcı toplama süreci veya bana ait bir ham anket dökümü yer almıyor."
+        "Okullar için öneriler",
+        "Dijital hazırlık envanteri, öğretmenlere yönelik eğitim, veri hakları, erişilebilir arayüzler ve altyapısı sınırlı okullar için çevrimdışı kullanım seçenekleri önerdim."
+      ]
+    ],
+    "headline": "Yapay zekâ sınıfa girdiğinde öğrenci, öğretmen ve okul için ne değişiyor?",
+    "storyLabel": "Tezin araştırma sorusu",
+    "contributionTitle": "Araştırma sürecim",
+    "processTitle": "Tezde incelediğim çalışmalar",
+    "linkGroups": [
+      [
+        "Tez belgesi",
+        [
+          [
+            "Tezi tarayıcıda oku",
+            "docs/egitimde-yapay-zekanin-etkileri.html",
+            "Tam metni, içindekileri ve 11 özgün tablo ve grafiği aç."
+          ]
+        ]
+      ],
+      [
+        "Tezde karşılaştırdığım anketler",
+        [
+          [
+            "YouGov sonuçlarını aç",
+            "https://d3nkl3psvxxpe9.cloudfront.net/documents/Artificial_Intelligence_poll_results_20240314.pdf#page=34",
+            "Okullarda yapay zekâ kullanımı ve yaş gruplarına göre görüşler."
+          ],
+          [
+            "Pew öğretmen anketini aç",
+            "https://www.pewresearch.org/short-reads/2024/05/15/a-quarter-of-u-s-teachers-say-ai-tools-do-more-harm-than-good-in-k-12-education/",
+            "Öğretmenlerin yarar ve zarar beklentileri."
+          ],
+          [
+            "Internet Matters veli raporunu aç",
+            "https://www.wightfibre.com/wp-content/uploads/2024/07/IM-AI-Report.pdf#page=19",
+            "Velilerin çocukları ve yapay zekâya ilişkin görüşleri."
+          ]
+        ]
       ]
     ]
   },
   {
     "id": "makale",
-    "title": "SözümSöz ve Dijital Öz Düzenleme",
+    "title": "From Prediction to User Benefit: An Evidence-Chain Framework and Five Case Studies in Digital Self-Regulation",
     "tag": "Samsung Innovation Campus · UNDP",
     "type": "Capstone ve ortak yazarlı makale",
     "year": "2027",
     "credit": "Planlanan dergi yayını: Ocak 2027 · Yayın bağlantısı yayımlandığında eklenecek.",
-    "summary": "Dijital öz düzenleme üzerine ortak yazarlı makale, yapay zekâ sohbetleri, akşam telefon kullanımı, süre sözü, yoğun kullanım ve bildirimler üzerine beş vaka inceliyor.",
-    "detail": "SözümSöz makalenin üçüncü vakası. Araştırma, kullanıcı hedefinden gözlenen sinyale, modelin tahmin hedefinden destek kararına ve ölçülen kullanıcı sonucuna uzanan bir değerlendirme çerçevesi öneriyor. SözümSöz vakasında kullanıcı uygulamayı açmadan önce süre seçiyor. Tarayıcı prototipi oturumu simüle ediyor ve gerektiğinde hatırlatma gösteriyor.",
+    "summary": "Ortak yazarlı makalede, kullanıcıya sunulan desteğin yararını değerlendirmek için kullanıcı hedefini, modelin tahminini, destek kararını ve davranışsal sonucu birbirine bağlayan bir çerçeve öneriyoruz.",
+    "detail": "Makalenin 4.3 bölümü, kullanıcının bir uygulamayı açmadan önce verdiği süre sözünü tutup tutmayacağını tahmin eden SözümSöz prototipini inceliyor. Çevrimdışı deneyde 259 kullanıcının geçmişinden 116.936 örnek söz türetildi ve zaman sıralı test için 23.388 ziyaret ayrıldı. Tarayıcıda çalışan modelin ROC-AUC değeri 0,6383, yeni kullanım geçmişi özellikleri eklenen araştırma modelinin değeri ise 0,653 oldu.",
     "links": [
       [
         "SözümSöz proje sayfası ve demo",
         "#sozumsoz"
       ]
     ],
-    "image": "sozum-anket-baslangic.webp",
-    "imageLabel": "SözümSöz başlangıç anketinin toplu sonuçları",
-    "galleryTitle": "SözümSöz anket ve pilot sonuçları",
+    "image": "sozumsoz-makale-sekil-4.webp",
+    "imageLabel": "Makale taslağındaki özgün Şekil 4 · Süre sözü modellerinin karşılaştırması",
+    "galleryTitle": "Makalenin Şekil 4’ü ve vaka belgeleri",
     "gallery": [
+      "sozumsoz-makale-sekil-4.webp",
+      "sozumsoz-architecture.webp",
       "sozum-anket-baslangic.webp",
-      "sozum-anket-degerlendirme.webp",
-      "sozum-slide-15.webp"
+      "sozum-anket-degerlendirme.webp"
     ],
     "captions": [
-      "Başlangıç anketindeki süre planı ve hatırlatma tercihleri.",
-      "Değerlendirme anketi ve pilot oturum kayıtlarının toplu sonuçları.",
-      "Final sunumunda pilot test ve anket bulgularının özeti."
+      "Makalenin 4.3 bölümündeki Şekil 4. Sol tarafta model karşılaştırması, sağ tarafta süre sözü kurallarının sonuçları.",
+      "Çalışan prototipin veri, model ve tarayıcı mimarisi.",
+      "SözümSöz projesinin başlangıç anketinden yanıt dağılımları.",
+      "SözümSöz projesinin değerlendirme anketinden yanıt dağılımları."
     ],
-    "headline": "Bir tahminin kullanıcıya yararını nasıl ölçeriz?",
-    "contribution": "SözümSöz vakasında uygulama açılmadan önce verilen süre sözü ve bu sözü destekleyen tahmin üzerinde çalıştım. Vakanın ürün akışı, model değerlendirmesi, kullanıcı anketleri ve pilot kayıtları proje sayfasında yer alıyor.",
+    "headline": "Dijital öz düzenleme üzerine beş vaka. Benim çalıştığım vaka, uygulama kullanım süresi için verilen sözler.",
+    "contribution": "Makalenin yazar katkı beyanında veri düzenleme, yazılım, analiz, araştırma ve metnin gözden geçirilmesi rolleriyle yer alıyorum. SözümSöz vakasında süre sözü akışı ve tahmin üzerinde çalıştım. Proje ekibiyle başlangıç ve değerlendirme anketleri ile oturum pilotunu yürüttük ve bulguları prototipin geliştirilmesinde kullandık.",
     "linkGroups": [
       [
         "Proje kapsamında yapılan anketler ve pilot test",
@@ -1187,18 +1226,25 @@ const theses = [
     ],
     "process": [
       [
-        "Model değerlendirmesi",
-        "Süre sözü örnekleri, LSApp verisindeki önceki ziyaretlerden türetildi. Model, daha sonraki ziyaretlerden oluşan bir test diliminde karşılaştırıldı."
+        "Süre sözü nasıl ölçüldü?",
+        "İlk deneyde kişisel kullanım geçmişi, lojistik regresyon ve kalibre edilmiş LightGBM karşılaştırıldı. Dağıtılan model, aynı uygulamadaki önceki on ziyaretin medyanını temel aldı. Tarayıcıdaki JavaScript ile Python modeli 400 test satırında karşılaştırıldı."
       ],
       [
-        "Uygulama ve pilot",
-        "Tarayıcı prototipi süre sözü, hatırlatma ve oturum özetini bir akışta topladı. Pilot, 23 katılımcının 224 oturumunu kapsadı."
+        "Şekil 4 ne gösteriyor?",
+        "A paneli kişisel geçmişe dayalı karşılaştırmadan genişletilmiş LightGBM modeline uzanan sonuçları gösteriyor. B paneli dört farklı süre sözü tanımının hem tahmin başarımını hem tutulan sözlerin oranını nasıl değiştirdiğini gösteriyor."
       ],
       [
-        "Anket ve gözlem",
-        "Başlangıç anketi tasarım kararlarına girdi sağladı. Değerlendirme anketinde 19/23 kişi süreyi daha sık düşündüğünü bildirdi. Oturum kayıtlarında süre sözüne uyum %44’ten %65’e çıktı."
+        "Başlangıç anketi",
+        "23 üniversite öğrencisinin yanıtları süre sözü ve hatırlatma tercihlerini anlamamızı sağladı. Süre planlayan 19 öğrenciden 15’i sık sık ya da her zaman süreyi aşıyordu."
+      ],
+      [
+        "Pilot ve son anket",
+        "Proje pilotunda 224 oturum kaydedildi. Süre sözüne uyum ilk yarıda %44, ikinci yarıda %65 oldu. Son ankette 23 kişiden 19’u süreyi daha sık düşündüğünü bildirdi. Bunlar çevrimdışı model ölçümlerinden ayrı proje bulguları."
       ]
-    ]
+    ],
+    "storyLabel": "Makaledeki 3. vaka · Uygulama süresi sözü",
+    "contributionTitle": "Araştırmadaki rolüm",
+    "processTitle": "Model değerlendirmesi ve pilot bulguları"
   }
 ];
 

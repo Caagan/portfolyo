@@ -214,3 +214,9 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: .94rem; }
 .example-card h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
 .example-card img { display: block; width: 100%; height: auto; }
 @media(max-width:620px) { .demo-screen-grid, .example-card { grid-template-columns: minmax(0,1fr); } }
+
+
+[data-project="makale"] .case-hero h1 { font-size: clamp(1.72rem, 3.75vw, 3.35rem); line-height: 1.04; overflow-wrap: anywhere; }
+[data-project="makale"] .case-hero figure img, [data-project="egitim"] .case-hero figure img { object-fit: contain; background: #f4f5f6; }
+[data-project="makale"] .card-image img, [data-project="egitim"] .card-image img { object-fit: contain; background: #f4f5f6; }
+.case-link-group > p { margin: 0 0 14px; max-width: 70ch; }
