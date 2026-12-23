@@ -8,7 +8,7 @@ const p2 = a => a[en ? 1 : 0];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const baslik = s => esc(s).replace(/ (\([^)]*\))$/, ' <span class="altad">$1</span>');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MAIL = 'cagan3410@gmail.com', GIT = 'https://github.com/Caagan', CV = () => `docs/cv-cagan-ustundag-${en ? 'en' : 'tr'}.pdf`, CVAD = () => `CV_${en ? 'EN' : 'TR'}_CaganUstundag.pdf`;
+const MAIL = 'cagan3410@gmail.com', GIT = 'https://github.com/Caagan', CVAD = () => `CV_${en ? 'ENG' : 'TR'}_ÇağanErdemÜstündağ.pdf`, CV = () => 'docs/' + encodeURIComponent(CVAD());
 const OLD = { yazilim: 'projelerim', arastirma: 'tezler', projeler: 'oyunlar' };
 const framed = (() => { try { return self !== top; } catch (e) { return true; } })();
 const MAILTO = `mailto:${MAIL}`, mailAttr = framed ? ' target="_blank" rel="noopener"' : '';
