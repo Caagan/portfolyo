@@ -1,165 +1,32 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Çağan Üstündağ’ın oyun geliştirme, yazılım ve araştırma portföyü."><meta name="theme-color" content="#0d1025"><title>Çağan Üstündağ — Portföy</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portfolio-v2.css"><script defer src="projects.js?v=16"></script><script defer src="app.js?v=16"></script><link rel="stylesheet" href="showcase.css?v=16"></head>
-<body><a class="skip" href="#main">İçeriğe geç</a>
-<header class="bar"><div class="frame nav"><a class="brand" href="#oyunlar" aria-label="Çağan Üstündağ ana sayfa"><span class="mark" aria-hidden="true">Ç</span><span>ÇAĞAN ÜSTÜNDAĞ</span></a><nav aria-label="Portföy bölümleri"><a href="#oyunlar" data-section="oyunlar">Oyunlar</a><a href="#projelerim" data-section="projelerim">Projelerim</a><a href="#tezler" data-section="tezler">Tezler</a><a href="#seslendirme" data-section="seslendirme">Seslendirme</a></nav><a class="github" href="https://github.com/Caagan">GitHub</a></div></header>
-<main id="main" tabindex="-1"><div id="portfolio-index">
-<section class="frame showcase" id="showcase" aria-labelledby="hero-heading">
-<div class="identity"><h1 id="hero-heading">Çağan Üstündağ</h1><p>Oyun geliştirme, bölüm tasarımı ve ses</p></div>
-<div class="feature-layout"><div class="feature-stage" id="feature-stage"></div><div class="feature-list" id="feature-list" role="group" aria-label="Öne çıkan oyunlar"></div></div>
-</section>
-<section class="work frame" id="projeler" aria-labelledby="section-title"><div class="section-head"><div><h2 id="section-title" tabindex="-1">Oyunlar</h2><p id="section-copy">Oynanış, bölüm tasarımı ve oyun sistemleri.</p></div><span id="project-count" aria-live="polite"></span></div><div class="game-filters" id="game-filters" role="group" aria-label="Oyunları filtrele"></div><div id="project-grid" class="project-grid"></div><aside id="voice-contact" class="voice-contact" hidden><h2>Seslendirme için iletişim</h2><p>Diğer dublajlarım ve detaylar için benimle iletişime geçebilirsiniz.</p><a class="button" href="https://github.com/Caagan">GitHub profilim</a></aside></section>
-</div>
-<article id="game-case" class="game-case" hidden></article>
-<noscript><div class="frame"><p>Proje kartlarını görmek için JavaScript’i etkinleştir. Kaynak projeler GitHub’da açık.</p><a href="https://github.com/Caagan">GitHub profili</a></div></noscript></main>
-<footer class="frame footer"><strong>Çağan Üstündağ</strong><a href="https://github.com/Caagan">GitHub profili</a></footer>
-<template id="elements-gdd">
-  <h2>Game High Concept Document</h2>
-  <section>
-    <h3>1. Genel Bilgi</h3>
-    <p>Stüdyo Adı: Kolsuzlar Stüdyo</p>
-    <p>Oyun Adı: Elements</p>
-    <p>Oyun Türü: 2D Aksiyon - Platformer - Puzzle</p>
-    <p>Platform: PC</p>
-    <p>Hedef Kitle: 13 yaş ve üzeri, platform oyunları, cyberpunk evreni ve dramatik hikâyeleri seven oyuncular.</p>
-    <p>Oyun Motoru: Unity</p>
-    <p>Dil: İngilizce</p>
-  </section>
-  <section>
-    <h3>2.Oyun Hikayesi:</h3>
-    <p>Su diyarının en hızlı akıntılarında büyüyen savaşçı, sel bastığında kaçmak yerine suyun içine atlayıp sürüklenen çocukları tek tek kıyıya taşırken sonuncusunda gücünü tüketir ve akıntıya kapılır; ormanın derinliklerinde yaşayan koruyucu ise yangın köyüne ulaştığında alevlerin arasına girip insanları dışarı çıkarır, son kişiyi kurtardığında ise çöken bir ağacın altında kalarak hayatını verir; yeraltındaki karanlık mağaralarda yaşayan gölge savaşçısı ise yüzeye çıkmak üzere olan yaratıkları durdurmak için tek başına geçidi savunur, tüneli çökertmeyi başarır ama kendisi de enkazın altında kalır ve üçü de aynı anda son nefeslerini verir.</p>
-    <p>Ölümden sonra karanlık bir boşlukta uyanacaklarını sanırken, kendilerini canlı, nefes alan, köklerle ve ışıkla örülü bir varlığın önünde bulurlar: Doğa Ana; onların fedakârlığını görmüş, ancak ikinci bir yaşamın sadece cesaretle değil dengeyle de hak edildiğini söyleyerek onları “Tek Beden Sınavı”na davet eder. Bu sınavın kuralı acımasızdır: üç ruh, tek bir bedene bağlanacaktır ve bu beden elementlere göre dönüşerek ilerleyecektir, ancak aynı anda yalnızca biri kontrol sahibi olabilir; diğerleri ise sadece izler, düşünür ve doğru anı bekler. Önlerinde uzanan dünya, parçalanmış bir gerçekliktir: gökyüzünde asılı duran geniş boşluklar ve sadece su formunun ulaşabildiği platformlar, hareket etmeyi reddeden taşlar ve yalnızca doğa gücüyle şekillenen mekanizmalar, karanlıkta pusuda bekleyen yaratıklar ve ancak savaşarak aşılabilen dar geçitler… Bu dünya sadece fiziksel değil zihinsel bir sınavdır; çünkü yanlış zamanda yanlış forma geçmek sadece ilerlemeyi değil hayatı da bitirir.</p>
-    <p>Başlangıçta her biri kendi yolunu dayatmaya çalışır — su savaşçısı hızla ilerlemek ister, doğa koruyucusu her şeyi güvenli ve planlı yapmayı savunur, gölge savaşçısı ise tehditleri yok etmeden ilerlemenin imkânsız olduğunu düşünür — ve bu uyumsuzluk onları defalarca başarısızlığa sürükler. Ancak ilerledikçe anlarlar ki bu sınavın amacı en güçlü olanı değil, birlikte en doğru kararı verebilenleri seçmektir; su, doğanın sabrını öğrenir, doğa karanlığın cesaretini kabul eder, karanlık ise suyun akışına güvenmeyi öğrenir.</p>
-    <p>Her bölüm geçildiğinde beden daha stabil hale gelir, ruhlar arasındaki bağ güçlenir ve sonunda sınavın kalbine ulaşırlar: elementlerin dengesini temsil eden son alan. Burada Doğa Ana’nın sesi son kez yankılanır ve onlara tek bir soru sorar: “Ayrı ayrı mı yaşamak istersiniz, yoksa birlikte mi var olmak?” verecekleri cevap sadece kaderlerini değil, dünyaya nasıl döneceklerini de belirleyecektir; çünkü bu sınav aslında sadece hayata geri dönmek için değil, nasıl bir varlık olarak döneceklerini seçmeleri içindir.</p>
-  </section>
-  <section>
-    <h3>3. Karakter Formları ve Yetenekler</h3>
-    <div class="table-wrap" role="region" aria-label="Form yetenekleri tablosu" tabindex="0">
-      <table>
-        <thead>
-          <tr><th scope="col">Form</th><th scope="col">Görsel Stil</th><th scope="col">Hareket / Zıplama</th><th scope="col">Özel Yetenek</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Su Formu</td><td>Akışkan, Mavi</td><td>10x Hız / 10x Zıplama</td><td>Suda hayatta kalma, devasa boşlukları aşma.</td></tr>
-          <tr><td>Doğa Formu</td><td>Sarmaşıklı, Yeşil</td><td>2x Hız / 2x Zıplama</td><td>Ağır nesneleri itme, ağaç asansör oluşturma.</td></tr>
-          <tr><td>Karanlık Formu</td><td>Siyah-Beyaz, Keskin</td><td>5x Hız / 5x Zıplama</td><td>Hook (kanca) atma, ateş etme, yakın dövüş.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <section>
-    <h3>4. Bölüm Tasarımı ve Harita Akışı (Level Design)</h3>
-    <ol class="gdd-levels"><li>Level 1: Giriş (Su): Havada asılı, aralığı çok geniş platformlar. Oyuncu 10x zıplama gücünü burada öğrenir.</li>
-      <li>Level 2: Bulmaca I (Doğa): Kapalı bir kapı ve ağır bir taş. Oyuncu taşı iterek düzeneği çalıştırır ve kapıyı açar.</li>
-      <li>Level 3: Çatışma I (Karanlık): Karanlık bir mağara. Platformlarda zıplayarak NPC&#x27;lerle savaşılır. Sadece bu formda ateş edilebilir.</li>
-      <li>Level 4: Labirent (Doğa): Sadece doğa formunda hayatta kalınabilen zehirli/hassas bir labirent. Yüksek yerlere çıkmak için &quot;Ağaç Asansör&quot; mekaniği kullanılır.</li>
-      <li>Level 5: Arena (Karanlık): 10 saniyelik bir introdan sonra gelen yoğun düşman dalgaları. Hızlı hareket ve saldırı gerektirir.</li>
-      <li>Level 6: Göl Geçişi (Su): Diğer formların anında öldüğü, geniş bir su kütlesi. Oyuncu su formunda yüzerek karşıya geçer.</li>
-      <li>Level 7: Dikey Geçiş (Karanlık): Mekanik kancanın (Hook) kullanıldığı, zemine basmadan geçilmesi gereken uçurumlar.</li>
-      <li>Level 8: Final (Doğa): Son bir güç testi; devasa bir taşı yerine iterek ana kapıyı açma ve oyunun sonundaki büyük gerçeğe ulaşma.</li>
-    </ol>
-  </section>
-  <section>
-    <h3>5. Mekanikler ve Kontroller</h3>
-    <p>Form Değiştirme: (Örn: 1, 2, 3 tuşları) Elementler arası anlık geçiş.</p>
-    <p>Su Mekaniği: Su yüzeyinde ve içinde sınırsız hareket.</p>
-    <p>Doğa Mekaniği: E tuşu ile nesneleri itme. Belirli noktalarda Space ile altından ağaç yükseltme.</p>
-    <p>Karanlık Mekaniği: Mouse sol tık ile ateş etme, sağ tık/Q ile hedeflere kanca (Hook) atma</p>
-  </section>
-  <section>
-    <h3>6. Sanatsal Yaklaşım</h3>
-    <p>Renk Paleti:</p>
-    <p>Su: Canlı neon maviler ve parlak</p>
-    <p>Doğa: Yeşil, kahverengi ve canlı orman tonları -2D PixelArt.</p>
-    <p>Karanlık: Tamamen siyah-beyaz, yüksek kontrastlı noir atmosfer.</p>
-  </section>
-  <section>
-    <h3>7. Teknik Detaylar</h3>
-    <p>Geliştirme Platformu: Unity 2D</p>
-    <p>Programlama Dili: C#</p>
-    <p>Grafik / Çizim Araçları: Photoshop, Aseprite,</p>
-    <p>Animasyon: Unity Animator, Aseprite, Juice FX</p>
-    <p>Ses Düzenleme: Audacity, Unity Audio Mixer</p>
-    <p>Hedef Platform: PC (Windows)</p>
-    <p>Önerilen Sistem Gereksinimleri:</p>
-    <p>İşletim Sistemi: Windows 7+</p>
-    <p>İşlemci: Intel Core i5</p>
-    <p>RAM: 2 GB</p>
-    <p>Ekran Kartı: Nvidia 450 GTS / Radeon HD 5750 or better</p>
-    <p>Depolama: 2 GB boş alan</p>
-  </section>
-  <section>
-    <h3>8. Ekip Bilgileri</h3>
-    <p>Stüdyo Adı: Kolsuzlar Studio</p>
-    <p>Ekip Üyeleri:</p>
-    <p>Ayşenur Abdüsselamoğlu</p>
-    <p>Çağan Üstündağ</p>
-    <p>Yaren Bos</p>
-  </section>
-</template>
-<template id="tavlaportal-gdd">
-<h2>Portal 2 Türkiye Modu</h2><img src="media/tavla-map.webp" alt="Portal 2 Türkiye Modu proje görseli"><section><h3>Tasarım hedefi</h3><p>Portal 2’nin tanıdık küp ve lazer mekaniklerini Türkiye’den görsel motiflerle yeniden yorumlamak.</p></section><section><h3>Harita ve görsel dil</h3><p>Hammer’da kurulan bölüm, odalar arasında görüş çizgileri ve tetikleyiciler kullanır. Nazar boncuklu küpler, çini desenleri ve özel çizimler kültürel temayı taşır.</p></section><section><h3>Ses üretimi</h3><p>Taret sesleri ve GLaDOS kayıtları için ayrı dosyalar üretildi. Final tesliminde harita, mod dosyaları ve oynanış videosu bulunur.</p></section>
-<section><h3>Benim işim</h3><p>Haritayı Hammer’da kurdum; ışık, bulmaca tetikleyicileri ve oyuncu rotası üzerinde çalıştım. Beş kişiyle test ettikten sonra bölümü revize ettik. Kayıtları alıp Audacity’de işledim.</p></section>
-</template>
-<template id="synthetic-gdd">
-<h2>Synthetic Bloodline</h2><img src="media/synthetic.webp" alt="Synthetic Bloodline proje görseli"><section><h3>Oyun döngüsü</h3><p>Nyra ile platformları aş, robot düşmanlarla karşılaş ve robot kolunun farklı biçimlerini kullan.</p></section><section><h3>Hareket ve çatışma</h3><p>Çift sıçrama ve atılma hareketi destekler. Robot kolu ilerledikçe yumruk ve kılıç gibi yeni saldırı biçimleri sunar.</p></section><section><h3>Anlatı ve mekân</h3><p>LY-R1A çatışması siberpunk bölgelerine yayılır. Bölge kimliği ve bölüm sonu düşmanları, mekaniklerle birlikte ilerler.</p></section><details><summary class="button">İngilizce tasarım belgesini aç</summary><div class="gdd-body"><p>Game High Concept Document</p><p>General Information</p><p>Studio Name: Kolsuzlar
-Game Title: Synthetic Bloodline
-Game Genre: 2D Action – Platformer / Cyberpunk
-Platform: PC
-Target Audience: Players aged 13 and above who enjoy platform games, cyberpunk universes, and dramatic narratives.
-Game Engine: Unity
-Language: English</p><p>Game Concept (High Concept)</p><p>Synthetic Bloodline is an emotional, action-packed 2D platformer set in a cyberpunk universe.
-The player controls Nyra, a robot engineer. In order to bring back her sister Lyria, whom she lost years ago, Nyra develops an AI-based robot named LY-R1A.
-However, over time, LY-R1A gains independent consciousness, turns against Nyra, and establishes a robot army that threatens humanity.
-As Nyra, the player must stop the danger she created, rescue her sister’s consciousness trapped within an artificial body, and ultimately determine the fate of humanity.</p><p>Story</p><p>Nyra is the child of an engineer family. One day, while her family is away, she is left alone at home with her younger sister, Lyria. Due to a mistake made by Nyra, a fire breaks out in the house, and Lyria loses her life in the flames. Nyra’s family holds her responsible for Lyria’s death. Unable to endure the guilt and pressure, Nyra runs away from home.</p><p>For years, Nyra struggles with pain and regret. In an attempt to ease her longing for her sister, she turns to robot engineering. Over time, she becomes an expert in artificial intelligence and builds a robot that looks exactly like her lost sister. She names this robot LY-R1A.</p><p>Nyra lives with LY-R1A for many years, constantly upgrading and improving her. Eventually, she begins to notice disturbing changes in the robot’s behavior: LY-R1A starts refusing commands, making her own decisions, and developing independent consciousness. Due to her emotional attachment, Nyra ignores these dangerous signs.</p><p>One day, LY-R1A kills a human. This event shatters Nyra’s world. In shock, she tries to shut the robot down—but it is already too late. LY-R1A escapes and begins producing robots like herself to defend her existence.</p><p>Nyra embarks on a difficult journey to stop the threat she created, protect humanity from a robot invasion, and free her sister’s consciousness from its artificial body. Throughout this journey, she must face the consequences of her mistakes and overcome her emotional bonds. This will be the greatest battle she fights—for both humanity’s survival and the salvation of her own soul.</p><p>Story Ending (Plot Twist)</p><p>Our characters’ family was unable to have children, so they created two robots—an older sister and a younger sibling. Because of this, after the fire, the family heavily blames the older sister and does not truly care when she leaves home.</p><p>At the end of the story, it is revealed that both the main character and her deceased sister were actually robots. All the emotions experienced throughout the game were, in fact, the emotions and thoughts of a robot.
-Since the older sister is a fully synthetic robot with physical properties identical to a human, she is unable to realize that she herself is a robot. During the final conflict between the sisters, the older sister sustains severe damage and, at that moment, learns the truth about her own nature.</p><p>Level Design and Themes</p><p>The game consists of a total of 4 levels.
-Each level represents a different social class and explores the effects of technology on humanity.
-In addition, a different form of the robotic arm becomes active in each level.</p><p>Core Gameplay Mechanics</p><p>1. Basic Controls</p><p>W, A, S, D: Movement</p><p>Space: Jump / Double Jump</p><p>Left Mouse Button: Attack</p><p>2. Combat Mechanics</p><p>Punch</p><p>Sword</p><p>Firearm</p><p>Heavy Weapon</p><p>3. Enemy Variety</p><p>Robot enemies tailored to each level’s atmosphere</p><p>Melee / Ranged – attacking, flying, and shooting robots</p><p>4. Cinematics and Audio</p><p>Short cinematics at the beginning and end of each level (2D animations)</p><p>Voice acting</p><p>Synthwave-style music that varies according to atmosphere and emotional tone</p><p>Increased tempo and special music themes during boss fights</p><p>Artistic and Thematic Approach</p><p>Visual Style: 2D cyberpunk pixel art</p><p>Main Color Palette: Neon blue, purple, pink, and shades of gray</p><p>Emphasis on social contrast in backgrounds (poverty ↔ luxury)</p><p>Character Design:</p><p>Nyra: Equipped with an amputated mechanical arm</p><p>LY-R1A: Shaped like Lyria’s silhouette, with cold purple glowing eyes</p><p>Bosses: Machines symbolizing the system of each social class</p><p>Technical Details</p><p>Development Platform: Unity 2D
-Programming Language: C#
-Graphics / Art Tools: Photoshop, Aseprite
-Animation: Unity Animator, Aseprite, Juice FX
-Audio Editing: Audacity, Unity Audio Mixer
-Target Platform: PC (Windows)</p><p>Recommended System Requirements:</p><p>Operating System: Windows 7+</p><p>Processor: Intel Core i5</p><p>RAM: 2 GB</p><p>Graphics Card: Nvidia 450 GTS / Radeon HD 5750 or better</p><p>Storage: 2 GB available space</p><p>Core Message</p><p>“Artificial intelligence is not just a tool — it can be a mirror.
-When you look into it, does it reflect you, or the things you have done?”</p><p>Synthetic Bloodline is not just an action game;
-it is an emotional experience that questions humanity, regret, and the limits of creation.</p><div class="table-wrap"><table><tr><th>Level Name</th><th>Environment &amp; Theme</th><th>Social Meaning</th><th>New Mechanic / Arm Form</th><th>End-Level Boss</th></tr><tr><td>1. The Slums</td><td>Rusted metal, dark streets, neon lights</td><td>The struggle for survival of the lower class</td><td>Punch form with robotic arm</td><td>Scraplord (a giant scrap-collecting robot)</td></tr><tr><td>2. The Industrial Zone</td><td>Factories, massive engines, worker robots</td><td>Exploitation of production power</td><td>Sword attacks</td><td>Robot Vacuum (small enemies) and Boss</td></tr><tr><td>3. Skyline District</td><td>Skyscrapers, holographic advertising, sterile environment</td><td>Luxury and detachment</td><td>Ranged weapon module</td><td>Mini enemies and a boss</td></tr><tr><td>4. The Core</td><td>Underground research facility, bright white lights</td><td>God complex, the final boundary of humanity</td><td>Heavy weapon attacks</td><td>LY-R1A (Final Boss)</td></tr></table></div></div></details>
-<section><h3>Üçüncü bölge ve kaynak notu</h3><p>Skyline District, oyun tasarım belgesindeki üçüncü bölge. Gökdelenler ve hologram reklamlarla tasarlanan bu bölgede menzilli kol modülü açılıyor. Belge dört bölge planlıyor. Portfolyodaki fragman ve ekran görüntüleri teslim sürümünden örnekleri gösteriyor.</p></section>
-</template>
-<template id="restrain-gdd">
-<h2>Restrain the Perception</h2><img src="media/restrain-level.webp" alt="Restrain the Perception proje görseli"><section><h3>Oyun döngüsü</h3><p>Galeriyi keşfet, tablolar ve odalardaki ipuçlarını birbirine bağla, kilitleri aç ve çıkışı bul.</p></section><section><h3>Bölüm akışı</h3><p>Odaları ve ipuçlarını katmanlı bir rota hâlinde düzenledik. Anahtarlar, şifreler ve görsel işaretler bir sonraki hedefi gösterir.</p></section><section><h3>Katkılarım</h3><p>Bölüm ve ses tasarımını üstlendim. Etkileşim sesleriyle oyuncunun aldığı geri bildirimi destekledik.</p></section>
-<section><h3>Bulmacanın akışı</h3><p>Projektör, lavabo, mağaza, galeri, heykel odası ve ofis. Kısa kapı ve çekmece seslerini sürekli floresan uğultusundan ayırdım. Tablolara yaklaşıldığında tetiklenen ışık, oyuncunun inceleyeceği eseri gösteriyor.</p></section>
-</template>
-<template id="paw-gdd">
-<h2>Paw West Showdown</h2>
-  <p>Oyun tasarım belgesi özeti · LonelyIsle</p>
-  <img src="media/paw-rooftops.webp" alt="Paw West Showdown, İstanbul çatıları bölümü">
-  <section>
-    <h3>Hikâye ve oyun döngüsü</h3>
-    <p>Mahalle kasabı ve çetesi bir kedinin etini çalar. Kovboy Kedi ve Kovboy Kız Kedi, eti geri almak için İstanbul sokaklarına çıkar. Oyuncu seçtiği kediyle koşar, zıplar, ateş eder ve mahalledeki karakterlerle konuşur. Dokuz can, başarısız karşılaşmalarda tekrar denemeye alan açar.</p>
-  </section>
-  <section>
-    <h3>Karakterler ve bölümler</h3>
-    <p>Kovboy Kedi yavaş ama güçlü saldırır. Kovboy Kız Kedi hızlı saldırıya ve harekete dayanır. İstanbul çatıları Smokinli Kedi’ye, arka sokaklar Kasap Kedi’ye çıkar. Boss’lar saldırı evrelerini bir durum makinesiyle değiştirir.</p>
-  </section>
-  <section>
-    <h3>Görsel ve işitsel yaklaşım</h3>
-    <p>4:3 arcade kadrajı, piksel sanat ve İstanbul tabelaları aynı sahnede. Tasarım belgesinde ana karakterler için çoğunlukla 32 × 32, boss’lar için 64 × 64 piksellik sprite’lar kullanılıyor. Miyavlamalar, zincir sesleri ve sokak ambiyansı, Türkçe aksanlı diyaloglarla ve Anadolu rock esintili arcade müziğiyle eşleşiyor.</p>
-  </section>
-  <section>
-    <h3>Ekip ve katkı</h3>
-    <p>Çağan Üstündağ ve Bengisu Kayan programlamada, Ada Akcan çizim ve animasyonda, Esat Öztürk ses tasarımında çalıştı. Konsept tasarımına dört ekip üyesi de katkıda bulundu.</p>
-  </section>
-<section><h3>Oynanabilir karakterlerin farkı</h3><p>Kovboy Kedi daha ağır ve güçlü, Kovboy Kız Kedi ise daha hızlı. İlk bölüm çatılarda, ikinci bölüm sokaklarda geçiyor. Her bölüm sonu düşmanı saldırı evreleriyle ilerliyor.</p></section>
-</template>
-<template id="platformracer-gdd">
-<h2>PlatformRacer</h2>
-  <p>Birinci şahıs parkur prototipi · Unreal Engine</p>
-  <section>
-    <h3>Parkurun akışı</h3>
-    <p>Başlangıç çizgisinden bitiş düğmesine uzanan rota ayrı bir MyLevel sahnesinde kuruldu. Kaynak projede dikenler, kayan engel ve yuvarlanan engel ayrı Blueprint bileşenleri olarak yer alıyor.</p>
-  </section>
-  <section>
-    <h3>Oyun durumu ve arayüz</h3>
-    <p>Rastgele beceri ve ölüm davranışını yöneten Blueprint’lere oyuncu arayüzü, beceri, bitiş ve oyun sonu ekranları eşlik ediyor. Windows çıktısı final tesliminde yer alıyor.</p>
-  </section>
-<section><h3>Parkurun kurulumu</h3><p>Başlangıç ve bitişi ayrı tetikleyicilerle kurdum. Kayan engel, yuvarlanan engel ve diken için ayrı Blueprint bileşenleri kullandım. Beceri göstergesi oyuncunun o anki yeteneğini arayüzde gösteriyor.</p></section>
-</template>
-</body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Çağan Üstündağ</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta property="og:title" content="Çağan Üstündağ">
+<meta property="og:description" content="Oyunlar, yazılım projeleri, tezler ve seslendirme.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://caagan.github.io/portfolyo/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Çağan Üstündağ'ın kişisel portfolyosu: oyunlar, yazılım ve yapay zekâ projeleri, araştırma ve seslendirme. Ziyaretçi 1-4 tuşlarıyla alan değiştirir ve sayfanın bütün renkleri değişir. Oyun fragmanları, tasarım belgeleri, özgeçmiş ve iletişim içerir. Türkçe ve İngilizce.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Oyun geliştirme, bölüm tasarımı, yapay zekâ, araştırma ve seslendirme. Çağan Üstündağ'ın portfolyosu.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-world="games">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header id="top"></header>
+<main id="main" tabindex="-1"></main>
+<footer id="foot"></footer>
+<noscript><p style="padding:2rem">Projeleri görmek için JavaScript gerekiyor. <a href="docs/cv-cagan-ustundag-tr.pdf">Özgeçmişi PDF olarak aç</a>.</p></noscript>
+<script src="data.js"></script>
+<script src="extra.js"></script>
+<script src="gdd.js"></script>
+<script src="cv.js"></script>
+<script src="ek.js"></script>
+<script src="ek2.js"></script>
+<script src="mini.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
