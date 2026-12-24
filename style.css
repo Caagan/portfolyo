@@ -573,7 +573,7 @@ body.gecmis .geribar{background:none}
 @keyframes solu{50%{transform:scale(1.03,.96)}}.goz{animation:kirp 4.2s infinite;transform-box:fill-box;transform-origin:center}.kivil{animation:kivil .5s infinite alternate}@keyframes kivil{to{r:4px;fill:#ff5a2e}}.bant:hover .kar{animation-duration:.7s}
 .kosu{position:relative;height:340px;overflow:hidden;border-radius:14px;margin:0 0 34px;background:#0c0620}.ustbant .kosu{margin:0}
 .kosu::before,.kosu::after{content:"";position:absolute;left:0;right:0;height:34px;background:#0c0620;z-index:1}.kosu::before{top:0;border-bottom:4px solid #5a1fd0}.kosu::after{bottom:0;border-top:4px solid #5a1fd0}
-.kgok{position:absolute;inset:34px 0;background:url(media/ko-gok.webp) 0 50%/auto 100%;image-rendering:pixelated;animation:kay 26s linear infinite}@keyframes kay{to{background-position-x:calc(-272px * 2.49)}}
+.kgok{position:absolute;inset:34px 0;background:url(media/ko-gok.webp) 0 50%/auto 100%;image-rendering:pixelated;animation:gokkay 26s linear infinite}@keyframes gokkay{to{background-position-x:calc(-272px * 2.49)}}
 .kosu .kiz{position:absolute;z-index:2;left:clamp(40px,9%,120px);bottom:36px;width:auto;height:136px;image-rendering:pixelated;cursor:pointer;transition:transform .48s cubic-bezier(.5,0,.4,1);animation:zipla .34s ease-in-out infinite alternate}@keyframes zipla{to{margin-bottom:7px}}
 .kosu.ust .kiz{transform:translateY(-132px) scaleY(-1)}.kosu .balon{position:absolute;z-index:2;left:clamp(240px,27%,360px);bottom:84px;max-width:min(560px,66%);transition:opacity .25s}.kosu.ust .balon{opacity:0}
 .say .altyazi{margin-top:-12px;font-size:clamp(17px,1.35vw,19px)}
